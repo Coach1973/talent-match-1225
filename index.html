@@ -651,7 +651,8 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pcard .pc-main img,.pcard .pc-main .ini{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center 30%;background:var(--paper3);border:3px solid var(--paper2)}
 .pcard .pc-main .ini{display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:34px;color:var(--pine)}
 .pcard .pc-main b{font-size:22px;line-height:1.3;white-space:normal;word-break:keep-all}
-.pcard .pc-main span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:20px;line-height:1.4;color:var(--gold);font-weight:700;min-height:2.8em;margin:0;word-break:break-all}
+.pcard .pc-main>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:20px;line-height:1.4;color:var(--gold);font-weight:700;min-height:2.8em;margin:0;word-break:normal;line-break:strict;text-wrap:balance}
+.pcard .pc-main>span .w{display:inline;margin:0;padding:0;white-space:nowrap}
 .pc-add{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--pine);font-size:22px;font-weight:700;cursor:pointer;line-height:1;padding:0}
 .pc-add:hover{border-color:var(--gold);background:#fff8e7}
 .pc-add.on{background:var(--gold);border-color:var(--gold);color:#1b1407}
@@ -665,6 +666,8 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .gp .gb{display:block;padding:16px 18px 20px;margin:0}
 .gp .gb b{font-size:24px;font-family:var(--serif)}
 .gp .gb .gd{display:block;font-size:20px;color:var(--ink2);line-height:1.55;margin-top:6px;word-break:normal;line-break:strict}
+.gp .gb .gd{text-wrap:balance}
+.gp .gb .gd .w{display:inline;margin:0;padding:0;white-space:nowrap}
 /* 你是無限玩家嗎：附圖 */
 .q{padding:0;overflow:hidden}
 .q .qi{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
@@ -673,6 +676,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .tk-team{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:10px;justify-items:center}
 .tk-team img,.tk-team .ini{width:62px;height:62px}
 .tk-team .ph0{grid-column:1/-1;font-size:20px;color:#5e4a22}
+.teambar .btn.line.tb-clr{display:inline-flex}
 @media (max-width:620px){
   .orbit .sat{margin:0}.orbit .sat .sat-in{left:-48px;top:-29px;width:96px}
   .slot{margin:0}.slot .sat-in{left:-42px;top:-27px;width:84px}.slot .empty{margin:0 auto}
@@ -1130,6 +1134,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
   <div class="mini" id="mini"><div class="orb" id="miniOrb"></div><div class="me">我</div></div>
   <div class="tb-txt"><span class="tb-l">我的夢幻團隊</span><b id="tbN">0</b>位<span id="tbHint">挑幾位你想合作的人</span></div>
   <div class="sp"></div>
+  <button class="btn line tb-clr" type="button" data-clear>清空重選</button>
   <a class="btn line" href="#team">看團隊</a>
   <a class="btn gold" href="#join">預約入席</a>
 </div>
@@ -1422,7 +1427,7 @@ function renderPick(anim){
   const g=$("#pGrid");
   if(!list.length){g.innerHTML='<div class="p-empty">找不到符合的夥伴，換個關鍵字，或轉動左邊的分類試試。</div>';return;}
   g.innerHTML=list.map((p,i)=>{const s=team.get(p.k);
-    return '<article class="pcard'+(s?" sel":"")+'" style="'+(anim?'animation-delay:'+(i*.04)+'s':'animation:none')+'"><button class="pc-main" type="button" data-open="'+p.k+'">'+face(p)+'<b>'+esc(p.n)+'</b><span>'+esc(short(p))+'</span></button><button type="button" class="pc-add'+(s?" on":"")+'" data-add="'+p.k+'" aria-pressed="'+(!!s)+'" aria-label="'+(s?"移出夢幻團隊":"加入夢幻團隊")+'：'+esc(p.n)+'">'+(s?"✓":"＋")+'</button></article>';}).join("");
+    return '<article class="pcard'+(s?" sel":"")+'" style="'+(anim?'animation-delay:'+(i*.04)+'s':'animation:none')+'"><button class="pc-main" type="button" data-open="'+p.k+'">'+face(p)+'<b>'+esc(p.n)+'</b><span>'+sw(short(p))+'</span></button><button type="button" class="pc-add'+(s?" on":"")+'" data-add="'+p.k+'" aria-pressed="'+(!!s)+'" aria-label="'+(s?"移出夢幻團隊":"加入夢幻團隊")+'：'+esc(p.n)+'">'+(s?"✓":"＋")+'</button></article>';}).join("");
 }
 $("#pGrid").addEventListener("click",e=>{
   const o=e.target.closest("[data-open]"); if(o){openDetail(P[+o.dataset.open]);return;}
@@ -1466,7 +1471,7 @@ $("#ecoPlay").onclick=()=>{ if(ecoTimer){stopEco();return;} $("#ecoPlay").textCo
 
 /* ---------- GOV people ---------- */
 const GOV={"李美芬":"政府與企業間的橋樑，補助資源媒合","鍾小惠 Vicky":"20 年以上政府補助申請經驗","張嘉仁顧問":"30 年研發創新與補助計畫輔導","邱裕榮":"當 AI 遇上農業，從媒體到使命的跨界行者","李文財":"高雄青年創業輔導與資源串接","朱志成顧問":"經濟部創業暨品牌輔導顧問","李中閔":"高雄商圈總幹事、職能發展協會","徐嘉成":"臺中市青年諮詢委員會組長","曾志雄博士":"成大資工博士、科技研發導入","林泓丞":"大學兼任講師、影像導演"};
-$("#govPpl").innerHTML=P.filter(p=>GOV[p.n]).map(p=>'<button class="gp" type="button" data-k="'+p.k+'">'+face(p)+'<span class="gb"><b>'+esc(p.n)+'</b><span class="gd">'+esc(GOV[p.n])+'</span></span></button>').join("");
+$("#govPpl").innerHTML=P.filter(p=>GOV[p.n]).map(p=>'<button class="gp" type="button" data-k="'+p.k+'">'+face(p)+'<span class="gb"><b>'+esc(p.n)+'</b><span class="gd">'+sw(GOV[p.n])+'</span></span></button>').join("");
 $("#govPpl").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)openDetail(P[+b.dataset.k]);});
 
 /* ---------- WITNESS 51 ---------- */
