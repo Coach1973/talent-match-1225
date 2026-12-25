@@ -598,6 +598,87 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
   .js .rv:not(.in),.js .tcard{opacity:1!important;transform:none!important}
   .wall .row{animation:none}
 }
+
+/* ===== v2 教練 2026-12-26 八項修改 ===== */
+@media (max-width:980px){.team{grid-template-columns:minmax(0,1fr)}}
+.team>div{min-width:0}
+.chips .other-in{flex:1 1 100%;margin-top:6px}
+.other-in[hidden]{display:none}
+.other-in input,.need-other input{width:100%;font-size:21px;padding:14px 18px;border-radius:16px;border:1.5px solid var(--gold);background:#fffaf0;font-family:inherit;color:var(--ink)}
+.need-other{margin-top:18px;display:grid;gap:8px}
+.need-other label{font-weight:700;font-size:21px;color:var(--ink)}
+.needs .need{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.need img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.need:hover img{transform:scale(1.04)}
+.need .nb{display:block;padding:12px 16px 16px}
+.need .nb b{font-size:23px}
+.need .nb span{display:block;font-size:20px;color:var(--ink3);line-height:1.5;margin-top:4px}
+.need .ck{top:10px;right:10px;background:rgba(14,28,23,.55);border-color:#fff}
+.need.on{box-shadow:0 0 0 3px var(--gold)}
+.need.on .ck{background:var(--gold);border-color:#fff}
+.need{overflow:hidden}
+/* 軌道：以頭像中心為錨點，不再被切邊 */
+.orbit .sat{width:0;height:0;margin:0}
+.orbit .sat .sat-in{position:absolute;left:-75px;top:-46px;width:150px}
+.slot{width:0;height:0;margin:0}
+.slot .sat-in{position:absolute;left:-60px;top:-42px;width:120px}
+.slot .empty{margin:3px auto 0}
+.orbit:hover .slot{animation-play-state:paused}
+.orbit .ringA{inset:16%}
+.team .orbit .ringA{inset:14%}
+.team .orbit-stage{overflow:visible;padding:44px 0 84px}
+.core span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 夢幻團隊名單：換人、移除 */
+.tlist{display:grid;gap:8px;margin:6px 0 10px}
+.trow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(224,176,76,.22);border-radius:14px;padding:6px 10px}
+.trow img,.trow .ini{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 30%;flex:0 0 auto;background:#2a3d34}
+.trow .ini{display:grid;place-items:center;color:var(--gold3);font-family:var(--serif);font-weight:900}
+.trow .tn{flex:1;min-width:0}
+.trow .tn b{display:block;font-size:21px;color:#fff;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .tn small{display:block;font-size:20px;color:#cfc6ae;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow button{font:inherit;font-size:20px;font-weight:700;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(224,176,76,.6);background:none;color:var(--gold3);cursor:pointer;white-space:nowrap}
+.trow button.x{border-color:rgba(255,255,255,.35);color:#efe7d4}
+.trow button:hover{background:var(--gold2);color:#1b1407}
+.mc-act{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.swap{font:inherit;font-size:20px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid var(--gold);background:#fff8e7;color:#7a5a17;cursor:pointer;white-space:nowrap}
+.swap:hover{background:var(--gold);color:#1b1407}
+.wheel-tip .snd{font:inherit;font-size:20px;background:none;border:1px solid rgba(224,176,76,.5);color:var(--gold2);border-radius:999px;padding:2px 12px;cursor:pointer;margin-left:4px}
+/* 分類卡片：頭像在上、文字在下、4×2 */
+.pgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (min-width:1700px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pcard{padding:0;gap:0;align-items:stretch}
+.pcard .pc-main{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:none;border:0;padding:22px 12px 18px;cursor:pointer;color:inherit;font:inherit;width:100%}
+.pcard .pc-main img,.pcard .pc-main .ini{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center 30%;background:var(--paper3);border:3px solid var(--paper2)}
+.pcard .pc-main .ini{display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:34px;color:var(--pine)}
+.pcard .pc-main b{font-size:22px;line-height:1.3;white-space:normal;word-break:keep-all}
+.pcard .pc-main span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:20px;line-height:1.4;color:var(--gold);font-weight:700;min-height:2.8em;margin:0;word-break:break-all}
+.pc-add{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--pine);font-size:22px;font-weight:700;cursor:pointer;line-height:1;padding:0}
+.pc-add:hover{border-color:var(--gold);background:#fff8e7}
+.pc-add.on{background:var(--gold);border-color:var(--gold);color:#1b1407}
+@media (max-width:1180px) and (min-width:861px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 政府第一線入口 */
+.gov-ppl{gap:18px}
+.gp{padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;border-radius:22px}
+.gp img,.gp .ini{width:100%;height:auto;aspect-ratio:1/1;margin:0;border-radius:0;object-fit:cover;object-position:center 22%}
+.gp .ini{display:grid;place-items:center;font-size:56px;color:var(--pine);font-family:var(--serif);font-weight:900}
+.gp .gb{display:block;padding:16px 18px 20px;margin:0}
+.gp .gb b{font-size:24px;font-family:var(--serif)}
+.gp .gb .gd{display:block;font-size:20px;color:var(--ink2);line-height:1.55;margin-top:6px;word-break:normal;line-break:strict}
+/* 你是無限玩家嗎：附圖 */
+.q{padding:0;overflow:hidden}
+.q .qi{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.q .qb{display:block;padding:20px 22px 24px}
+/* 入席卡隊友：只留頭像，8 人 4+4、10 人 5+5 */
+.tk-team{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:10px;justify-items:center}
+.tk-team img,.tk-team .ini{width:62px;height:62px}
+.tk-team .ph0{grid-column:1/-1;font-size:20px;color:#5e4a22}
+@media (max-width:620px){
+  .orbit .sat{margin:0}.orbit .sat .sat-in{left:-48px;top:-29px;width:96px}
+  .slot{margin:0}.slot .sat-in{left:-42px;top:-27px;width:84px}.slot .empty{margin:0 auto}
+  .trow button{padding:8px 11px}
+  .tk-team img,.tk-team .ini{width:50px;height:50px}
+}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -817,13 +898,15 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
         <div id="myCats"></div>
       </div>
       <div class="step rv">
-        <div class="step-h"><span class="sn">2</span><h3>你需要哪些資源？</h3><small>可複選，不選就由 AI 依你的專業推薦</small></div>
+        <div class="step-h"><span class="sn">2</span><h3>你需要哪些資源？</h3><small>可複選；不選就由 AI 依你的專業推薦；沒有你要的也能自己寫</small></div>
         <div class="needs" id="needs" data-no-nw></div>
+        <div class="need-other"><label for="needOtherIn">這 8 種都不是？自己寫你想要的資源：</label><input id="needOtherIn" type="text" maxlength="60" placeholder="例如：找翻譯、找場地、找投資人、找品牌代言人" autocomplete="off"></div>
       </div>
       <div class="step rv">
         <div class="step-h"><span class="sn">3</span><h3>一鍵 AI 配對</h3></div>
         <div class="go-row">
           <button class="btn gold breath" id="goMatch" type="button">一鍵 AI 媒合我的資源</button>
+          <button class="btn line" type="button" data-clear>清空重選</button>
           <span class="hint" id="goHint">先選你的專業類別</span>
         </div>
         <div class="scan" id="scan" role="status" aria-live="polite"><div class="radar"></div><p>正在比對 <b id="scanN">0</b> 位夥伴的專業與合作方向…</p></div>
@@ -838,6 +921,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
             <button class="btn gold" id="addAll" type="button">把這 8 位放進我的夢幻團隊</button>
             <button class="btn line" id="again" type="button">換一批推薦</button>
             <a class="btn line" href="#join">預約 30 分鐘創始席次訪談</a>
+            <button class="btn line" type="button" data-clear>清空重選</button>
           </div>
         </div>
       </div>
@@ -857,7 +941,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
       <aside class="wheel-box" aria-label="專業分類">
         <div class="wh">專業分類・22 類</div>
         <div class="wheel-wrap" style="position:relative"><div class="wheel" id="wheel" role="listbox" aria-label="專業分類"></div><div class="wheel-sel" aria-hidden="true"></div></div>
-        <p class="wheel-tip">上下滾動或直接點選</p>
+        <p class="wheel-tip">上下滾動或直接點選 <button type="button" class="snd" id="sndTog">🔊 音效：開</button></p>
       </aside>
       <div style="min-width:0">
         <div class="pick-top">
@@ -886,6 +970,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
         <div class="stamp" id="stamp" role="img" aria-label="夢幻團隊成軍"></div>
         <h3>你的隊伍</h3>
         <div class="tcount"><span id="tN">0</span><small> / 10 位</small></div>
+        <div class="tlist" id="tList"></div>
         <div class="bars" id="bars"></div>
         <div class="advice" id="advice">還沒有隊友。用上面的 AI 一鍵配對，或自己挑幾位你想合作的人，他們就會出現在你身邊。</div>
         <div class="team-btns">
@@ -975,10 +1060,10 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
       <p class="lead">不用你現在多厲害，也不用公司多大。下面四項，符合的就點一下；四項都是你，這裡就有你的位置。</p>
     </div>
     <div class="qual" id="qualGrid">
-      <button class="q" type="button" data-q="有上進心"><div class="qn">01</div><h3>有上進心</h3><p>不甘心事業停在這裡，願意學、願意改、願意往前走。</p><span class="yes"><i>✓</i>這是我</span></button>
-      <button class="q" type="button" data-q="想壯大事業"><div class="qn">02</div><h3>想壯大事業</h3><p>想接更大的案子、進更大的市場，讓專業被更多人看見。</p><span class="yes"><i>✓</i>這是我</span></button>
-      <button class="q" type="button" data-q="願意借力組團隊"><div class="qn">03</div><h3>願意借力組團隊</h3><p>知道一個人走得快、一群人走得遠，願意找顧問資源一起打。</p><span class="yes"><i>✓</i>這是我</span></button>
-      <button class="q" type="button" data-q="真誠合作"><div class="qn">04</div><h3>真誠合作</h3><p>來合作，不是來競爭。說到做到，重視長期口碑。</p><span class="yes"><i>✓</i>這是我</span></button>
+      <button class="q" type="button" data-q="有上進心"><img class="qi" src="images/qual/q0.webp" alt="一位年輕人在晨光中拾級而上，象徵上進心" loading="lazy"><span class="qb"><div class="qn">01</div><h3>有上進心</h3><p>不甘心事業停在這裡，願意學、願意改、願意往前走。</p><span class="yes"><i>✓</i>這是我</span></span></button>
+      <button class="q" type="button" data-q="想壯大事業"><img class="qi" src="images/qual/q1.webp" alt="事業主在屋頂眺望不斷擴張的城市，象徵壯大事業" loading="lazy"><span class="qb"><div class="qn">02</div><h3>想壯大事業</h3><p>想接更大的案子、進更大的市場，讓專業被更多人看見。</p><span class="yes"><i>✓</i>這是我</span></span></button>
+      <button class="q" type="button" data-q="願意借力組團隊"><img class="qi" src="images/qual/q2.webp" alt="五位夥伴圍著圓桌把手疊在一起，象徵借力組團隊" loading="lazy"><span class="qb"><div class="qn">03</div><h3>願意借力組團隊</h3><p>知道一個人走得快、一群人走得遠，願意找顧問資源一起打。</p><span class="yes"><i>✓</i>這是我</span></span></button>
+      <button class="q" type="button" data-q="真誠合作"><img class="qi" src="images/qual/q3.webp" alt="兩雙手誠懇地緊握，象徵真誠合作" loading="lazy"><span class="qb"><div class="qn">04</div><h3>真誠合作</h3><p>來合作，不是來競爭。說到做到，重視長期口碑。</p><span class="yes"><i>✓</i>這是我</span></span></button>
     </div>
     <div class="qual-res" id="qualRes"><span>已符合 <b id="qN">0</b> / 4 項</span></div>
   </div>
@@ -1023,7 +1108,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
           <dt>無限玩家</dt><dd id="tkQual">0 / 4 項</dd>
         </dl>
         <div class="tk-cut"></div>
-        <div class="tk-team" id="tkTeam"><span class="me">我</span></div>
+        <div class="tk-team" id="tkTeam"></div>
         <p class="tk-foot">市場那麼大，唯有合作拿得下。</p>
       </aside>
     </div>
@@ -1085,7 +1170,7 @@ const short=p=>{const t=(p.t||"").split(/[・｜|—]/).map(s=>s.trim()).filter(
 /* ---------- state ---------- */
 const MAX=10;
 const team=new Map(); // k -> {p, how}
-let myCat="", needs=new Set(), quals=new Set(), intent="", lastMatch=[], seed=0;
+let myCat="", needOther="", lastDefs=[], needs=new Set(), quals=new Set(), intent="", lastMatch=[], seed=0;
 
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2200);}
 
@@ -1139,7 +1224,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modal").classList.contai
 /* ---------- team core ---------- */
 function addTeam(p,how,fromEl,silent){
   if(team.has(p.k)){team.get(p.k).how=how; refreshAll(); if(!silent) toast(p.n+"：已改成「"+how+"」"); return true;}
-  if(team.size>=MAX){ if(!silent) toast("夢幻團隊最多 "+MAX+" 位，先移除一位再加入"); return false;}
+  if(team.size>=MAX){ if(!silent) toast("夢幻團隊最多 "+MAX+" 位。請到「你的隊伍」名單，按「換人」或「移除」一位再加入"); return false;}
   team.set(p.k,{p,how});
   if(fromEl&&!silent) fly(fromEl,p);
   refreshAll(true);
@@ -1181,8 +1266,9 @@ function orbitHTML(items,center,opts){
 function renderTeam(){
   const list=[...team.values()];
   $("#tN").textContent=list.length;
-  $("#tOrbit").innerHTML=orbitHTML(list,'<div class="core"><div><b>我</b><span>'+(myCat?esc(myCat):"你的事業夢想")+'</span></div></div>',{slots:list.length>8?10:8,r:40,sat:(s,x,y,i)=>{
-    if(!s) return '<div class="slot" style="left:'+x+'%;top:'+y+'%"><div class="empty">＋</div></div>';
+  $("#tList").innerHTML=list.map(s=>'<div class="trow">'+face(s.p)+'<div class="tn"><b>'+esc(s.p.n)+'</b><small>'+esc(s.p.c)+'・'+esc(s.how)+'</small></div><button type="button" data-chg="'+s.p.k+'">換人</button><button type="button" class="x" data-rm="'+s.p.k+'">移除</button></div>').join("");
+  $("#tOrbit").innerHTML=orbitHTML(list,'<div class="core"><div><b>我</b><span>'+(myCat?esc(myCat):"你的事業夢想")+'</span></div></div>',{slots:list.length>8?10:8,r:36,sat:(s,x,y,i)=>{
+    if(!s) return '<div class="slot" style="left:'+x+'%;top:'+y+'%"><div class="sat-in"><div class="empty">＋</div></div></div>';
     return '<div class="slot" style="left:'+x+'%;top:'+y+'%"><div class="sat-in" style="animation-delay:'+(i*.05)+'s"><button type="button" data-k="'+s.p.k+'" style="background:none;border:0;cursor:pointer;color:inherit;font:inherit">'+face(s.p)+'<b>'+esc(s.p.n)+'</b></button><button class="rm" type="button" data-rm="'+s.p.k+'">移除</button></div></div>';
   }});
   // diversity
@@ -1203,6 +1289,10 @@ $("#tOrbit").addEventListener("click",e=>{
   const r=e.target.closest("[data-rm]"); if(r){removeTeam(+r.dataset.rm);return;}
   const b=e.target.closest("[data-k]"); if(b) openDetail(P[+b.dataset.k]);
 });
+$("#tList").addEventListener("click",e=>{
+  const r=e.target.closest("[data-rm]"); if(r){const p=P[+r.dataset.rm];removeTeam(p.k);toast(p.n+" 已移出，可以再選一位");return;}
+  const c=e.target.closest("[data-chg]"); if(c){const p=P[+c.dataset.chg];removeTeam(p.k);setCat(p.c);const b=document.querySelector('#wheel [data-cat="'+p.c+'"]');b&&centerOn(b,false);$("#pick").scrollIntoView({behavior:reduced?"auto":"smooth"});toast("已幫你移出 "+p.n+"，請在這一類挑新的人選");}
+});
 $("#clearTeam").onclick=()=>{team.clear();refreshAll();toast("已清空，重新挑選你的隊友");};
 
 /* ---------- AI match ---------- */
@@ -1219,25 +1309,30 @@ const NEEDS=[
 (function(){
   const groups=[...new Set(CATS.map(c=>c.g))];
   $("#myCats").innerHTML=groups.map(g=>'<div class="grp"><b>'+esc(g)+'</b><div class="chips">'+CATS.filter(c=>c.g===g).map(c=>'<button type="button" class="chip" data-my="'+esc(c.n)+'">'+esc(c.n)+'</button>').join("")+'</div></div>').join("")+
-    '<div class="grp"><b>都不是</b><div class="chips"><button type="button" class="chip" data-my="其他專業">其他專業</button></div></div>';
-  $("#myCats").addEventListener("click",e=>{const b=e.target.closest("[data-my]");if(!b)return;myCat=b.dataset.my;$$("[data-my]").forEach(x=>x.classList.toggle("on",x===b));$("#goHint").textContent="已選：「"+myCat+"」，可以按了";renderTicket();renderTeam();});
-  $("#needs").innerHTML=NEEDS.map((n,i)=>'<button type="button" class="need" data-need="'+i+'" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+n.ic+'</svg><b>我需要'+esc(n.k)+'</b><span>'+sw(n.d)+'</span><span class="ck">✓</span></button>').join("");
+    '<div class="grp"><b>都不是</b><div class="chips"><button type="button" class="chip" data-my="其他專業">其他專業</button><div class="other-in" id="otherCat" hidden><input id="otherCatIn" type="text" maxlength="30" placeholder="請填你的專業，例如：美甲、寵物美容、旅遊規劃" autocomplete="off" aria-label="請填你的專業"></div></div></div>';
+  $("#myCats").addEventListener("click",e=>{const b=e.target.closest("[data-my]");if(!b)return;myCat=b.dataset.my;const oth=myCat==="其他專業";$("#otherCat").hidden=!oth;$$("[data-my]").forEach(x=>x.classList.toggle("on",x===b));if(oth){const v=$("#otherCatIn").value.trim();if(v)myCat="其他專業："+v;$("#otherCatIn").focus();$("#goHint").textContent=v?"已選：「"+myCat+"」，可以按了":"請在下方空格填你的專業";}else $("#goHint").textContent="已選：「"+myCat+"」，可以按了";renderTicket();renderTeam();});
+  $("#otherCatIn").addEventListener("input",e=>{const v=e.target.value.trim();myCat=v?"其他專業："+v:"其他專業";$("#goHint").textContent=v?"已選：「"+myCat+"」，可以按了":"請在下方空格填你的專業";renderTicket();renderTeam();});
+  $("#needs").innerHTML=NEEDS.map((n,i)=>'<button type="button" class="need" data-need="'+i+'" aria-pressed="false"><img src="images/needs/n'+i+'.webp" alt="'+esc(n.k)+'" loading="lazy" width="800" height="600"><span class="nb"><b>我需要'+esc(n.k)+'</b><span>'+esc(n.d)+'</span></span><span class="ck">✓</span></button>').join("");
   $("#needs").addEventListener("click",e=>{const b=e.target.closest("[data-need]");if(!b)return;const i=+b.dataset.need;needs.has(i)?needs.delete(i):needs.add(i);b.classList.toggle("on",needs.has(i));b.setAttribute("aria-pressed",needs.has(i));renderTicket();});
+  $("#needOtherIn").addEventListener("input",e=>{needOther=e.target.value.trim();renderTicket();});
 })();
 function rnd(s){let x=Math.sin(s*9301+49297)*233280;return x-Math.floor(x);}
 function doMatch(){
-  let sel=[...needs]; if(!sel.length) sel=[0,3,4,5];
+  let defs=[...needs].map(i=>({pool:P.filter(p=>NEEDS[i].cats.includes(p.c)),role:NEEDS[i].role,need:NEEDS[i].k}));
+  if(needOther){const ks=needOther.split(/[\s,，、；;]+/).filter(Boolean);const pool=P.filter(p=>ks.some(k=>[p.n,p.t,p.co,p.c,p.g].join(" ").toLowerCase().includes(k.toLowerCase())));
+    if(pool.length) defs.push({pool,role:"符合你要的「"+needOther+"」",need:needOther}); else toast("沒有直接符合「"+needOther+"」的夥伴，先用 AI 推薦，你的需求也會一起送給教練");}
+  if(!defs.length) defs=[0,3,4,5].map(i=>({pool:P.filter(p=>NEEDS[i].cats.includes(p.c)),role:NEEDS[i].role,need:NEEDS[i].k}));
+  lastDefs=defs;
   const used=new Set(), out=[];
-  const pools=sel.map(i=>P.filter(p=>NEEDS[i].cats.includes(p.c)&&p.c!==myCat));
+  const pools=defs.map(d=>d.pool.filter(p=>p.c!==myCat));
   let guard=0;
   while(out.length<8&&guard<200){guard++;
-    const idx=out.length%sel.length, pool=pools[idx].filter(p=>!used.has(p.k));
+    const idx=out.length%defs.length, pool=pools[idx].filter(p=>!used.has(p.k));
     if(!pool.length){ if(pools.every(pl=>pl.every(p=>used.has(p.k)))) break; continue;}
-    // prefer photo + category variety
     const scored=pool.map(p=>({p,s:rnd(p.k+seed*131)+(p.p?.5:0)-(out.filter(o=>o.p.c===p.c).length*.6)})).sort((a,b)=>b.s-a.s);
-    const p=scored[0].p; used.add(p.k); out.push({p,role:NEEDS[sel[idx]].role,need:NEEDS[sel[idx]].k});
+    const p=scored[0].p; used.add(p.k); out.push({p,role:defs[idx].role,need:defs[idx].need,di:idx});
   }
-  while(out.length<8){const rest=P.filter(p=>!used.has(p.k)&&p.p&&p.c!==myCat);const p=rest[Math.floor(rnd(seed+out.length)*rest.length)];used.add(p.k);out.push({p,role:"長期共玩者",need:"共玩"});}
+  while(out.length<8){const rest=P.filter(p=>!used.has(p.k)&&p.p&&p.c!==myCat);const p=rest[Math.floor(rnd(seed+out.length)*rest.length)];used.add(p.k);out.push({p,role:"長期共玩者",need:"共玩",di:-1});}
   lastMatch=out;
   const res=$("#mResult"), scan=$("#scan");
   res.classList.remove("on"); scan.classList.add("on");
@@ -1245,18 +1340,35 @@ function doMatch(){
   (function tick(t){const k=Math.min(1,(t-t0)/dur);nEl.textContent=Math.round(173*k);if(k<1)requestAnimationFrame(tick);else showMatch();})(t0);
   scan.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
 }
-function showMatch(){
+function showMatch(keep){
   $("#scan").classList.remove("on");
-  const sel=[...new Set(lastMatch.map(o=>o.need))].filter(x=>x!=="共玩");
-  $("#mOrbit").innerHTML=orbitHTML(lastMatch,'<div class="core"><div><b>我</b><span>'+esc(myCat||"你的專業")+'</span></div></div>',{r:39,sat:(o,x,y,i)=>'<div class="sat" style="left:'+x+'%;top:'+y+'%"><div class="sat-in" style="animation-delay:'+(i*.09)+'s"><button type="button" data-k="'+o.p.k+'" style="background:none;border:0;cursor:pointer;color:inherit;font:inherit">'+face(o.p)+'<b>'+esc(o.p.n)+'</b><em>'+esc(o.role)+'</em></button></div></div>'});
-  $("#mList").innerHTML=lastMatch.map(o=>'<div class="mcardp"><div class="top">'+face(o.p)+'<div style="min-width:0"><b>'+esc(o.p.n)+'</b><div class="role">'+esc(o.role)+'</div></div></div><p>'+sw(short(o.p))+'</p>'+(o.p.u?'<a href="'+esc(o.p.u)+'" target="_blank" rel="noopener">看他的品牌頁 →</a>':'')+'</div>').join("");
+  $("#mOrbit").innerHTML=orbitHTML(lastMatch,'<div class="core"><div><b>我</b><span>'+esc(myCat||"你的專業")+'</span></div></div>',{r:34,sat:(o,x,y,i)=>'<div class="sat" style="left:'+x+'%;top:'+y+'%"><div class="sat-in" style="animation-delay:'+(i*.09)+'s"><button type="button" data-k="'+o.p.k+'" style="background:none;border:0;cursor:pointer;color:inherit;font:inherit">'+face(o.p)+'<b>'+esc(o.p.n)+'</b><em>'+esc(o.role)+'</em></button></div></div>'});
+  $("#mList").innerHTML=lastMatch.map((o,i)=>'<div class="mcardp"><div class="top">'+face(o.p)+'<div style="min-width:0"><b>'+esc(o.p.n)+'</b><div class="role">'+esc(o.role)+'</div></div></div><p>'+sw(short(o.p))+'</p><div class="mc-act">'+(o.p.u?'<a href="'+esc(o.p.u)+'" target="_blank" rel="noopener">看他的品牌頁 →</a>':'<span></span>')+'<button type="button" class="swap" data-swap="'+i+'">換一位</button></div></div>').join("");
   $("#mResult").classList.add("on");
-  $("#mResult").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+  if(!keep){$("#mResult").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});setTimeout(showInvite,6000);}
   renderTicket();
-  setTimeout(showInvite,6000);
 }
+function swapOne(i){
+  const o=lastMatch[i]; if(!o) return; const used=new Set(lastMatch.map(x=>x.p.k)); const d=lastDefs[o.di];
+  let cand=d?d.pool.filter(p=>!used.has(p.k)&&p.c!==myCat):[];
+  if(!cand.length) cand=P.filter(p=>!used.has(p.k)&&p.p&&p.c!==myCat);
+  if(!cand.length){toast("沒有更多可以換的人了");return;}
+  seed++; const p=cand[Math.floor(rnd(seed*7+i)*cand.length)];
+  lastMatch[i]={p,role:o.role,need:o.need,di:o.di}; showMatch(true); toast("已把 "+o.p.n+" 換成 "+p.n);
+}
+$("#mList").addEventListener("click",e=>{const b=e.target.closest("[data-swap]");if(b)swapOne(+b.dataset.swap);});
+function resetAll(){
+  team.clear();lastMatch=[];needs.clear();needOther="";myCat="";seed=0;
+  $("#mResult").classList.remove("on");$("#scan").classList.remove("on");
+  $$("[data-my]").forEach(x=>x.classList.remove("on"));$("#otherCat").hidden=true;$("#otherCatIn").value="";
+  $$("[data-need]").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false");});$("#needOtherIn").value="";
+  $("#goHint").textContent="先選你的專業類別";
+  refreshAll();toast("已全部清空，可以重新選");
+  $("#match").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+}
+$$("[data-clear]").forEach(b=>b.onclick=resetAll);
 $("#mOrbit").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)openDetail(P[+b.dataset.k]);});
-$("#goMatch").onclick=()=>{ if(!myCat){toast("先在步驟 1 選你的專業類別");$("#myCats").scrollIntoView({behavior:"smooth",block:"center"});return;} seed=0; doMatch(); };
+$("#goMatch").onclick=()=>{ if(myCat==="其他專業"){toast("請先在步驟 1 的空格填你的專業");$("#otherCatIn").focus();return;} if(!myCat){toast("先在步驟 1 選你的專業類別");$("#myCats").scrollIntoView({behavior:"smooth",block:"center"});return;} seed=0; doMatch(); };
 $("#again").onclick=()=>{seed++;doMatch();};
 $("#addAll").onclick=()=>{let n=0;for(const o of lastMatch){if(team.size>=MAX)break;if(!team.has(o.p.k)){team.set(o.p.k,{p:o.p,how:"想合作"});n++;}}refreshAll(true);toast(n?"已把 "+n+" 位放進你的夢幻團隊":"他們都已經在團隊裡了");setTimeout(()=>$("#team").scrollIntoView({behavior:"smooth"}),500);};
 
@@ -1280,12 +1392,26 @@ function setCat(c,fromScroll,init){
   renderPick(true);
 }
 wheel.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;centerOn(b,true);setCat(b.dataset.cat);});
-let wT; wheel.addEventListener("scroll",()=>{
-  if(innerWidth<=860) return; clearTimeout(wT);
-  const mid=wheel.scrollTop+wheel.clientHeight/2; let best=null,bd=1e9;
-  $$("#wheel [data-cat]").forEach(b=>{const d=Math.abs(b.offsetTop+b.offsetHeight/2-mid);
-    b.style.opacity=Math.max(.28,1-d/300); b.style.transform="perspective(400px) rotateX("+Math.max(-50,Math.min(50,(b.offsetTop+b.offsetHeight/2-mid)/-6))+"deg)";
+/* ---------- 嗒嗒嗒音效（WebAudio，不用任何音檔） ---------- */
+let AC=null, snd=true; try{snd=localStorage.getItem("tm_snd")!=="0";}catch(e){}
+function ac(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}} if(AC&&AC.state==="suspended") AC.resume().catch(()=>{}); return AC; }
+["pointerdown","keydown","touchend","wheel"].forEach(ev=>addEventListener(ev,ac,{passive:true}));
+function tick(){
+  if(!snd||!AC||AC.state!=="running") return; const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain();
+  o.type="square"; o.frequency.setValueAtTime(1900,t); o.frequency.exponentialRampToValueAtTime(650,t+.03);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.1,t+.003); g.gain.exponentialRampToValueAtTime(.0001,t+.05);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+.06);
+}
+const sndTog=$("#sndTog"); const sndLbl=()=>{sndTog.textContent=snd?"🔊 音效：開":"🔇 音效：關";};
+sndLbl(); sndTog.onclick=()=>{snd=!snd;try{localStorage.setItem("tm_snd",snd?"1":"0");}catch(e){} sndLbl(); if(snd){ac();setTimeout(tick,30);}};
+let wT,lastNear=null,lastTk=0;
+wheel.addEventListener("scroll",()=>{
+  const h=innerWidth<=860, mid=h?wheel.scrollLeft+wheel.clientWidth/2:wheel.scrollTop+wheel.clientHeight/2; let best=null,bd=1e9;
+  $$("#wheel [data-cat]").forEach(b=>{const c=h?b.offsetLeft+b.offsetWidth/2:b.offsetTop+b.offsetHeight/2,d=Math.abs(c-mid);
+    if(!h){b.style.opacity=Math.max(.28,1-d/300); b.style.transform="perspective(400px) rotateX("+Math.max(-50,Math.min(50,(c-mid)/-6))+"deg)";}
     if(d<bd){bd=d;best=b;}});
+  if(best&&best!==lastNear){ if(lastNear){const n=performance.now(); if(n-lastTk>30){lastTk=n;tick();}} lastNear=best; }
+  if(h) return; clearTimeout(wT);
   wT=setTimeout(()=>{if(best)setCat(best.dataset.cat,true);},140);
 },{passive:true});
 $("#kw").addEventListener("input",e=>{kw=e.target.value.trim();renderPick(true);});
@@ -1295,15 +1421,14 @@ function renderPick(anim){
   else{list=P.filter(p=>p.c===curCat);$("#pTitle").innerHTML=esc(curCat)+"<small>"+list.length+" 位</small>";}
   const g=$("#pGrid");
   if(!list.length){g.innerHTML='<div class="p-empty">找不到符合的夥伴，換個關鍵字，或轉動左邊的分類試試。</div>';return;}
-  g.innerHTML=list.map((p,i)=>{const s=team.get(p.k), how=s&&s.how;
-    return '<article class="pcard'+(s?" sel":"")+'" style="'+(anim?'animation-delay:'+(i*.04)+'s':'animation:none')+'"><button class="ph" type="button" data-open="'+p.k+'">'+face(p)+'<span style="min-width:0"><b>'+esc(p.n)+'</b><span>'+sw(short(p))+'</span></span></button><p>'+sw(p.co)+'</p>'+
-    '<div class="acts">'+["欣賞","想合作","想認識"].map(h=>'<button type="button" class="act'+(h==="想合作"?" co":"")+(how===h?" on":"")+'" data-k="'+p.k+'" data-h="'+h+'" aria-pressed="'+(how===h)+'">'+h+'</button>').join("")+'</div></article>';}).join("");
+  g.innerHTML=list.map((p,i)=>{const s=team.get(p.k);
+    return '<article class="pcard'+(s?" sel":"")+'" style="'+(anim?'animation-delay:'+(i*.04)+'s':'animation:none')+'"><button class="pc-main" type="button" data-open="'+p.k+'">'+face(p)+'<b>'+esc(p.n)+'</b><span>'+esc(short(p))+'</span></button><button type="button" class="pc-add'+(s?" on":"")+'" data-add="'+p.k+'" aria-pressed="'+(!!s)+'" aria-label="'+(s?"移出夢幻團隊":"加入夢幻團隊")+'：'+esc(p.n)+'">'+(s?"✓":"＋")+'</button></article>';}).join("");
 }
 $("#pGrid").addEventListener("click",e=>{
   const o=e.target.closest("[data-open]"); if(o){openDetail(P[+o.dataset.open]);return;}
-  const b=e.target.closest("[data-h]"); if(!b) return; const p=P[+b.dataset.k], s=team.get(p.k);
-  if(s&&s.how===b.dataset.h){removeTeam(p.k);toast(p.n+" 已移出團隊");return;}
-  addTeam(p,b.dataset.h,b.closest(".pcard").querySelector("img,.ini"));
+  const a=e.target.closest("[data-add]"); if(!a) return; const p=P[+a.dataset.add];
+  if(team.has(p.k)){removeTeam(p.k);toast(p.n+" 已移出團隊");return;}
+  addTeam(p,"想合作",a.closest(".pcard").querySelector("img,.ini"));
 });
 
 /* ---------- ECO relay ---------- */
@@ -1341,7 +1466,7 @@ $("#ecoPlay").onclick=()=>{ if(ecoTimer){stopEco();return;} $("#ecoPlay").textCo
 
 /* ---------- GOV people ---------- */
 const GOV={"李美芬":"政府與企業間的橋樑，補助資源媒合","鍾小惠 Vicky":"20 年以上政府補助申請經驗","張嘉仁顧問":"30 年研發創新與補助計畫輔導","王彤":"協助近百間中小企業參與補助計畫","李文財":"高雄青年創業輔導與資源串接","朱志成顧問":"經濟部創業暨品牌輔導顧問","李中閔":"高雄商圈總幹事、職能發展協會","徐嘉成":"臺中市青年諮詢委員會組長","曾志雄博士":"成大資工博士、科技研發導入","林泓丞":"大學兼任講師、影像導演"};
-$("#govPpl").innerHTML=P.filter(p=>GOV[p.n]).map(p=>'<button class="gp" type="button" data-k="'+p.k+'">'+face(p)+'<b>'+esc(p.n)+'</b><span>'+sw(GOV[p.n])+'</span></button>').join("");
+$("#govPpl").innerHTML=P.filter(p=>GOV[p.n]).map(p=>'<button class="gp" type="button" data-k="'+p.k+'">'+face(p)+'<span class="gb"><b>'+esc(p.n)+'</b><span class="gd">'+esc(GOV[p.n])+'</span></span></button>').join("");
 $("#govPpl").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)openDetail(P[+b.dataset.k]);});
 
 /* ---------- WITNESS 51 ---------- */
@@ -1381,12 +1506,13 @@ $("#intent").addEventListener("click",e=>{const b=e.target.closest("[data-i]");i
 let noteTouched=false;
 $("#fNote").addEventListener("input",()=>noteTouched=true);
 ["fName","fPhone"].forEach(id=>$("#"+id).addEventListener("input",renderTicket));
+function needTxt(){return [...[...needs].map(i=>NEEDS[i].k),needOther].filter(Boolean).join("、");}
 function brief(){
   const list=[...team.values()], L=[];
   L.push("【1225 創始席次入席卡】");
   if(intent) L.push("我的想法："+intent);
   L.push("我的專業："+(myCat||"（還沒選）"));
-  L.push("我需要："+([...needs].map(i=>NEEDS[i].k).join("、")||"（還沒選）"));
+  L.push("我需要："+(needTxt()||"（還沒選）"));
   if(quals.size) L.push("無限玩家："+[...quals].join("、"));
   if(list.length){L.push("我的夢幻團隊（"+list.length+" 位）：");list.forEach((s,i)=>L.push((i+1)+". "+s.p.n+"｜"+s.p.c+"｜"+s.how));}
   else if(lastMatch.length) L.push("AI 配對隊友："+lastMatch.map(o=>o.p.n+"（"+o.role+"）").join("、"));
@@ -1397,10 +1523,10 @@ function renderTicket(){
   $("#tkName").textContent=nm||"你的名字";
   $("#tkIntent").textContent=intent||"選一個你現在的想法";
   $("#tkCat").textContent=myCat||"還沒選";
-  $("#tkNeeds").textContent=[...needs].map(i=>NEEDS[i].k).join("、")||"還沒選";
+  $("#tkNeeds").textContent=needTxt()||"還沒選";
   $("#tkQual").textContent=quals.size+" / 4 項";
   const list=[...team.values()];
-  $("#tkTeam").innerHTML='<span class="me">我</span>'+list.map(s=>face(s.p)).join("")+(list.length?"":'<span style="font-size:20px;color:#5e4a22;margin-left:8px">隊友會出現在這裡</span>');
+  const tt=$("#tkTeam"); tt.style.setProperty("--c",list.length>8?5:4); tt.innerHTML=list.length?list.map(s=>face(s.p)).join(""):'<span class="ph0">隊友會出現在這裡</span>';
   if(!noteTouched) $("#fNote").value=brief();
 }
 $("#joinForm").addEventListener("submit",()=>{ if(!noteTouched) $("#fNote").value=brief(); }, true);
