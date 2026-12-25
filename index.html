@@ -1465,7 +1465,7 @@ function stopEco(){clearInterval(ecoTimer);ecoTimer=null;$("#ecoPlay").textConte
 $("#ecoPlay").onclick=()=>{ if(ecoTimer){stopEco();return;} $("#ecoPlay").textContent="暫停"; ecoTimer=setInterval(()=>{ if(ecoI>=ECO.length-1){stopEco();toast("八棒接完：同一位老闆，被一整支隊伍服務");return;} showEco(ecoI+1);},1900); showEco(0); };
 
 /* ---------- GOV people ---------- */
-const GOV={"李美芬":"政府與企業間的橋樑，補助資源媒合","鍾小惠 Vicky":"20 年以上政府補助申請經驗","張嘉仁顧問":"30 年研發創新與補助計畫輔導","王彤":"協助近百間中小企業參與補助計畫","李文財":"高雄青年創業輔導與資源串接","朱志成顧問":"經濟部創業暨品牌輔導顧問","李中閔":"高雄商圈總幹事、職能發展協會","徐嘉成":"臺中市青年諮詢委員會組長","曾志雄博士":"成大資工博士、科技研發導入","林泓丞":"大學兼任講師、影像導演"};
+const GOV={"李美芬":"政府與企業間的橋樑，補助資源媒合","鍾小惠 Vicky":"20 年以上政府補助申請經驗","張嘉仁顧問":"30 年研發創新與補助計畫輔導","邱裕榮":"當 AI 遇上農業，從媒體到使命的跨界行者","李文財":"高雄青年創業輔導與資源串接","朱志成顧問":"經濟部創業暨品牌輔導顧問","李中閔":"高雄商圈總幹事、職能發展協會","徐嘉成":"臺中市青年諮詢委員會組長","曾志雄博士":"成大資工博士、科技研發導入","林泓丞":"大學兼任講師、影像導演"};
 $("#govPpl").innerHTML=P.filter(p=>GOV[p.n]).map(p=>'<button class="gp" type="button" data-k="'+p.k+'">'+face(p)+'<span class="gb"><b>'+esc(p.n)+'</b><span class="gd">'+esc(GOV[p.n])+'</span></span></button>').join("");
 $("#govPpl").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)openDetail(P[+b.dataset.k]);});
 
@@ -1498,7 +1498,7 @@ $("#govPpl").addEventListener("click",e=>{const b=e.target.closest("[data-k]");i
 /* ---------- QUAL ㉝ ---------- */
 $("#qualGrid").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const k=b.dataset.q;quals.has(k)?quals.delete(k):quals.add(k);b.classList.toggle("on",quals.has(k));b.setAttribute("aria-pressed",quals.has(k));
   $("#qN").textContent=quals.size; const r=$("#qualRes");
-  r.innerHTML='<span>已符合 <b>'+quals.size+'</b> / 4 項</span>'+(quals.size===4?'<b>你就是我們要找的無限玩家。</b><a class="btn gold" href="#join">去坐上同一張桌</a>':'');
+  r.innerHTML='<span>已符合 <b id="qN">'+quals.size+'</b> / 4 項</span>'+(quals.size===4?'<b>你就是我們要找的無限玩家。</b><a class="btn gold" href="#join">去坐上同一張桌</a>':'');
   if(quals.size===4) confetti(); renderTicket();});
 
 /* ---------- JOIN ticket ---------- */
