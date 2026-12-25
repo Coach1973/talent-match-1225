@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>市場那麼大，唯有合作拿得下｜人才軍火庫 1225（Google DemoLab 設計對照版）</title>
+<meta name="description" content="173 位一對一深聊過的真實夥伴，477 則真人見證。反直覺思考 10 秒鐘，一鍵 AI 媒合你的事業夢想需要的資源、人才、客戶與夥伴。">
+<meta property="og:title" content="市場那麼大，唯有合作拿得下｜人才軍火庫 1225（DemoLab 設計對照版）">
+<meta property="og:description" content="以 Google Gemini DemoLab 官方前端設計心法重塑：極致排印、高反差藝廊美學、零視覺噪音，173 位真人資料與互動 100% 保留。">
+<meta property="og:image" content="https://event.bymyway.com/curated/talent-match-1225/images/og.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Google Gemini DemoLab (gemini-frontend-design) Redesign
+   - Beyond Beige: Architectural Gallery Ivory (#f8faf8) + Deep Obsidian Forest (#071412) + Signal Emerald (#0b5d4c) + Champagne Brass (#c59632)
+   - Strict 2 Font Families (Noto Serif TC + Noto Sans TC, tabular-nums)
+   - Strict 3 Body Size Steps (--fs-h, --fs-body: 19px, --fs-sm: 15px); Hero H1 & Wordmark exempt
+   - Zero eyebrow kickers, zero decorative chips/badges, zero nested card cages, zero transition:all
+   ========================================================================== */
+:root{
+  color-scheme:light;
+  --bg:#f8faf8;
+  --surface:#edf2ef;
+  --surface2:#e2eae5;
+  --white:#ffffff;
+  --obsidian:#071412;
+  --obsidian2:#0e231f;
+  --obsidian3:#15322c;
+  --ink:#0f1c19;
+  --ink2:#42524d;
+  --ink3:#5c6c67;
+  --on-dark:#f4f6f4;
+  --on-dark2:#b7c4bf;
+  --accent:#0b5d4c;
+  --accent-hi:#0e745f;
+  --brass:#c59632;
+  --brass-soft:#e8c775;
+  --line:rgba(15,28,25,.12);
+  --line-dark:rgba(244,246,244,.14);
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --fs-h:clamp(32px,3.8vw,52px);
+  --fs-body:19px;
+  --fs-sm:15px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:var(--fs-body);
+  line-height:1.72;
+  word-break:keep-all;
+  line-break:strict;
+  overflow-wrap:break-word;
+  overflow-x:clip;
+  padding-bottom:0;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+*{font-variant-numeric:tabular-nums}
+@media (max-width:560px){body{word-break:normal;overflow-wrap:anywhere}}
+.nw,.w{white-space:nowrap}
+span.nw{display:inline!important;margin:0!important;padding:0!important;background:none!important;border:0!important}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:4px}
+button{font-family:inherit;font-size:var(--fs-body)}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+@media (max-width:640px){.wrap{padding:0 20px}}
+section{position:relative;padding:128px 0}
+@media (max-width:768px){section{padding:84px 0}}
+
+h1,h2,h3,p{text-wrap:pretty}
+h2{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:var(--fs-h);
+  line-height:1.18;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+h3{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:var(--fs-body);
+  line-height:1.45;
+  color:var(--ink);
+}
+.lead{
+  font-size:var(--fs-body);
+  color:var(--ink2);
+  max-width:58ch;
+  margin-top:20px;
+}
+.sec-head{max-width:780px;margin-bottom:64px}
+@media (max-width:768px){.sec-head{margin-bottom:44px}}
+
+/* Reveal (never stuck invisible if reduced motion) */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* Buttons — brisk, explicit properties, zero breath-loop clutter */
+.btn{
+  position:relative;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:54px;
+  padding:13px 30px;
+  border-radius:999px;
+  border:0;
+  cursor:pointer;
+  font-size:var(--fs-body);
+  font-weight:700;
+  letter-spacing:.02em;
+  text-decoration:none;
+  color:#fff;
+  background:var(--accent);
+  transition:transform .18s var(--ease),background-color .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease);
+}
+.btn:hover{transform:translateY(-2px);background:var(--accent-hi)}
+.btn.gold{background:var(--brass-soft);color:#0b1512}
+.btn.gold:hover{background:#f3d78d}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid rgba(15,28,25,.32)}
+.btn.line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,.wheel button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2.5px solid var(--brass-soft);
+  outline-offset:3px;
+}
+
+/* ---------- TOPBAR (borderless at y=0, clean separation when scrolled) ---------- */
+.topbar{
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:80;
+  background:transparent;
+  border-bottom:1px solid transparent;
+  transition:background-color .24s var(--ease),border-color .24s var(--ease);
+}
+.topbar.scrolled{
+  background:rgba(248,250,248,.97);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom-color:var(--line);
+}
+.topbar .in{
+  max-width:1280px;
+  margin:0 auto;
+  padding:18px 32px;
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+@media (max-width:640px){.topbar .in{padding:14px 20px}}
+.brand{
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:-.01em;
+  color:var(--on-dark);
+  text-decoration:none;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transition:color .2s var(--ease);
+}
+.brand b{color:var(--brass-soft);font-weight:900}
+.topbar.scrolled .brand{color:var(--ink)}
+.topbar.scrolled .brand b{color:var(--accent)}
+.topnav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.topnav a{
+  font-size:var(--fs-sm);
+  font-weight:500;
+  color:rgba(244,246,244,.82);
+  text-decoration:none;
+  padding:7px 13px;
+  border-radius:999px;
+  white-space:nowrap;
+  transition:background-color .18s var(--ease),color .18s var(--ease);
+}
+.topnav a:hover,.topnav a.on{background:rgba(244,246,244,.14);color:#fff}
+.topbar.scrolled .topnav a{color:var(--ink2)}
+.topbar.scrolled .topnav a:hover,.topbar.scrolled .topnav a.on{background:var(--surface);color:var(--ink)}
+.nav-orig{
+  margin-left:8px;
+  border:1px solid rgba(232,199,117,.45);
+  color:var(--brass-soft)!important;
+}
+.topbar.scrolled .nav-orig{
+  border-color:rgba(11,93,76,.3);
+  color:var(--accent)!important;
+}
+.burger{
+  display:none;
+  margin-left:auto;
+  background:rgba(244,246,244,.14);
+  color:#fff;
+  border:1px solid rgba(244,246,244,.28);
+  border-radius:999px;
+  font-size:var(--fs-sm);
+  font-weight:700;
+  padding:8px 18px;
+  cursor:pointer;
+}
+.topbar.scrolled .burger{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:1080px){
+  .burger{display:inline-flex}
+  .topnav{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;
+    background:var(--obsidian);
+    border-bottom:1px solid var(--line-dark);
+    padding:12px 20px 20px;
+    display:none;
+  }
+  .topbar.scrolled .topnav{background:var(--bg);border-bottom-color:var(--line)}
+  .topnav.open{display:flex}
+  .topnav a{font-size:var(--fs-body);padding:12px 14px}
+  .nav-orig{margin-left:0;margin-top:6px;text-align:center}
+}
+.progress{
+  position:absolute;left:0;bottom:-1px;height:2px;
+  background:var(--brass-soft);
+  width:0;
+}
+
+/* ---------- HERO (Full-bleed y=0 monumental centered headline + wide living gallery stage) ---------- */
+.hero{
+  position:relative;
+  min-height:94dvh;
+  padding:138px 0 56px;
+  background:
+    radial-gradient(960px 540px at 50% 18%, rgba(18,86,70,.42) 0%, transparent 70%),
+    radial-gradient(640px 400px at 80% 82%, rgba(197,150,50,.12) 0%, transparent 70%),
+    var(--obsidian);
+  color:var(--on-dark);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.hero-core{
+  text-align:center;
+  max-width:1040px;
+  margin:0 auto;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:clamp(42px,6.8vw,92px);
+  line-height:1.08;
+  letter-spacing:-.025em;
+  color:#ffffff;
+}
+.hero h1 .hl{color:var(--brass-soft)}
+.hero-sub{
+  margin:28px auto 0;
+  max-width:46ch;
+  font-size:var(--fs-body);
+  color:var(--on-dark2);
+  line-height:1.72;
+}
+.hero-cta{
+  margin-top:38px;
+  display:flex;
+  justify-content:center;
+}
+/* Wide gallery stage below hero CTA */
+.wall-stage{margin-top:56px;width:100%}
+.wall{
+  position:relative;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+}
+.wall .row{display:flex;align-items:flex-start;width:max-content;gap:22px;animation:mq 135s linear infinite}
+.wall:hover .row{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ava{
+  flex:0 0 auto;
+  width:96px;
+  text-align:center;
+  cursor:pointer;
+  background:none;
+  border:0;
+  padding:4px 0;
+  transition:transform .2s var(--ease);
+}
+.ava:hover{transform:translateY(-4px)}
+.ava img,.ava .ini{
+  width:88px;height:88px;margin:0 auto;
+  border-radius:50%;
+  object-fit:cover;object-position:center 28%;
+  border:2px solid rgba(232,199,117,.45);
+  background:var(--obsidian3);
+}
+.ava .ini{
+  display:grid;place-items:center;
+  font-family:var(--serif);font-size:28px;font-weight:700;color:var(--brass-soft);
+}
+.ava span{
+  display:block;
+  width:100%;
+  font-size:var(--fs-sm);
+  font-weight:500;
+  color:var(--on-dark2);
+  margin-top:8px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hero-foot{
+  margin-top:44px;
+  padding-top:28px;
+  border-top:1px solid var(--line-dark);
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:16px 32px;
+}
+.hero-foot .gift{
+  font-family:var(--serif);
+  font-size:var(--fs-body);
+  font-weight:700;
+  color:#ffffff;
+}
+.hero-foot .gift b{color:var(--brass-soft);font-weight:900}
+.hero-foot .wall-cap{
+  font-size:var(--fs-sm);
+  color:var(--on-dark2);
+}
+@media (max-width:768px){
+  .hero{padding:116px 0 56px;min-height:auto}
+  .wall-stage{margin-top:48px}
+  .ava{width:82px}
+  .ava img,.ava .ini{width:72px;height:72px}
+}
+
+/* ---------- INFINITE (Editorial 4-column hairline timeline — no ornate cards) ---------- */
+#infinite{
+  background:var(--obsidian2);
+  color:var(--on-dark);
+  border-top:1px solid var(--line-dark);
+  overflow:hidden;
+}
+#infFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.4}
+#infinite .wrap{position:relative;z-index:2}
+#infinite h2{color:#ffffff}
+#infinite .lead{color:var(--on-dark2)}
+.deck{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  border-top:1px solid var(--line-dark);
+}
+.tcard{
+  padding:36px 28px 36px 0;
+  border-right:1px solid var(--line-dark);
+}
+.tcard:not(:first-child){padding-left:28px}
+.tcard:last-child{border-right:0;padding-right:0}
+.tcard-in{height:100%;display:flex;flex-direction:column}
+.tc-big{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:var(--fs-h);
+  line-height:1;
+  color:var(--brass-soft);
+  margin-bottom:20px;
+}
+.tc-big small{font-size:var(--fs-body);font-weight:700;margin-left:4px}
+.tcard h3{color:#ffffff;font-size:var(--fs-body);font-weight:900;margin-bottom:4px}
+.tcard .en{font-size:var(--fs-sm);color:var(--brass-soft);margin-bottom:16px}
+.tcard p{font-size:var(--fs-body);color:var(--on-dark2);line-height:1.72}
+.tcard q{
+  display:block;
+  margin-top:18px;
+  padding-left:14px;
+  border-left:2px solid var(--brass-soft);
+  font-family:var(--serif);
+  font-size:var(--fs-sm);
+  color:#fff;
+  quotes:"「" "」";
+}
+.tcard.final{background:linear-gradient(180deg,rgba(11,93,76,.22),transparent)}
+.inf-line{
+  margin-top:64px;
+  padding-top:32px;
+  border-top:1px solid var(--line-dark);
+  font-family:var(--serif);
+  font-size:var(--fs-h);
+  font-weight:900;
+  line-height:1.35;
+  color:#ffffff;
+  max-width:26ch;
+}
+.inf-line em{font-style:normal;color:var(--brass-soft)}
+@media (max-width:1024px){
+  .deck{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tcard{padding:28px 20px;border-bottom:1px solid var(--line-dark)}
+  .tcard:nth-child(2n){border-right:0}
+  .tcard:first-child{padding-left:0}
+}
+@media (max-width:640px){
+  .deck{grid-template-columns:1fr}
+  .tcard,.tcard:not(:first-child){padding:28px 0;border-right:0}
+}
+
+/* ---------- VS (Full-bleed editorial photo spreads, crisp typographic contrast) ---------- */
+#vs{background:var(--bg)}
+.vs-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);
+  align-items:stretch;
+  margin-bottom:44px;
+}
+.vs-row:last-of-type{margin-bottom:0}
+.vs-side{
+  position:relative;
+  min-width:0;
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--obsidian);
+  color:#fff;
+  isolation:isolate;
+}
+.vs-side figure{position:relative;aspect-ratio:4/3}
+.vs-side img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .9s var(--ease),filter .4s var(--ease);
+}
+.vs-side.fin img{filter:grayscale(.65) contrast(1.04) brightness(.88)}
+.vs-side:hover img{transform:scale(1.035)}
+.vs-side figcaption{
+  position:absolute;inset:auto 0 0 0;
+  padding:84px 28px 26px;
+  background:linear-gradient(180deg,transparent,rgba(7,20,18,.9) 56%);
+}
+.vs-side .who{
+  display:block;
+  font-size:var(--fs-sm);
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px;
+}
+.vs-side.fin .who{color:var(--on-dark2)}
+.vs-side.inf .who{color:var(--brass-soft)}
+.vs-side h3{font-size:var(--fs-h);font-weight:900;color:#fff;line-height:1.18}
+.vs-side p{font-size:var(--fs-body);color:rgba(244,246,244,.9);margin-top:8px}
+.vs-mid{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;text-align:center;
+}
+.vs-mid .k{
+  font-family:var(--serif);font-weight:900;font-size:var(--fs-sm);
+  line-height:1.5;color:var(--ink2);
+}
+.vs-mid svg{width:44px}
+.vs-mid .arrow{stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1s var(--ease)}
+.vs-row.in .vs-mid .arrow{stroke-dashoffset:0}
+.vs-foot{
+  margin-top:72px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  border-top:1px solid var(--line);
+}
+.vs-foot div{padding:32px 36px 0 0;min-width:0}
+.vs-foot div+div{padding-left:36px;padding-right:0;border-left:1px solid var(--line)}
+.vs-foot b{font-family:var(--serif);font-size:var(--fs-body);font-weight:900;color:var(--ink)}
+.vs-foot p{font-size:var(--fs-body);color:var(--ink2);margin-top:8px}
+.vs-quote{
+  margin-top:56px;
+  padding-top:40px;
+  border-top:1px solid var(--line);
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:var(--fs-h);
+  color:var(--accent);
+  line-height:1.3;
+}
+.vs-quote small{
+  display:block;
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:var(--fs-sm);
+  color:var(--ink3);
+  margin-top:12px;
+}
+@media (max-width:860px){
+  .vs-row{grid-template-columns:1fr;gap:14px}
+  .vs-mid{flex-direction:row;padding:4px 0}
+  .vs-mid .k br{display:none}
+  .vs-mid svg{transform:rotate(90deg);width:32px}
+  .vs-foot{grid-template-columns:1fr}
+  .vs-foot div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:24px}
+}
+
+/* ---------- MOAT (Asymmetric editorial split, hairline dividers, zero card cages) ---------- */
+#moat{background:var(--surface)}
+.moat{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:56px;
+  border-top:1px solid var(--line);
+  padding-top:48px;
+}
+.mcard{min-width:0}
+.mcard h3{
+  font-size:var(--fs-h);
+  font-weight:900;
+  line-height:1.25;
+  margin-bottom:20px;
+}
+.mcard p{font-size:var(--fs-body);color:var(--ink2);max-width:52ch}
+.mcard p+p{margin-top:14px}
+.mosaic{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:6px;
+  margin-top:32px;
+}
+.mosaic img,.mosaic i{
+  width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;
+  opacity:.18;filter:grayscale(1);
+  transition:opacity .45s var(--ease),filter .45s var(--ease),transform .45s var(--ease);
+}
+.mosaic i{background:var(--surface2)}
+.mosaic .lit{opacity:1;filter:none;transform:scale(1.05)}
+.mosaic-cap{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font-size:var(--fs-sm);color:var(--ink3);margin-top:14px;
+}
+.mosaic-cap b{color:var(--accent);font-size:var(--fs-body);font-weight:900}
+.friends{margin-top:36px}
+.friends svg{width:100%;max-width:440px;height:auto}
+.fr-list{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  margin-top:24px;
+  border-top:1px solid var(--line);
+  padding-top:16px;
+}
+.fr-list span{
+  font-size:var(--fs-sm);font-weight:700;color:var(--accent);
+}
+@media (max-width:900px){
+  .moat{grid-template-columns:1fr;gap:48px}
+  .mosaic{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+
+/* ---------- AI MATCH (Clean open workspace, hairline steps, no nested boxes) ---------- */
+#match{background:var(--bg)}
+.m-grid{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{padding:44px 0;border-bottom:1px solid var(--line)}
+.step-h{display:flex;align-items:baseline;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.step-h .sn{
+  font-family:var(--serif);font-weight:900;font-size:var(--fs-h);line-height:1;color:var(--accent);
+}
+.step-h h3{font-size:var(--fs-body);font-weight:900}
+.step-h small{font-size:var(--fs-sm);color:var(--ink3)}
+.grp{
+  display:grid;grid-template-columns:180px minmax(0,1fr);gap:14px;align-items:start;
+  padding:14px 0;border-top:1px solid var(--line);
+}
+.grp:first-of-type{border-top:0;padding-top:0}
+.grp>b{font-size:var(--fs-sm);color:var(--ink3);font-weight:700;padding-top:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-size:var(--fs-sm);font-weight:500;
+  padding:8px 16px;border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--white);color:var(--ink);
+  cursor:pointer;
+  transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease);
+}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.need{
+  position:relative;text-align:left;min-width:0;
+  border-radius:14px;border:1.5px solid var(--line);
+  background:var(--white);cursor:pointer;overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:border-color .18s var(--ease),transform .18s var(--ease);
+}
+.need:hover{border-color:var(--accent);transform:translateY(-2px)}
+.need img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.need .nb{padding:14px 16px 16px;display:block}
+.need .nb b{display:block;font-family:var(--serif);font-size:var(--fs-body);font-weight:700;color:var(--ink)}
+.need .nb span{display:block;font-size:var(--fs-sm);color:var(--ink3);line-height:1.5;margin-top:4px}
+.need .ck{
+  position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;
+  border:1.5px solid #fff;background:rgba(7,20,18,.55);
+  display:grid;place-items:center;color:#fff;font-size:var(--fs-sm);
+}
+.need.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.need.on .ck{background:var(--accent);border-color:var(--accent)}
+.need-other{margin-top:20px;display:grid;gap:8px;max-width:640px}
+.need-other label{font-size:var(--fs-sm);font-weight:700;color:var(--ink2)}
+.need-other input{
+  font-size:var(--fs-body);padding:12px 16px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--white);color:var(--ink);font-family:inherit;
+}
+@media (max-width:1000px){
+  .needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grp{grid-template-columns:1fr}
+  .grp>b{padding-top:0}
+}
+
+.go-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.go-row .hint{font-size:var(--fs-sm);color:var(--ink3)}
+.go-row .text-reset{
+  background:none;border:0;color:var(--ink3);font-size:var(--fs-sm);
+  text-decoration:underline;cursor:pointer;padding:6px 4px;
+}
+.go-row .text-reset:hover{color:var(--ink)}
+
+.scan{
+  display:none;margin-top:28px;text-align:center;padding:44px 20px;
+  border-radius:18px;background:var(--obsidian);color:var(--brass-soft);
+}
+.scan.on{display:block}
+.scan .radar{
+  width:140px;height:140px;margin:0 auto 18px;border-radius:50%;position:relative;
+  background:radial-gradient(circle,rgba(232,199,117,.16) 0 30%,transparent 31%),
+             repeating-radial-gradient(circle,transparent 0 24px,rgba(232,199,117,.22) 25px 26px);
+  overflow:hidden;
+}
+.scan .radar::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(232,199,117,.55),transparent 28%);
+  animation:spin 1.1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scan p{font-size:var(--fs-body)}
+.scan b{font-size:var(--fs-h);font-family:var(--serif)}
+
+/* Orbit stage */
+.result{display:none;margin-top:32px}
+.result.on{display:block;animation:fadeUp .5s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+.orbit-stage{
+  position:relative;border-radius:20px;
+  background:radial-gradient(circle at 50% 50%,#12332c 0%,var(--obsidian) 72%);
+  overflow:hidden;padding:32px 20px;
+}
+.orbit{position:relative;width:min(700px,100%);aspect-ratio:1;margin:0 auto}
+.orbit svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.orbit .ringA{position:absolute;inset:16%;border-radius:50%;border:1px dashed rgba(232,199,117,.35)}
+.orbit .ringB{position:absolute;inset:28%;border-radius:50%;border:1px solid rgba(232,199,117,.14)}
+.orbit .rotor{position:absolute;inset:0;animation:spin 90s linear infinite}
+.orbit .sat{position:absolute;width:0;height:0;margin:0;text-align:center;animation:spin 90s linear infinite reverse}
+.orbit .sat .sat-in{position:absolute;left:-72px;top:-44px;width:144px}
+.orbit:hover .rotor,.orbit:hover .sat,.orbit:hover .slot{animation-play-state:paused}
+.sat img,.sat .ini{
+  width:82px;height:82px;margin:0 auto;border-radius:50%;
+  object-fit:cover;object-position:center 28%;
+  border:2px solid var(--brass-soft);background:var(--obsidian3);
+}
+.sat .ini{display:grid;place-items:center;font-family:var(--serif);font-size:26px;font-weight:700;color:var(--brass-soft)}
+.sat b{display:block;font-size:var(--fs-sm);color:#fff;margin-top:6px;line-height:1.3}
+.sat em{display:block;font-style:normal;font-size:var(--fs-sm);color:var(--brass-soft);margin-top:2px}
+.core{
+  position:absolute;left:50%;top:50%;width:32%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:var(--brass-soft);color:#091411;padding:12px;
+  box-shadow:0 0 0 10px rgba(232,199,117,.14);
+}
+.core b{display:block;font-family:var(--serif);font-weight:900;font-size:var(--fs-body);line-height:1.2}
+.core span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--fs-sm);font-weight:700;margin-top:4px}
+.orbit-cap{text-align:center;color:var(--on-dark2);font-size:var(--fs-sm);margin-top:16px}
+
+.mlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.mcardp{
+  min-width:0;background:var(--white);border:1px solid var(--line);border-radius:14px;
+  padding:18px;display:flex;flex-direction:column;gap:8px;
+}
+.mcardp .top{display:flex;gap:12px;align-items:center}
+.mcardp img,.mcardp .ini{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 28%;flex:0 0 auto;background:var(--surface2)}
+.mcardp .ini{display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:22px;color:var(--accent)}
+.mcardp b{font-size:var(--fs-body);line-height:1.3}
+.mcardp .role{font-size:var(--fs-sm);color:var(--accent);font-weight:700}
+.mcardp p{font-size:var(--fs-sm);color:var(--ink2);line-height:1.6}
+.mc-act{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
+.mcardp a{font-size:var(--fs-sm);font-weight:500}
+.swap{
+  font-size:var(--fs-sm);font-weight:700;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;
+  transition:background-color .16s var(--ease),color .16s var(--ease);
+}
+.swap:hover{background:var(--ink);color:#fff}
+.res-note{margin-top:24px;font-size:var(--fs-body);color:var(--ink2)}
+.res-note strong{color:var(--ink)}
+.res-act{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px;align-items:center}
+@media (max-width:1000px){.mlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){
+  .orbit .sat .sat-in{left:-48px;top:-32px;width:96px}
+  .sat img,.sat .ini{width:54px;height:54px}
+  .sat em,.core span{display:none}
+  .mlist{grid-template-columns:1fr}
+}
+
+/* ---------- PICK (Clean dark index rail + crisp 4-col gallery grid) ---------- */
+#pick{background:var(--surface)}
+.pick{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
+.wheel-box{
+  position:sticky;top:92px;border-radius:16px;
+  background:var(--obsidian);color:var(--on-dark);padding:16px 0;overflow:hidden;
+}
+.wheel-box .wh{padding:6px 22px 12px;font-size:var(--fs-sm);color:var(--brass-soft);font-weight:700}
+.wheel{
+  position:relative;height:520px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
+}
+.wheel::-webkit-scrollbar{display:none}
+.wheel .pad{height:220px}
+.wheel button{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  width:100%;height:56px;scroll-snap-align:center;
+  background:none;border:0;color:var(--on-dark2);
+  font-size:var(--fs-body);font-weight:500;padding:0 22px;cursor:pointer;text-align:left;
+  transition:color .18s var(--ease);
+}
+.wheel button small{font-size:var(--fs-sm);color:rgba(244,246,244,.45)}
+.wheel button.on{color:#fff;font-weight:700;font-family:var(--serif)}
+.wheel button.on small{color:var(--brass-soft)}
+.wheel .gl{
+  height:38px;display:flex;align-items:flex-end;padding:0 22px 4px;
+  font-size:var(--fs-sm);color:rgba(232,199,117,.65);scroll-snap-align:none;
+}
+.wheel-sel{
+  position:absolute;left:10px;right:10px;top:50%;height:56px;transform:translateY(-50%);
+  border-radius:10px;border:1px solid rgba(232,199,117,.5);background:rgba(232,199,117,.08);pointer-events:none;
+}
+.wheel-tip{padding:12px 22px 4px;font-size:var(--fs-sm);color:var(--on-dark2);display:flex;align-items:center;justify-content:space-between}
+.wheel-tip .snd{
+  font-size:var(--fs-sm);background:none;border:1px solid var(--line-dark);
+  color:var(--brass-soft);border-radius:999px;padding:3px 12px;cursor:pointer;
+}
+.pick-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.pick-top h3{font-size:var(--fs-h);font-weight:900}
+.pick-top h3 small{font-family:var(--sans);font-size:var(--fs-sm);font-weight:500;color:var(--ink3);margin-left:10px}
+.search{flex:1 1 280px;max-width:400px}
+.search input{
+  width:100%;font-size:var(--fs-body);padding:11px 18px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--white);color:var(--ink);font-family:inherit;
+}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pcard{
+  position:relative;min-width:0;background:var(--white);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:border-color .18s var(--ease),transform .18s var(--ease);
+}
+.pcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pcard.sel{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent) inset}
+.pcard .pc-main{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+  background:none;border:0;padding:24px 14px 20px;cursor:pointer;color:inherit;font:inherit;width:100%;
+}
+.pcard .pc-main img,.pcard .pc-main .ini{
+  width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 28%;
+  background:var(--surface2);
+}
+.pcard .pc-main .ini{display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:28px;color:var(--accent)}
+.pcard .pc-main b{font-size:var(--fs-body);line-height:1.3}
+.pcard .pc-main>span{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:var(--fs-sm);line-height:1.45;color:var(--ink3);min-height:2.9em;
+}
+.pc-add{
+  position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);background:var(--bg);color:var(--accent);
+  font-size:20px;font-weight:700;cursor:pointer;line-height:1;
+  transition:background-color .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease);
+}
+.pc-add:hover,.pc-add.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.p-empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--ink3);background:var(--white);border-radius:14px;border:1px dashed var(--line)}
+@media (max-width:1180px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+  .pick{grid-template-columns:1fr}
+  .wheel-box{position:sticky;top:64px;z-index:5;padding:10px 0;border-radius:12px}
+  .wheel-box .wh,.wheel-tip,.wheel-sel{display:none}
+  .wheel{height:auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:6px;padding:0 12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .wheel .pad,.wheel .gl{display:none}
+  .wheel button{width:auto;flex:0 0 auto;height:44px;padding:0 16px;border-radius:999px;font-size:var(--fs-sm);white-space:nowrap}
+  .wheel button small{display:none}
+  .wheel button.on{background:rgba(232,199,117,.18)}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ---------- TEAM (Deep Obsidian stage) ---------- */
+#team{background:var(--obsidian);color:var(--on-dark);overflow:hidden}
+#team h2{color:#fff}
+#team .lead{color:var(--on-dark2)}
+.team{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.team .orbit-stage{background:radial-gradient(circle at 50% 50%,rgba(18,86,70,.35) 0%,transparent 70%);padding:36px 0 64px;overflow:visible}
+.slot{position:absolute;width:0;height:0;margin:0;text-align:center;animation:spin 90s linear infinite reverse}
+.slot .sat-in{position:absolute;left:-58px;top:-40px;width:116px}
+.slot .empty{width:72px;height:72px;margin:0 auto;border-radius:50%;border:1.5px dashed rgba(232,199,117,.4);display:grid;place-items:center;color:rgba(232,199,117,.65);font-size:26px}
+.slot img,.slot .ini{width:76px;height:76px;margin:0 auto;border-radius:50%;object-fit:cover;object-position:center 28%;border:2px solid var(--brass-soft);background:var(--obsidian3)}
+.slot .ini{display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:24px;color:var(--brass-soft)}
+.slot b{display:block;font-size:var(--fs-sm);color:#fff;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot button.rm{margin-top:2px;font-size:var(--fs-sm);background:none;border:0;color:var(--on-dark2);cursor:pointer;text-decoration:underline}
+.team-side h3{color:#fff;font-size:var(--fs-body)}
+.tcount{font-family:var(--serif);font-weight:900;font-size:var(--fs-h);line-height:1.1;color:var(--brass-soft);margin:8px 0 18px}
+.tcount small{font-family:var(--sans);font-size:var(--fs-body);font-weight:400;color:var(--on-dark2)}
+.tlist{display:grid;gap:8px;margin-bottom:14px}
+.trow{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid var(--line-dark);border-radius:12px;padding:8px 12px}
+.trow img,.trow .ini{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 28%;flex:0 0 auto;background:var(--obsidian3)}
+.trow .ini{display:grid;place-items:center;color:var(--brass-soft);font-family:var(--serif);font-weight:700}
+.trow .tn{flex:1;min-width:0}
+.trow .tn b{display:block;font-size:var(--fs-body);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .tn small{display:block;font-size:var(--fs-sm);color:var(--on-dark2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow button{font-size:var(--fs-sm);font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--line-dark);background:none;color:var(--brass-soft);cursor:pointer}
+.trow button.x{color:var(--on-dark2)}
+.bars{margin-top:16px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) 32px;gap:12px;align-items:center;font-size:var(--fs-sm);color:var(--on-dark2)}
+.bar i{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--brass-soft);border-radius:inherit;transition:width .5s var(--ease)}
+.advice{margin-top:22px;font-size:var(--fs-body);color:var(--on-dark2);padding-top:18px;border-top:1px solid var(--line-dark)}
+.team-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;align-items:center}
+#team .btn.line{color:var(--on-dark);border-color:rgba(244,246,244,.32)}
+#team .btn.line:hover{background:#fff;color:var(--obsidian);border-color:#fff}
+.stamp{
+  position:absolute;right:0;top:-8px;width:128px;height:128px;border-radius:50%;
+  border:3px double var(--brass-soft);color:var(--brass-soft);
+  display:grid;place-items:center;text-align:center;
+  font-family:var(--serif);font-weight:900;font-size:var(--fs-body);line-height:1.25;
+  transform:rotate(-12deg) scale(2);opacity:0;background:rgba(7,20,18,.9);pointer-events:none;z-index:5;
+}
+.stamp::before{content:"夢幻\A團隊\A成軍";white-space:pre}
+.stamp.on{animation:stampIn .45s var(--ease) forwards}
+@keyframes stampIn{to{opacity:1;transform:rotate(-12deg) scale(1)}}
+@media (max-width:980px){.team{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .slot .sat-in{left:-42px;top:-28px;width:84px}
+  .slot img,.slot .ini,.slot .empty{width:50px;height:50px}
+  .slot button.rm{display:none}
+}
+
+/* ---------- ECO ---------- */
+#eco{background:var(--bg)}
+.eco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.eco-ring{position:relative;width:min(520px,100%);aspect-ratio:1;margin:0 auto}
+.eco-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.eco-node{
+  position:absolute;transform:translate(-50%,-50%);width:128px;min-height:56px;padding:8px 10px;
+  border-radius:12px;border:1px solid var(--line);background:var(--white);
+  font-size:var(--fs-sm);font-weight:700;line-height:1.3;color:var(--ink);cursor:pointer;
+  transition:background-color .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease);
+}
+.eco-node:hover{border-color:var(--accent)}
+.eco-node.on{background:var(--accent);color:#fff;border-color:var(--accent);transform:translate(-50%,-50%) scale(1.06)}
+.eco-node.done{border-color:var(--brass);background:var(--surface)}
+.eco-center{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36%;aspect-ratio:1;
+  border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:var(--obsidian);color:var(--brass-soft);
+  font-family:var(--serif);font-weight:900;font-size:var(--fs-body);line-height:1.35;
+}
+.eco-info .stage{font-size:var(--fs-sm);font-weight:700;color:var(--accent)}
+.eco-info h3{font-size:var(--fs-h);font-weight:900;margin:6px 0 14px}
+.eco-info p{font-size:var(--fs-body);color:var(--ink2)}
+.eco-info .same{
+  margin-top:24px;padding-left:18px;border-left:2px solid var(--accent);
+  font-size:var(--fs-body);color:var(--ink);
+}
+.dish{margin-top:20px;font-size:var(--fs-sm);color:var(--ink3)}
+.dish b{color:var(--accent);font-weight:700}
+@media (max-width:980px){.eco{grid-template-columns:1fr}}
+@media (max-width:520px){.eco-node{width:92px;padding:6px;min-height:48px}}
+
+/* ---------- GOV ---------- */
+#gov{background:var(--surface)}
+.big-num{margin:0 0 56px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.big-num b{font-family:var(--serif);font-weight:900;font-size:clamp(48px,6vw,84px);line-height:1;color:var(--accent)}
+.big-num b small{font-size:var(--fs-h);color:var(--brass);margin:0 4px}
+.big-num span{display:block;font-size:var(--fs-body);color:var(--ink2);margin-top:10px}
+.relay{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.rstep{padding-top:20px;border-top:2px solid var(--accent)}
+.rstep .rn{font-size:var(--fs-sm);font-weight:700;color:var(--accent);margin-bottom:8px}
+.rstep h3{font-size:var(--fs-body);font-weight:900}
+.rstep p{font-size:var(--fs-sm);color:var(--ink2);margin-top:6px;line-height:1.65}
+.gov-sub{margin-top:64px;font-size:var(--fs-h);font-weight:900}
+.gov-ppl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
+.gp{
+  min-width:0;background:var(--white);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;text-align:left;cursor:pointer;display:flex;flex-direction:column;
+  padding:0;color:inherit;transition:transform .18s var(--ease),border-color .18s var(--ease);
+}
+.gp:hover{transform:translateY(-3px);border-color:var(--accent)}
+.gp img,.gp .ini{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 22%;background:var(--surface2)}
+.gp .ini{display:grid;place-items:center;font-size:44px;color:var(--accent);font-family:var(--serif);font-weight:900}
+.gp .gb{padding:16px}
+.gp .gb b{display:block;font-family:var(--serif);font-size:var(--fs-body);font-weight:900}
+.gp .gb .gd{display:block;font-size:var(--fs-sm);color:var(--ink2);line-height:1.55;margin-top:6px}
+details.note{margin-top:32px;border-top:1px solid var(--line);padding-top:18px;font-size:var(--fs-sm);color:var(--ink2)}
+details.note summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.note p{margin-top:8px;max-width:65ch}
+@media (max-width:980px){
+  .relay{grid-template-columns:1fr;gap:20px}
+  .gov-ppl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ---------- WITNESS ---------- */
+#witness{background:var(--bg)}
+.wbox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.wform{padding-bottom:32px;border-bottom:1px solid var(--line)}
+.wform label{display:block;font-family:var(--serif);font-weight:700;font-size:var(--fs-body);margin-bottom:12px}
+.wform .srch{display:flex;gap:10px;flex-wrap:wrap}
+.wform input{
+  flex:1 1 200px;min-width:0;font-size:var(--fs-body);padding:12px 18px;
+  border-radius:999px;border:1.5px solid var(--line);background:var(--white);font-family:inherit;
+}
+.wtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.wans{margin-top:16px;font-size:var(--fs-body);color:var(--accent);font-weight:700}
+.w-quote{
+  margin-top:28px;padding-left:20px;border-left:2px solid var(--brass);
+  font-family:var(--serif);font-size:var(--fs-body);line-height:1.7;color:var(--ink);
+}
+.w-quote small{display:block;font-family:var(--sans);font-size:var(--fs-sm);color:var(--ink3);margin-top:10px}
+.wres details{border-bottom:1px solid var(--line);padding:18px 0}
+.wres details:first-child{border-top:1px solid var(--line)}
+.wres summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.wres summary b{font-size:var(--fs-body)}
+.wres summary span{font-size:var(--fs-sm);color:var(--ink3)}
+.wres .wd{margin-top:10px;font-size:var(--fs-body);color:var(--ink2)}
+.wres .wd p+p{margin-top:8px}
+.skel{height:56px;border-radius:10px;margin-bottom:12px;background:var(--surface)}
+@media (max-width:980px){.wbox{grid-template-columns:1fr}}
+
+/* ---------- QUAL ---------- */
+#qual{background:var(--surface)}
+.qual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.q{
+  position:relative;min-width:0;text-align:left;background:var(--white);
+  border:1.5px solid var(--line);border-radius:14px;overflow:hidden;
+  padding:0;cursor:pointer;display:flex;flex-direction:column;color:inherit;
+  transition:border-color .18s var(--ease),transform .18s var(--ease);
+}
+.q:hover{transform:translateY(-3px);border-color:var(--accent)}
+.q .qi{width:100%;aspect-ratio:4/3;object-fit:cover}
+.q .qb{padding:20px;display:flex;flex-direction:column;flex:1}
+.q h3{font-size:var(--fs-body);font-weight:900;margin-bottom:8px}
+.q p{font-size:var(--fs-sm);color:var(--ink2);line-height:1.65;flex:1}
+.q .yes{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:var(--fs-sm);font-weight:700;color:var(--ink3)}
+.q .yes i{
+  width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);
+  display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px;
+}
+.q.on{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent)}
+.q.on .yes{color:var(--accent)}
+.q.on .yes i{background:var(--accent);border-color:var(--accent)}
+.qual-res{margin-top:28px;font-size:var(--fs-body);color:var(--ink2)}
+.qual-res b{font-family:var(--serif);font-weight:900;color:var(--accent)}
+@media (max-width:1000px){.qual{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.qual{grid-template-columns:1fr}}
+
+/* ---------- JOIN ---------- */
+#join{background:var(--obsidian);color:var(--on-dark)}
+#join h2{color:#fff}
+#join .lead{color:var(--on-dark2)}
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.intent{display:grid;gap:10px;margin-bottom:28px}
+.intent button{
+  text-align:left;font-size:var(--fs-body);font-weight:700;
+  padding:16px 20px;border-radius:12px;
+  border:1px solid var(--line-dark);background:rgba(255,255,255,.03);color:#fff;
+  cursor:pointer;transition:border-color .18s var(--ease),background-color .18s var(--ease);
+}
+.intent button small{display:block;font-size:var(--fs-sm);font-weight:400;color:var(--on-dark2);margin-top:4px}
+.intent button.on{border-color:var(--brass-soft);background:rgba(232,199,117,.1)}
+.join-form{display:grid;gap:14px}
+.join-form label{font-size:var(--fs-sm);color:var(--on-dark2);font-weight:500}
+.join-form input,.join-form textarea{
+  width:100%;font-size:var(--fs-body);padding:13px 16px;border-radius:10px;
+  border:1px solid var(--line-dark);background:rgba(255,255,255,.97);color:var(--ink);font-family:inherit;
+}
+.join-form textarea{min-height:136px;line-height:1.6}
+.sent{display:none;margin-top:16px;padding:16px 20px;border-radius:12px;background:rgba(11,93,76,.35);border:1px solid var(--accent-hi);color:#fff;font-size:var(--fs-body)}
+.sent.on{display:block}
+.copy-row{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.copy-row .text-btn{
+  background:none;border:0;color:var(--brass-soft);font-size:var(--fs-sm);
+  text-decoration:underline;cursor:pointer;padding:4px 0;
+}
+.copy-ok{font-size:var(--fs-sm);color:var(--brass-soft)}
+.ticket{
+  position:sticky;top:104px;border-radius:18px;
+  background:var(--white);color:var(--ink);
+  padding:36px 32px;border-top:4px solid var(--brass);
+}
+.ticket .tk-h{
+  display:flex;justify-content:space-between;font-size:var(--fs-sm);
+  font-weight:700;color:var(--accent);padding-bottom:14px;border-bottom:1px solid var(--line);
+}
+.ticket h3{font-size:var(--fs-h);font-weight:900;margin-top:18px}
+.ticket .tk-sub{font-size:var(--fs-sm);color:var(--ink3);margin-top:4px}
+.ticket dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px 14px;margin-top:22px;font-size:var(--fs-sm)}
+.ticket dt{color:var(--ink3);font-weight:700}
+.ticket dd{color:var(--ink);font-weight:500}
+.tk-cut{margin:24px 0;border-top:1px dashed var(--line)}
+.tk-team{display:flex;flex-wrap:wrap;gap:8px;min-height:36px}
+.tk-team span{font-size:var(--fs-sm);padding:4px 12px;border-radius:999px;background:var(--surface);color:var(--ink);font-weight:500}
+.tk-foot{margin-top:24px;font-family:var(--serif);font-weight:700;font-size:var(--fs-body);color:var(--accent)}
+@media (max-width:960px){.join{grid-template-columns:1fr}.ticket{position:static}}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--obsidian2);color:var(--on-dark2);padding:64px 0 48px;border-top:1px solid var(--line-dark)}
+.f-motto{font-family:var(--serif);font-size:var(--fs-h);font-weight:900;color:#fff;margin-bottom:24px}
+.sitemap{display:flex;flex-wrap:wrap;gap:12px 24px;padding-bottom:28px;border-bottom:1px solid var(--line-dark);margin-bottom:24px}
+.sitemap a{color:var(--on-dark2);text-decoration:none;font-size:var(--fs-sm)}
+.sitemap a:hover{color:#fff}
+.fl{font-size:var(--fs-sm);margin-top:6px}
+.fl a{color:var(--brass-soft)}
+.compare-bar{
+  margin-top:28px;padding:18px 22px;border-radius:12px;
+  border:1px solid rgba(232,199,117,.3);background:rgba(232,199,117,.06);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  font-size:var(--fs-sm);color:var(--on-dark);
+}
+.compare-bar a{color:var(--brass-soft);font-weight:700}
+
+/* ---------- FLOATING TEAM BAR, MODAL, INVITE, TOAST ---------- */
+.teambar{
+  position:fixed;left:20px;right:20px;bottom:16px;z-index:70;
+  max-width:1160px;margin:0 auto;
+  background:rgba(7,20,18,.94);backdrop-filter:blur(14px);
+  color:#fff;border:1px solid var(--line-dark);border-radius:999px;
+  padding:8px 14px 8px 10px;display:flex;align-items:center;gap:14px;
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+  opacity:0;pointer-events:none;transform:translateY(24px);
+  transition:opacity .25s var(--ease),transform .25s var(--ease);
+}
+.teambar.show{opacity:1;pointer-events:auto;transform:none}
+.mini{position:relative;width:48px;height:48px;border-radius:50%;background:var(--obsidian3);display:grid;place-items:center;flex:0 0 auto}
+.mini .me{font-family:var(--serif);font-size:15px;font-weight:900;color:var(--brass-soft)}
+.mini .orb{position:absolute;inset:0;animation:spin 24s linear infinite}
+.mini .dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--brass-soft)}
+.tb-txt{font-size:var(--fs-sm);color:var(--on-dark2);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tb-txt b{color:var(--brass-soft);font-size:var(--fs-body)}
+.teambar .sp{flex:1}
+.teambar .btn{min-height:40px;padding:8px 18px;font-size:var(--fs-sm)}
+.teambar .btn.line{color:#fff;border-color:rgba(255,255,255,.28)}
+.teambar .btn.line:hover{background:#fff;color:var(--obsidian)}
+@media (max-width:720px){
+  .teambar{border-radius:18px;left:12px;right:12px;bottom:10px;padding:10px 12px}
+  .tb-l,#tbHint,.tb-clr{display:none}
+}
+
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .mask{position:absolute;inset:0;background:rgba(7,20,18,.72);backdrop-filter:blur(4px)}
+.modal .box{
+  position:relative;width:min(600px,100%);max-height:88vh;overflow:auto;
+  background:var(--bg);border-radius:18px;padding:34px;color:var(--ink);
+}
+.modal .x{
+  position:absolute;right:16px;top:14px;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--white);font-size:22px;cursor:pointer;line-height:1;
+}
+.md-top{display:flex;gap:18px;align-items:center}
+.md-top img,.md-top .ini{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center 28%;border:2px solid var(--accent);flex:0 0 auto;background:var(--surface2)}
+.md-top .ini{display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:34px;color:var(--accent)}
+.md-top h3{font-size:var(--fs-h);font-weight:900}
+.md-top .c{font-size:var(--fs-sm);color:var(--accent);font-weight:700}
+.md-body{margin-top:20px;font-size:var(--fs-body);color:var(--ink2)}
+.md-body dt{font-size:var(--fs-sm);font-weight:700;color:var(--ink3);margin-top:12px}
+.md-q{margin-top:22px;font-size:var(--fs-sm);color:var(--ink3)}
+.md-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.md-acts button{
+  font-size:var(--fs-sm);font-weight:700;padding:12px 8px;border-radius:10px;
+  border:1px solid var(--line);background:var(--white);cursor:pointer;color:var(--ink);
+}
+.md-acts button.co{background:var(--accent);border-color:var(--accent);color:#fff}
+.md-link{display:inline-block;margin-top:18px;font-size:var(--fs-sm);font-weight:700}
+@media (max-width:560px){.modal .box{padding:24px 18px}.md-acts{grid-template-columns:1fr}}
+
+.invite{
+  position:fixed;right:20px;bottom:88px;z-index:75;width:min(360px,calc(100vw - 40px));
+  background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:16px;
+  padding:22px;box-shadow:0 20px 50px rgba(7,20,18,.22);display:none;
+}
+.invite.on{display:block}
+.invite .x{position:absolute;right:12px;top:10px;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink3)}
+.invite h3{font-size:var(--fs-body);font-weight:900;margin-bottom:6px}
+.invite p{font-size:var(--fs-sm);color:var(--ink2);margin-bottom:14px}
+.invite .btn{min-height:42px;padding:8px 18px;font-size:var(--fs-sm)}
+
+.toast{
+  position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);z-index:130;
+  background:var(--obsidian);color:#fff;border:1px solid var(--line-dark);
+  padding:10px 22px;border-radius:999px;font-size:var(--fs-sm);opacity:0;pointer-events:none;
+  transition:opacity .22s var(--ease),transform .22s var(--ease);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="in">
+    <a class="brand" id="brandTop" href="#">人才<b>軍火庫</b></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="topnav">選單</button>
+    <nav class="topnav" id="topnav" aria-label="主選單">
+      <a href="#infinite">無限遊戲</a>
+      <a href="#vs">對照</a>
+      <a href="#match">AI 媒合</a>
+      <a href="#pick">挑選隊友</a>
+      <a href="#team">夢幻團隊</a>
+      <a href="#gov">政府資源</a>
+      <a href="#join">預約入席</a>
+      <a class="nav-orig" href="./">切回原正式版</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<!-- ============ HERO (Centered monumental headline + wide interactive gallery) ============ -->
+<header class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-core">
+      <h1>市場那麼大，<br>唯有<span class="hl">合作</span>拿得下。</h1>
+      <p class="hero-sub">173 位一對一深聊過的真實夥伴，攤開來讓你挑。你帶專業來，我們把人脈、顧問團與案源接到你面前。</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="#match">10 秒一鍵 AI 媒合</a>
+      </div>
+    </div>
+  </div>
+  <div class="wall-stage">
+    <div class="wall" id="wall" data-no-nw aria-label="人才軍火庫夥伴照片牆"></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-foot">
+      <p class="gift">「就算你自認為是小人物，你依然是這個世界的<b>大禮物</b>。」— 大樹教練</p>
+      <p class="wall-cap">每一張臉都是真人夥伴，點擊頭像查看專業與合作方式</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ INFINITE ============ -->
+<section id="infinite">
+  <canvas id="infFx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>我們玩的，是一場無限遊戲。</h2>
+      <p class="lead">有限遊戲以取勝為目的，無限遊戲以延續遊戲為目的。一本 1986 年的小書，走了整整 40 年，從矽谷走進企業家的會議桌，也在這裡長成一支真實的團隊。</p>
+    </div>
+    <div class="deck" id="deck">
+      <article class="tcard rv"><div class="tcard-in">
+        <div class="tc-big">1986</div>
+        <h3>詹姆斯・卡斯</h3>
+        <div class="en">James P. Carse</div>
+        <p>紐約大學宗教歷史學教授，寫下《有限與無限的遊戲》。出版後長年安靜，卻在矽谷創業者與思想家之間私下傳閱。</p>
+        <q>有限遊戲以取勝為目的，無限遊戲以延續遊戲為目的。</q>
+      </div></article>
+      <article class="tcard rv"><div class="tcard-in">
+        <div class="tc-big">40<small>年</small></div>
+        <h3>凱文・凱利<br>史都華・布蘭德</h3>
+        <div class="en">Kevin Kelly · Stewart Brand</div>
+        <p>《連線》雜誌創刊主編凱文・凱利說，這本書改變了他對人生與宇宙的看法；《全球概覽》創辦人史都華・布蘭德將它列進人生書單。</p>
+      </div></article>
+      <article class="tcard rv"><div class="tcard-in">
+        <div class="tc-big">2019</div>
+        <h3>賽門・西奈克</h3>
+        <div class="en">Simon Sinek</div>
+        <p>因為這本書寫出《無限賽局》，把無限思維帶進企業經營與領導力。從此成為全球企業家談長期經營的共同語言。</p>
+      </div></article>
+      <article class="tcard final rv"><div class="tcard-in">
+        <div class="tc-big">27<small>年</small></div>
+        <h3>大樹教練</h3>
+        <div class="en">從 1999 年到今天</div>
+        <p>27 年培訓、6,000 場演講、BNI 13 年，一直在做同一件事：讓合作取代競爭。書上的道理，在這裡長成 173 位夥伴、477 則見證的真實團隊。</p>
+      </div></article>
+    </div>
+    <p class="inf-line rv">書公開了 40 年，知道的人千千萬；<em>把它玩成一支真實團隊的，就在這裡。</em></p>
+  </div>
+</section>
+
+<!-- ============ VS ============ -->
+<section id="vs">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>3 秒鐘，看懂你在玩哪個遊戲。</h2>
+      <p class="lead">有限玩家在邊界內玩，無限玩家和邊界玩。同樣在做生意，玩法一換，看到的世界就完全不同。</p>
+    </div>
+
+    <div class="vs-row rv">
+      <div class="vs-side fin"><figure>
+        <img src="images/vs-1-finite.webp" alt="兩名摔跤選手在擂台邊緣角力，一方正被摔出場外" loading="lazy" width="1000" height="750">
+        <figcaption><span class="who">有限玩家</span><h3>摔跤</h3><p>規則固定、邊界清楚，一定要把對方摔出場外，自己才算贏。</p></figcaption></figure></div>
+      <div class="vs-mid"><span class="k">零和<br>轉向<br>共舞</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="#0b5d4c" stroke-width="2.2" stroke-linecap="round"><path class="arrow" d="M8 32h46M42 20l12 12-12 12"/></svg></div>
+      <div class="vs-side inf"><figure>
+        <img src="images/vs-2-infinite.webp" alt="一對舞者在暖金色燈光的舞池中共舞，身後有更多人加入" loading="lazy" width="1000" height="750">
+        <figcaption><span class="who">無限玩家</span><h3>跳舞</h3><p>沒有人要被淘汰。兩個人越跳越合拍，加入的人越多，舞池就越大。</p></figcaption></figure></div>
+    </div>
+
+    <div class="vs-row rv">
+      <div class="vs-side fin"><figure>
+        <img src="images/vs-3-finite.webp" alt="比賽結束後，一個人獨自站在空蕩蕩的體育場中" loading="lazy" width="1000" height="750">
+        <figcaption><span class="who">有限玩家</span><h3>成敗皆在一局</h3><p>失敗就是終點。一局定生死，所以不敢試、不敢錯，贏了也只能趕快找下一個目標。</p></figcaption></figure></div>
+      <div class="vs-mid"><span class="k">終點<br>轉向<br>數據點</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="#0b5d4c" stroke-width="2.2" stroke-linecap="round"><path class="arrow" d="M8 32h46M42 20l12 12-12 12"/></svg></div>
+      <div class="vs-side inf"><figure>
+        <img src="images/vs-4-infinite.webp" alt="清晨的山徑上，一群夥伴彼此扶持繼續往上走" loading="lazy" width="1000" height="750">
+        <figcaption><span class="who">無限玩家</span><h3>我們有無限局</h3><p>沒有失敗，只有經驗的累積。每一次跌倒都是一個數據點，有團隊陪你修正，下一局更好。</p></figcaption></figure></div>
+    </div>
+
+    <div class="vs-row rv">
+      <div class="vs-side fin"><figure>
+        <img src="images/vs-5-finite.webp" alt="兩位西裝商務人士在灰色頂樓用力拔河" loading="lazy" width="1000" height="750">
+        <figcaption><span class="who">有限玩家</span><h3>對手</h3><p>同行就是敵人，大家搶同一塊餅，你多一口，我就少一口。</p></figcaption></figure></div>
+      <div class="vs-mid"><span class="k">敵人<br>轉向<br>共玩者</span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="#0b5d4c" stroke-width="2.2" stroke-linecap="round"><path class="arrow" d="M8 32h46M42 20l12 12-12 12"/></svg></div>
+      <div class="vs-side inf"><figure>
+        <img src="images/vs-6-infinite.webp" alt="三位廚師在暖光的開放廚房裡，各自把不同食材放進同一口鍋" loading="lazy" width="1000" height="750">
+        <figcaption><span class="who">無限玩家</span><h3>共玩者</h3><p>專業不同、顧客相同。青椒、肉絲、白飯各自單賣不值錢，炒成一盤，就能賣出好價錢。</p></figcaption></figure></div>
+    </div>
+
+    <div class="vs-foot rv">
+      <div><b>有限視角看到的</b><p>競爭、稀缺、終點。贏了這一單，下一單再重新搶。</p></div>
+      <div><b>無限視角看到的</b><p>可能性、創造、連結。不終結遊戲，而是邀請更多人一起加入。</p></div>
+    </div>
+    <p class="vs-quote rv">切換，不是改變你做什麼，而是改變你為什麼做。<small>同樣在創業：一個最大化單次收益，一個最大化持續的能力</small></p>
+  </div>
+</section>
+
+<!-- ============ MOAT ============ -->
+<section id="moat">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>別人抄不走的兩大護城河</h2>
+      <p class="lead">道理人人都知道，為什麼多數人玩不起來？因為無限遊戲不是一個想法，而是要一個人、一個人，用時間把信任養出來。</p>
+    </div>
+    <div class="moat">
+      <article class="mcard rv">
+        <h3>每一位，都是一個一個聊出來的</h3>
+        <p>從 AI 百人導師團隊，到今天的人才軍火庫，每一位夥伴都由大樹教練與佩佩老師一對一線上深聊 30 到 60 分鐘，聊理念、聊專業、聊人品，才放上來。累積超過 100 小時。</p>
+        <p>為什麼願意花這種笨功夫？因為我們真心相信：<strong>每一個人都有合作的機會。我們是來合作的，不是來競爭的。</strong></p>
+        <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+        <div class="mosaic-cap"><span>一個一個亮起來的，都是聊過的人</span><span><b id="litN">0</b> / 173</span></div>
+      </article>
+      <article class="mcard rv">
+        <h3>不能當戰友，也能當朋友</h3>
+        <p>組團隊的路上，有人一起並肩打仗，也有人因為時機、領域走向不同的路。我們的原則很簡單：<strong>不能當戰友，也能當朋友。</strong></p>
+        <p>只要是好的人才、好的產品、好的服務，我們就願意持續替他做品牌曝光、協助商務連結。一日結緣，長期互相成就。</p>
+        <div class="friends">
+          <svg viewBox="0 0 440 150" fill="none" aria-hidden="true">
+            <circle cx="110" cy="75" r="52" stroke="#0b5d4c" stroke-width="2"/><circle cx="330" cy="75" r="52" stroke="#c59632" stroke-width="2"/>
+            <path d="M162 75 C200 30, 240 30, 278 75 C240 120, 200 120, 162 75Z" fill="#c59632" fill-opacity=".18" stroke="#c59632" stroke-width="2"/>
+            <text x="110" y="82" text-anchor="middle" font-size="20" font-weight="700" fill="#0b5d4c" font-family="Noto Sans TC">戰友</text>
+            <text x="330" y="82" text-anchor="middle" font-size="20" font-weight="700" fill="#b88a2e" font-family="Noto Sans TC">朋友</text>
+            <text x="220" y="81" text-anchor="middle" font-size="19" font-weight="900" fill="#0f1c19" font-family="Noto Serif TC">情誼</text>
+          </svg>
+        </div>
+        <div class="fr-list" data-no-nw><span>持續品牌曝光</span><span>實質商務連結</span><span>長期信任引薦</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI MATCH ============ -->
+<section id="match">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>反直覺思考 10 秒鐘，一鍵 AI 媒合。</h2>
+      <p class="lead">以你的事業夢想為出發點：你需要哪些資源、人才、客戶、廠商或夥伴，來協助你的團隊更上一層樓，讓夢想起飛？</p>
+    </div>
+    <div class="m-grid">
+      <div class="step rv">
+        <div class="step-h"><span class="sn">1</span><h3>先選你的專業類別</h3><small>挑一個最接近你的領域</small></div>
+        <div id="myCats"></div>
+      </div>
+      <div class="step rv">
+        <div class="step-h"><span class="sn">2</span><h3>你需要哪些資源？</h3><small>可複選，不選則由 AI 依你的專業主動推薦</small></div>
+        <div class="needs" id="needs" data-no-nw></div>
+        <div class="need-other"><label for="needOtherIn">這 8 種都不是？直接寫下你想要的資源</label><input id="needOtherIn" type="text" maxlength="60" placeholder="例如：找翻譯、找場地、找投資人、找品牌代言人" autocomplete="off"></div>
+      </div>
+      <div class="step rv">
+        <div class="step-h"><span class="sn">3</span><h3>產生你的專屬成長資源圖</h3></div>
+        <div class="go-row">
+          <button class="btn" id="goMatch" type="button">一鍵 AI 媒合我的資源</button>
+          <button class="text-reset" type="button" data-clear>清空重選</button>
+          <span class="hint" id="goHint">先選你的專業類別</span>
+        </div>
+        <div class="scan" id="scan" role="status" aria-live="polite"><div class="radar"></div><p>正在比對 <b id="scanN">0</b> 位夥伴的專業與合作方向…</p></div>
+        <div class="result" id="mResult">
+          <div class="orbit-stage">
+            <div class="orbit" id="mOrbit"></div>
+            <p class="orbit-cap">以你為中心的事業成長資源圖：周圍每一位，都是人才軍火庫裡真實的夥伴</p>
+          </div>
+          <div class="mlist" id="mList" data-no-nw></div>
+          <p class="res-note">這只是人才軍火庫裡的一小角。<strong>想跟他們坐上同一張桌，一起拿下一個人拿不下的市場嗎？</strong></p>
+          <div class="res-act">
+            <button class="btn" id="addAll" type="button">把這 8 位放進我的夢幻團隊</button>
+            <button class="btn line" id="again" type="button">換一批推薦</button>
+            <a class="btn line" href="#join">預約 30 分鐘創始席次訪談</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PICK ============ -->
+<section id="pick">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>轉動分類，挑出你的隊友。</h2>
+      <p class="lead">轉到你缺的專業，這一類的夥伴立刻出現在旁邊，點一下右上角加號，他就直接進你的夢幻團隊。</p>
+    </div>
+    <div class="pick">
+      <aside class="wheel-box" aria-label="專業分類">
+        <div class="wh">22 類專業索引</div>
+        <div class="wheel-wrap" style="position:relative"><div class="wheel" id="wheel" role="listbox" aria-label="專業分類"></div><div class="wheel-sel" aria-hidden="true"></div></div>
+        <div class="wheel-tip"><span>上下滾動或點選</span><button type="button" class="snd" id="sndTog">音效：開</button></div>
+      </aside>
+      <div style="min-width:0">
+        <div class="pick-top">
+          <h3 id="pTitle">政府補助顧問<small>7 位</small></h3>
+          <div class="search"><input type="search" id="kw" placeholder="搜尋姓名、專業或合作事項" aria-label="搜尋夥伴"></div>
+        </div>
+        <div class="pgrid" id="pGrid" data-no-nw></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="team">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>組你的夢幻團隊</h2>
+      <p class="lead">你在中間，你選的人圍著你轉，最多 10 位。像巴菲特選股一樣，選你未來三年的長期共玩者。</p>
+    </div>
+    <div class="team">
+      <div class="orbit-stage" style="position:relative">
+        <div class="orbit" id="tOrbit"></div>
+      </div>
+      <div class="team-side" style="position:relative">
+        <div class="stamp" id="stamp" role="img" aria-label="夢幻團隊成軍"></div>
+        <h3>已選入席夥伴</h3>
+        <div class="tcount"><span id="tN">0</span><small> / 10 位</small></div>
+        <div class="tlist" id="tList"></div>
+        <div class="bars" id="bars"></div>
+        <div class="advice" id="advice">還沒有隊友。用上面的 AI 一鍵配對，或自己挑幾位你想合作的人，他們就會出現在你身邊。</div>
+        <div class="team-btns">
+          <a class="btn gold" href="#join">帶著這支隊伍預約入席</a>
+          <button class="btn line" type="button" id="clearTeam">清空重選</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ECO ============ -->
+<section id="eco">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>專業不同，顧客相同。</h2>
+      <p class="lead">補助顧問、品牌行銷、AI 轉型、教育培訓、通路業務、專業服務，面對的是同一群人：<strong>企業老闆與決策者</strong>。按下播放，看一位老闆怎麼被一棒接一棒接住。</p>
+    </div>
+    <div class="eco">
+      <div class="eco-ring" id="ecoRing"></div>
+      <div class="eco-info rv">
+        <div class="stage" id="ecoStage">第 1 棒</div>
+        <h3 id="ecoName">政府補助顧問</h3>
+        <p id="ecoDesc"></p>
+        <div class="same">互相引薦，顧客不用重新找，信任不用重新建立。一個人服務一次，一支隊伍服務一輩子。</div>
+        <div class="dish">青椒 ＋ 肉絲 ＋ 白飯 ＝ <b>一盤賣得出好價錢的炒飯</b></div>
+        <div class="team-btns"><button class="btn" type="button" id="ecoPlay">播放接力</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOV ============ -->
+<section id="gov">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>政府補助：組隊提案，競爭力完全不同。</h2>
+      <p class="lead">一個人提案，評審看到的是一家小公司；一支隊伍提案，評審看到的是完整的執行能力。明年我們把政府補助當成重要案源，提前組隊、提前準備。</p>
+    </div>
+    <div class="big-num rv">
+      <b>400<small>到</small>1,000<small>億</small></b>
+      <span>政府每年釋出的計畫池，從 400 億到 1,000 億級的規模都有</span>
+    </div>
+    <div class="relay rv">
+      <div class="rstep"><div class="rn">第一棒</div><h3>補助顧問</h3><p>懂計畫規則與申請節奏，知道哪一池水適合你。</p></div>
+      <div class="rstep"><div class="rn">第二棒</div><h3>AI 數位轉型</h3><p>把 AI 導入寫進計畫，讓提案有亮點、有數據。</p></div>
+      <div class="rstep"><div class="rn">第三棒</div><h3>行銷品牌</h3><p>把成果說成故事，讓評審與市場都看得懂。</p></div>
+      <div class="rstep"><div class="rn">第四棒</div><h3>專業服務</h3><p>財務、法務、工程專業背書，補齊可信度。</p></div>
+      <div class="rstep"><div class="rn">第五棒</div><h3>協會通路</h3><p>協會與聯盟的人脈，讓計畫落地有人、有場域。</p></div>
+    </div>
+    <h3 class="gov-sub rv">政府資源第一線入口</h3>
+    <div class="gov-ppl" id="govPpl" data-no-nw></div>
+    <details class="note"><summary>說清楚：組隊能做到什麼</summary><p>組隊能提高媒合效率與提案競爭力，但不保證取得補助或案件。補助能不能拿到，要看計畫條件、提案品質與審查結果。我們能做的，是讓你不要一個人上場。</p></details>
+  </div>
+</section>
+
+<!-- ============ WITNESS ============ -->
+<section id="witness">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>477 則真人見證，找找你的同行怎麼說。</h2>
+      <p class="lead">整理自近 5 年全台灣見證分享會精華。說出你的專業領域，就能查到同業或跨業夥伴得到的具體成果。原片保護隱私，歡迎在深度訪談時當面詢問大樹教練。</p>
+    </div>
+    <div class="wbox">
+      <div>
+        <form class="wform rv" id="wForm" role="search">
+          <label for="wq">輸入你的專業領域</label>
+          <div class="srch"><input id="wq" type="search" placeholder="例如：室內設計、保險、講師" autocomplete="off"><button class="btn" type="submit">查詢見證</button></div>
+          <div class="wtags" id="wTags"></div>
+          <p class="wans" id="wAns" role="status" hidden></p>
+        </form>
+        <p class="w-quote rv">在 BNI 要獲得精準引薦，不能只丟出產品規格，要幫夥伴設計具體的生活情境，讓他在日常聊天時自然幫你接話。<small>見證分享會・2026 年 12 月 7 日・台北市北區長城分會</small></p>
+      </div>
+      <div class="wres" id="wRes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUAL ============ -->
+<section id="qual">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>你是無限玩家嗎？</h2>
+      <p class="lead">不用你現在多厲害，也不用公司多大。下面四項，符合的就點一下；四項都是你，這裡就有你的位置。</p>
+    </div>
+    <div class="qual" id="qualGrid">
+      <button class="q" type="button" data-q="有上進心"><img class="qi" src="images/qual/q0.webp" alt="一位年輕人在晨光中拾級而上，象徵上進心" loading="lazy"><span class="qb"><h3>有上進心</h3><p>不甘心事業停在這裡，願意學、願意改、願意往前走。</p><span class="yes"><i>✓</i>這是我</span></span></button>
+      <button class="q" type="button" data-q="想壯大事業"><img class="qi" src="images/qual/q1.webp" alt="事業主在屋頂眺望不斷擴張的城市，象徵壯大事業" loading="lazy"><span class="qb"><h3>想壯大事業</h3><p>想接更大的案子、進更大的市場，讓專業被更多人看見。</p><span class="yes"><i>✓</i>這是我</span></span></button>
+      <button class="q" type="button" data-q="願意借力組團隊"><img class="qi" src="images/qual/q2.webp" alt="五位夥伴圍著圓桌把手疊在一起，象徵借力組團隊" loading="lazy"><span class="qb"><h3>願意借力組團隊</h3><p>知道一個人走得快、一群人走得遠，願意找顧問資源一起打。</p><span class="yes"><i>✓</i>這是我</span></span></button>
+      <button class="q" type="button" data-q="真誠合作"><img class="qi" src="images/qual/q3.webp" alt="兩雙手誠懇地緊握，象徵真誠合作" loading="lazy"><span class="qb"><h3>真誠合作</h3><p>來合作，不是來競爭。說到做到，重視長期口碑。</p><span class="yes"><i>✓</i>這是我</span></span></button>
+    </div>
+    <div class="qual-res" id="qualRes">已符合 <b id="qN">0</b> / 4 項</div>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section id="join">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>坐上同一張桌。</h2>
+      <p class="lead">12 月 26 日到 30 日，大樹教練開放 30 分鐘創始席次深度訪談，5 天內組建線上 AI 商務分會。留下聯絡方式，你剛剛挑選的隊友會自動帶進來，教練團隊會親自跟你聯絡。</p>
+    </div>
+    <div class="join">
+      <div>
+        <div class="intent" id="intent">
+          <button type="button" data-i="想加入團隊">想加入團隊<small>我準備好了，想成為團隊的一員，一起打市場。</small></button>
+          <button type="button" data-i="先跟我挑的隊友聊聊">先跟我挑的隊友聊聊<small>用我選的人先組一桌，坐下來談怎麼合作。</small></button>
+          <button type="button" data-i="先多了解再決定">先多了解再決定<small>先聽聽教練怎麼說，再決定要不要加入。</small></button>
+        </div>
+        <form class="join-form" id="joinForm" data-works-form="talent-match-1225" data-slug="talent-match-1225" data-success="已送出！大樹教練與顧問團隊已收到你的專業與媒合隊友名單，我們會盡快與你聯絡。" method="post">
+          <label for="fName">你的姓名</label>
+          <input id="fName" name="name" required placeholder="你的姓名" autocomplete="name">
+          <label for="fPhone">手機或 LINE ID</label>
+          <input id="fPhone" name="phone" required placeholder="手機或 LINE ID" autocomplete="tel">
+          <label for="fEmail">Email（選填）</label>
+          <input id="fEmail" name="email" type="email" placeholder="Email" autocomplete="email">
+          <label for="fNote">你的專業、需要的資源與隊友（會自動帶入，也可以自己改）</label>
+          <textarea id="fNote" name="note" rows="5"></textarea>
+          <button class="btn gold" type="submit" style="justify-self:start">送出預約，坐上同一張桌</button>
+        </form>
+        <div class="sent" id="sent">收到你的入席卡了。教練團隊會用你留的手機或 LINE 跟你聯絡。</div>
+        <div class="copy-row"><button class="text-btn" type="button" id="copyBrief">複製我的入席卡文字</button><span class="copy-ok" id="copyOk" role="status"></span></div>
+      </div>
+      <aside class="ticket" aria-label="你的入席卡預覽">
+        <div class="tk-h"><span>1225 創始席次</span><span>入席卡</span></div>
+        <h3 id="tkName">你的名字</h3>
+        <div class="tk-sub" id="tkIntent">選一個你現在的想法</div>
+        <dl>
+          <dt>我的專業</dt><dd id="tkCat">還沒選</dd>
+          <dt>我需要</dt><dd id="tkNeeds">還沒選</dd>
+          <dt>無限玩家</dt><dd id="tkQual">0 / 4 項</dd>
+        </dl>
+        <div class="tk-cut"></div>
+        <div class="tk-team" id="tkTeam"></div>
+        <p class="tk-foot">市場那麼大，唯有合作拿得下。</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="f-motto">市場那麼大，唯有合作拿得下。</p>
+    <nav class="sitemap" id="sitemap" aria-label="網站地圖"></nav>
+    <p class="fl">出品人 <a href="https://www.bymyway.com/" target="_blank" rel="noopener">大樹教練</a> · 友善連結 <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">榮樹下</a> · <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團與人才軍火庫</a></p>
+    <div class="compare-bar">
+      <span>此頁為 Google Gemini DemoLab 官方前端設計心法（gemini-frontend-design）實戰對照實驗版，完全不影響原正式頁。</span>
+      <a href="./">切回原 1225 正式版 →</a>
+    </div>
+  </div>
+</footer>
+
+<div class="teambar" id="teambar">
+  <div class="mini" id="mini"><div class="orb" id="miniOrb"></div><div class="me">我</div></div>
+  <div class="tb-txt"><span class="tb-l">我的夢幻團隊</span><b id="tbN">0</b>位<span id="tbHint">挑幾位你想合作的人</span></div>
+  <div class="sp"></div>
+  <button class="btn line tb-clr" type="button" data-clear>清空</button>
+  <a class="btn line" href="#team">看團隊</a>
+  <a class="btn gold" href="#join">預約入席</a>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mdName">
+  <div class="mask" data-close></div>
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="關閉">×</button>
+    <div id="mdBody"></div>
+  </div>
+</div>
+<div class="invite" id="invite" role="dialog" aria-label="預約邀請">
+  <button class="x" type="button" id="invX" aria-label="關閉">×</button>
+  <h3>隊伍有雛形了</h3>
+  <p>帶著你挑的隊友，預約 12 月 26 日到 30 日的 30 分鐘創始席次訪談，教練幫你把這桌湊齊。</p>
+  <a class="btn gold" href="#join" id="invGo">預約入席</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {"cats":[{"g":"政府資源與協會","n":"政府補助顧問","c":7},{"g":"政府資源與協會","n":"商圈・產業協會","c":7},{"g":"政府資源與協會","n":"公益・社團・信仰","c":7},{"g":"AI 與科技","n":"企業 AI 導入","c":6},{"g":"AI 與科技","n":"AI 教學・雲端網站","c":9},{"g":"AI 與科技","n":"科技產品・技術研發","c":6},{"g":"品牌行銷","n":"品牌策略・搜尋行銷","c":8},{"g":"品牌行銷","n":"影音・Podcast・內容","c":8},{"g":"品牌行銷","n":"設計・形象・造型","c":8},{"g":"顧問與專業服務","n":"經營策略・ESG 顧問","c":8},{"g":"顧問與專業服務","n":"保險・理賠・財富傳承","c":8},{"g":"顧問與專業服務","n":"法律・智財・財會・不動產","c":8},{"g":"顧問與專業服務","n":"室內裝修・工程","c":10},{"g":"教育培訓與藝文","n":"企業培訓・講師","c":9},{"g":"教育培訓與藝文","n":"音樂演奏・教學","c":10},{"g":"教育培訓與藝文","n":"藝術・舞蹈・才藝","c":7},{"g":"健康美學與生活","n":"美容・美髮・服飾","c":8},{"g":"健康美學與生活","n":"健康養生・保健","c":9},{"g":"健康美學與生活","n":"身心靈・命理開運","c":7},{"g":"通路與在地品牌","n":"餐飲・茶飲・咖啡","c":9},{"g":"通路與在地品牌","n":"零售品牌・在地好物","c":8},{"g":"通路與在地品牌","n":"汽車・實業通路","c":6}],"people":[{"n":"李美芬","id":"合作夥伴","c":"政府補助顧問","g":"政府資源與協會","t":"政府與企業間最堅實的橋樑","co":"可合作政府補助／資源媒合與企業申請輔導引薦（政府與企業間最堅實的橋樑）","u":"https://event.bymyway.com/curated/li-meifen/","p":"images/people/p001.webp"},{"n":"王彤","id":"合作夥伴","c":"政府補助顧問","g":"政府資源與協會","t":"雲智永續發展顧問專案經理・政府補助 × AI 落地陪跑","co":"協助近百間中小企業參與政府補助計畫，政府補助申請與 AI 工具導入引薦","u":"https://event.bymyway.com/curated/wang-tong/","p":"images/people/p002.webp"},{"n":"鍾小惠 Vicky","id":"顧問師天團","c":"政府補助顧問","g":"政府資源與協會","t":"台中市數位知識經濟協會 秘書長","co":"可合作政府補助／資源媒合與企業申請輔導引薦（台中市數位知識經濟協會 秘書長）","u":"https://event.bymyway.com/curated/vicky-chung/","p":"images/people/p003.webp"},{"n":"張嘉仁顧問","id":"顧問師天團","c":"政府補助顧問","g":"政府資源與協會","t":"iSquare 愛斯奎科技管理顧問工作室","co":"科技管理顧問與企業經營諮詢","u":"https://event.bymyway.com/curated/zhang-jiaren/","p":"images/people/p004.webp"},{"n":"李文財","id":"顧問師天團","c":"政府補助顧問","g":"政府資源與協會","t":"點亮青年創業的高雄青創推手","co":"青年創業輔導與創業資源串接","u":"https://event.bymyway.com/curated/li-wen-cai/","p":"images/people/p005.webp"},{"n":"李中閔","id":"核心隊員","c":"政府補助顧問","g":"政府資源與協會","t":"高雄市長明商圈總幹事・高雄市職能發展協會常務理事","co":"商圈與協會運作、AI 影音講座合作","u":"https://event.bymyway.com/curated/lee-chungmin/","p":"images/people/p006.webp"},{"n":"徐嘉成","id":"顧問師天團","c":"政府補助顧問","g":"政府資源與協會","t":"舜晉股份有限公司負責人兼執行長","co":"AI青年議事與地方創生合作","u":"https://event.bymyway.com/curated/xu-jiacheng-muse/","p":"images/people/p007.webp"},{"n":"吳俊誠","id":"顧問師天團","c":"商圈・產業協會","g":"政府資源與協會","t":"全美戲院經理・赤嵌朋派商圈創會理事長","co":"可合作協會資源串聯與活動引薦（全美戲院經理・赤嵌朋派創會理事長）","u":"https://event.bymyway.com/curated/wu-juncheng-muse/","p":"images/people/p008.webp"},{"n":"周睿麒","id":"顧問師天團","c":"商圈・產業協會","g":"政府資源與協會","t":"永樂市場資深布商・永樂商圈發展協會創會理事長・布思綠創辦人","co":"商圈發展協會串接與布料產業合作","u":"https://event.bymyway.com/curated/zhou-ruiqi/","p":"images/people/p009.webp"},{"n":"賴昭賢","id":"顧問師天團","c":"商圈・產業協會","g":"政府資源與協會","t":"高雄臨海產業園區廠商協進會 理事長・永覲工業股份有限公司 董事長","co":"產業園區廠商協會串接與工業企業合作","u":"https://event.bymyway.com/curated/zhaoxian/","p":"images/people/p010.webp"},{"n":"林家羽","id":"顧問師天團","c":"商圈・產業協會","g":"政府資源與協會","t":"中華新媒體影音發展協會秘書長","co":"可合作協會資源串聯與活動引薦（中華新媒體影音發展協會秘書長）","u":"https://event.bymyway.com/curated/lin-jiayu/","p":"images/people/p011.webp"},{"n":"施正益","id":"合作夥伴","c":"商圈・產業協會","g":"政府資源與協會","t":"第 10 級 Google 在地嚮導・彰化網購職業工會理事長","co":"與施正益的專業互補合作、互相引薦客戶","u":"https://event.bymyway.com/curated/shi-zheng-yi/","p":"images/people/p012.webp"},{"n":"彭益家","id":"合作夥伴","c":"商圈・產業協會","g":"政府資源與協會","t":"合作夥伴・大台南南區","co":"合作夥伴・引薦合作","u":"https://event.bymyway.com/curated/peng-yijia/","p":"images/people/p013.webp"},{"n":"Claire","id":"合作夥伴","c":"商圈・產業協會","g":"政府資源與協會","t":"合作夥伴・大台南南區","co":"合作夥伴・引薦合作","u":"https://event.bymyway.com/curated/claire-zhengui/","p":"images/people/p014.webp"},{"n":"楊曉熹博士","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"從實驗室、職場到禾場的牧者","co":"教會與社群關懷資源串接","u":"https://event.bymyway.com/curated/yang-xiaoxi/","p":"images/people/p015.webp"},{"n":"鍾俊榮長老","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"從長樂村出發的利他人生","co":"教會與利他社群人脈串接","u":"https://event.bymyway.com/curated/zhong-junrong/","p":"images/people/p016.webp"},{"n":"陳俊宏","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"大臺南生命線協會理事長","co":"生命線公益與心理支持資源連結","u":"https://event.bymyway.com/curated/chen-junhong-muse/","p":"images/people/p017.webp"},{"n":"何瑞峰牧師","id":"合作夥伴","c":"公益・社團・信仰","g":"政府資源與協會","t":"德生堂教會牧師・福音公益推動者","co":"公益慈善、社區關懷與協會資源串接","u":"https://event.bymyway.com/curated/ruifeng/","p":"images/people/p018.webp"},{"n":"邱南寅","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"龍益宗教文物 — 一面牌位，一部家族的故事","co":"可合作專業服務轉介與企業客戶引薦（龍益宗教文物 — 一面牌位，一部家族的故事）","u":"https://event.bymyway.com/curated/xiaonan/","p":"images/people/p019.webp"},{"n":"薛德民 Seven","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"金門扶輪社第29屆社長","co":"扶輪社人脈與公益社群串接","u":"https://event.bymyway.com/curated/xue-dimin/","p":"images/people/p020.webp"},{"n":"鄒祥星 CP Helen","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"亞勃華騰國際商業董事長・竹夢扶輪社創社社長","co":"扶輪社與國際商業人脈串接","u":"https://event.bymyway.com/curated/helen/","p":"images/people/p021.webp"},{"n":"鄒昆廷","id":"核心隊員","c":"企業 AI 導入","g":"AI 與科技","t":"朋昶數位科技總監・企業 AI 導入顧問","co":"企業 AI 導入、ERP／CRM 與數位轉型顧問","u":"https://event.bymyway.com/curated/kunting/","p":"images/people/p022.webp"},{"n":"王鈺","id":"顧問師天團","c":"企業 AI 導入","g":"AI 與科技","t":"新局藍圖 AI 商業架構師｜AI 獲客・銷售轉化・自動化・降本增效","co":"可合作AI導入、數位轉型專案與企業內訓引薦（新局藍圖 AI 商業架構師｜AI 獲客・銷售轉化・自動化・降本增效）","u":"https://event.bymyway.com/curated/wangyu/","p":"images/people/p023.webp"},{"n":"王俊甫","id":"合作夥伴","c":"企業 AI 導入","g":"AI 與科技","t":"AI 與數位轉型・萬加 ONE+ 智能 AI 系統平台","co":"可合作AI導入、數位轉型專案與企業內訓引薦（AI 與數位轉型・萬加 ONE+ 智能 AI 系統平台）","u":"https://event.bymyway.com/curated/wang-junfu/","p":"images/people/p024.webp"},{"n":"曾志雄博士","id":"顧問師天團","c":"企業 AI 導入","g":"AI 與科技","t":"傑飛特科技創辦人・成大資工博士","co":"科技研發與 AI 技術導入諮詢","u":"https://event.bymyway.com/curated/scott-dr/","p":"images/people/p025.webp"},{"n":"劉惠華 博士","id":"顧問師天團","c":"企業 AI 導入","g":"AI 與科技","t":"從茶席到雲端 — AI 創新應用專家","co":"可合作AI導入、數位轉型專案與企業內訓引薦（從茶席到雲端 — AI 創新應用專家）","u":"https://event.bymyway.com/curated/liu-huihua/","p":"images/people/p026.webp"},{"n":"楊健一","id":"合作夥伴","c":"企業 AI 導入","g":"AI 與科技","t":"數位轉型顧問・次世代 SaaS 智慧選務系統","co":"與楊健一的專業互補合作、互相引薦客戶","u":"https://event.bymyway.com/curated/yang-smart/","p":"images/people/p027.webp"},{"n":"余尚恩博士","id":"核心隊員","c":"AI 教學・雲端網站","g":"AI 與科技","t":"余尚恩博士・國立屏東科技大學助理教授・經濟部雙中級 AI 應用規劃師","co":"AI 財商教學與 AI 應用規劃諮詢","u":"https://event.bymyway.com/curated/yu-shang-en/","p":"images/people/p028.webp"},{"n":"傅鎮德","id":"合作夥伴","c":"AI 教學・雲端網站","g":"AI 與科技","t":"崑山科技大學資訊工程系兼任講師・人工智慧與資料庫管理","co":"可合作AI導入、數位轉型專案與企業內訓引薦（崑山科技大學資訊工程系兼任講師・人工智慧與資料庫管理）","u":"https://event.bymyway.com/curated/fu-chante-muse/","p":"images/people/p029.webp"},{"n":"江睿翔","id":"合作夥伴","c":"AI 教學・雲端網站","g":"AI 與科技","t":"手機公益 AI 技術總監・AI 應用實戰導師","co":"AI 應用教學、企業 AI 講座與數位轉型輔導","u":"https://event.bymyway.com/curated/jiang-ruixiang/","p":"images/people/p030.webp"},{"n":"李東霖","id":"合作夥伴","c":"AI 教學・雲端網站","g":"AI 與科技","t":"GCP 實戰講師・雲端架構顧問・雲上星辰創辦人","co":"Google Cloud 架構顧問與雲端實戰培訓","u":"https://event.bymyway.com/curated/li-donglin/","p":"images/people/p031.webp"},{"n":"葉建葳","id":"合作夥伴","c":"AI 教學・雲端網站","g":"AI 與科技","t":"你的網站顧問好幫手","co":"可合作AI導入、數位轉型專案與企業內訓引薦（你的網站顧問好幫手）","u":"https://event.bymyway.com/curated/ye-jianwei/","p":"images/people/p032.webp"},{"n":"蘇秦","id":"顧問師天團","c":"AI 教學・雲端網站","g":"AI 與科技","t":"AI 創意教學專家","co":"AI 創意教學課程與講座合作","u":"https://event.bymyway.com/curated/suchin/","p":"images/people/p033.webp"},{"n":"孫林宏証博士","id":"核心隊員","c":"AI 教學・雲端網站","g":"AI 與科技","t":"孫林宏証博士・教育科技與 AI 教學專家","co":"可合作課程、講座與企業培訓引薦（教學進化學院創辦人・講師教練）","u":"https://event.bymyway.com/curated/dr-soonlin-tw/","p":"images/people/p034.webp"},{"n":"尤濬哲博士","id":"顧問師天團","c":"AI 教學・雲端網站","g":"AI 與科技","t":"夜市小霸王科技教學品牌創辦人・小霸王有限公司負責人","co":"可合作AI導入、數位轉型專案與企業內訓引薦（夜市小霸王 — 生生有 Token）","u":"https://event.bymyway.com/curated/you-junzhe/","p":"images/people/p035.webp"},{"n":"李羽妍","id":"合作夥伴","c":"AI 教學・雲端網站","g":"AI 與科技","t":"以科技連結美學，讓學習成為生命轉型的力量","co":"可合作AI導入、數位轉型專案與企業內訓引薦（以科技連結美學，讓學習成為生命轉型的力量）","u":"https://event.bymyway.com/curated/li-yuyan/","p":"images/people/p036.webp"},{"n":"陳建清","id":"合作夥伴","c":"科技產品・技術研發","g":"AI 與科技","t":"亞諾系統科技・電信系統整合與智能弱電","co":"可合作AI導入、數位轉型專案與企業內訓引薦（亞諾系統科技・電信系統整合與智能弱電）","u":"https://event.bymyway.com/curated/chen-jianqing-muse/","p":"images/people/p037.webp"},{"n":"楊豐憶","id":"核心隊員","c":"科技產品・技術研發","g":"AI 與科技","t":"楊豐憶 Howard・DPPA Taiwan 第一屆理事長・觸覺科技執行長","co":"數位產品護照與永續合規諮詢","u":"https://event.bymyway.com/curated/yang-fengyi/","p":"images/people/p038.webp"},{"n":"黃國彰","id":"顧問師天團","c":"科技產品・技術研發","g":"AI 與科技","t":"跨領域能源發明人","co":"能源發明與跨領域產品開發合作","u":"https://event.bymyway.com/curated/inventor/","p":""},{"n":"張麗蝶","id":"顧問師天團","c":"科技產品・技術研發","g":"AI 與科技","t":"T1科技 ‧ 元照科技照明 董事長 — 讓每一盞燈照亮健康，也照亮社會","co":"照明科技產品與通路合作","u":"https://event.bymyway.com/curated/lidie/","p":"images/people/p040.webp"},{"n":"黃玠瑛","id":"合作夥伴","c":"科技產品・技術研發","g":"AI 與科技","t":"舞台燈光音控總監・昇億嚮度國際有限公司負責人","co":"可合作通路銷售、經銷與客戶引薦（舞台燈光音控總監・昇億嚮度國際有限公司負責人）","u":"https://event.bymyway.com/curated/huang-jieying-muse/","p":"images/people/p041.webp"},{"n":"曾思遠","id":"合作夥伴","c":"科技產品・技術研發","g":"AI 與科技","t":"產品開發者 Giga・把複雜做成用得起的產品","co":"可合作AI導入、數位轉型專案與企業內訓引薦（把 AI Agent 放進企業的日常工作流）","u":"https://event.bymyway.com/curated/zeng-siyuan-muse/","p":"images/people/p042.webp"},{"n":"殷嬿婷","id":"合作夥伴","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"莫象文集創辦人・品牌顧問，17 年品牌與廣告資歷、300+ 品牌實戰案例","co":"品牌策略與品牌故事發掘、品牌顧問引薦","u":"https://event.bymyway.com/curated/yin-yanting/","p":"images/people/p043.webp"},{"n":"連啓佑","id":"核心隊員","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"將能數位行銷創辦人／執行長・台灣搜尋產業先驅","co":"SEO／GEO 搜尋行銷，讓品牌在搜尋與 AI 答案中被看見","u":"https://event.bymyway.com/curated/lianchiyu/","p":"images/people/p044.webp"},{"n":"凌榆舜","id":"核心隊員","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"iSmart 南區業務經理・跨領域數位轉型顧問","co":"AI 落地、在地行銷與 GEO 品牌曝光合作","u":"https://event.bymyway.com/curated/lingyushun/","p":"images/people/p045.webp"},{"n":"林家旭博士","id":"核心隊員","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"台灣形象設計發展協會理事長・博士","co":"品牌形象設計與設計決策諮詢","u":"https://event.bymyway.com/curated/charles-lin/","p":"images/people/p046.webp"},{"n":"邱裕榮","id":"核心隊員","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"當 AI 遇上農業｜從媒體到使命的跨界行者","co":"可合作AI導入、數位轉型專案與企業內訓引薦（當 AI 遇上農業｜從媒體到使命的跨界行者）","u":"https://event.bymyway.com/curated/qiu-yurong-muse/","p":"images/people/p047.webp"},{"n":"鄭儷絲 Christian","id":"顧問師天團","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"中華網紅協會創會理事長・直播教母 Christian","co":"可合作協會資源串聯與活動引薦（中華網紅協會創會理事長・台灣網紅直播界教母）","u":"https://event.bymyway.com/curated/zheng-lisi-muse/","p":"images/people/p048.webp"},{"n":"楊智帆","id":"合作夥伴","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"感情語錄作家・網路行銷 @me26cc","co":"可合作品牌行銷、內容與曝光專案引薦（感情語錄作家・網路行銷 @me26cc）","u":"https://event.bymyway.com/curated/yang-zhifan-muse/","p":"images/people/p049.webp"},{"n":"陳柔璇","id":"合作夥伴","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"柔灃行銷有限公司負責人・短影音與社群行銷","co":"可合作AI導入、數位轉型專案與企業內訓引薦（柔灃行銷有限公司負責人・短影音與社群行銷）","u":"https://event.bymyway.com/curated/chen-rouxuan/","p":"images/people/p050.webp"},{"n":"羅爵 Roger","id":"合作夥伴","c":"影音・Podcast・內容","g":"品牌行銷","t":"中華新媒體影音發展協會創會長・新媒體製作人","co":"新媒體影音製作、直播基地與品牌影音合作","u":"https://event.bymyway.com/curated/roger-luo/","p":"images/people/p051.webp"},{"n":"粘瀚文 Billy Nien","id":"合作夥伴","c":"影音・Podcast・內容","g":"品牌行銷","t":"內容製作人・Podcast 製作人・《極簡生產力》電子報主理人","co":"Podcast 製作、內容品牌與電子報經營合作","u":"https://event.bymyway.com/curated/billy-nien/","p":"images/people/p052.webp"},{"n":"趙啟弦","id":"合作夥伴","c":"影音・Podcast・內容","g":"品牌行銷","t":"寫寫文字・Podcast《寫寫跟你說》","co":"可合作品牌行銷、內容與曝光專案引薦（寫寫文字｜把每一天寫下來，再把它說出口）","u":"https://event.bymyway.com/curated/zhao-qixian-muse/","p":"images/people/p053.webp"},{"n":"林泓丞","id":"顧問師天團","c":"影音・Podcast・內容","g":"品牌行銷","t":"鏡頭後面的人 — 台南應用科技大學兼任講師","co":"可合作課程、講座與企業培訓引薦（鏡頭後面的人 — 台南應用科技大學兼任講師）","u":"https://event.bymyway.com/curated/lin-hongcheng/","p":"images/people/p054.webp"},{"n":"賴耀嘉","id":"合作夥伴","c":"影音・Podcast・內容","g":"品牌行銷","t":"攝氏零度影像設計 — 把瞬間，凝結成永恆","co":"可合作品牌行銷、內容與曝光專案引薦（攝氏零度影像設計 — 把瞬間，凝結成永恆）","u":"https://event.bymyway.com/curated/lai-yaojia/","p":"images/people/p055.webp"},{"n":"郝振平","id":"合作夥伴","c":"影音・Podcast・內容","g":"品牌行銷","t":"照相雞攝影工房創辦人・台南劇場攝影","co":"可合作課程、講座與企業培訓引薦（照相雞攝影工房創辦人・台南劇場攝影）","u":"https://event.bymyway.com/curated/hao-zhenping/","p":"images/people/p056.webp"},{"n":"吳梵","id":"顧問師天團","c":"影音・Podcast・內容","g":"品牌行銷","t":"華語・台語雙棲詞曲創作人・豪記唱片製作人","co":"華語／台語詞曲創作與唱片製作合作","u":"https://event.bymyway.com/curated/wufan/","p":"images/people/p057.webp"},{"n":"鄭憲聰","id":"顧問師天團","c":"影音・Podcast・內容","g":"品牌行銷","t":"憲樂錄音室創辦人・錄音製作人","co":"錄音製作與音樂錄製合作","u":"https://event.bymyway.com/curated/sendstudio/","p":"images/people/p058.webp"},{"n":"周語薇","id":"合作夥伴","c":"設計・形象・造型","g":"品牌行銷","t":"惟爾莉媒體設計工作室・台南品牌設計","co":"可合作品牌行銷、內容與曝光專案引薦（惟爾莉媒體設計工作室・台南品牌設計）","u":"https://event.bymyway.com/curated/zhou-yuwei-muse/","p":"images/people/p059.webp"},{"n":"許朝竣","id":"顧問師天團","c":"設計・形象・造型","g":"品牌行銷","t":"百聖廣告設計工程・主理人","co":"廣告設計工程與品牌視覺合作","u":"https://event.bymyway.com/curated/bai-sheng/","p":"images/people/p060.webp"},{"n":"林佳伶 Lavi","id":"顧問師天團","c":"設計・形象・造型","g":"品牌行銷","t":"荷緻形象創辦人・國際形象顧問 Lavi","co":"可合作品牌行銷、內容與曝光專案引薦（荷緻形象創辦人・國際形象顧問）","u":"https://event.bymyway.com/curated/Lavi-Lin-muse/","p":"images/people/p061.webp"},{"n":"許瀞文","id":"合作夥伴","c":"設計・形象・造型","g":"品牌行銷","t":"明星造型師 yuyu","co":"可合作健康美學產品／服務通路與客戶引薦（明星造型師）","u":"https://event.bymyway.com/curated/xu-jingwen-yuyu-muse/","p":"images/people/p062.webp"},{"n":"張騰文","id":"顧問師天團","c":"設計・形象・造型","g":"品牌行銷","t":"柚式藝術(花藝設計)","co":"花藝設計與品牌活動佈置合作","u":"https://event.bymyway.com/curated/flower-site/","p":"images/people/p063.webp"},{"n":"謝京穎","id":"合作夥伴","c":"設計・形象・造型","g":"品牌行銷","t":"婚禮顧問・瑪樂法創辦人","co":"可合作品牌行銷、內容與曝光專案引薦（婚禮顧問・瑪樂法創辦人）","u":"https://event.bymyway.com/curated/xie-jingying/","p":"images/people/p064.webp"},{"n":"吳日勤","id":"合作夥伴","c":"設計・形象・造型","g":"品牌行銷","t":"台灣當代藝術家・東方抽象書寫","co":"可合作品牌行銷、內容與曝光專案引薦（台灣當代藝術家・東方抽象書寫）","u":"https://event.bymyway.com/curated/wu-riqin/","p":"images/people/p065.webp"},{"n":"周良敦","id":"合作夥伴","c":"設計・形象・造型","g":"品牌行銷","t":"一字一佛的國寶級書法家","co":"與周良敦的專業互補合作、互相引薦客戶","u":"https://event.bymyway.com/curated/zhou-liangdun/","p":"images/people/p066.webp"},{"n":"顧瀚鈞","id":"核心隊員","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"顧瀚鈞 Jacky・宏富科技投資顧問創辦人・商業模式架構師","co":"可合作企業顧問、策略規劃與轉介諮詢（商業模式架構師）","u":"https://event.bymyway.com/curated/jacky-brand/","p":"images/people/p067.webp"},{"n":"余瑞銘","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"流通顧問・創業導師・AI 應用企業顧問","co":"可合作協會資源串聯與活動引薦（三十年陪台灣小店開店的創業顧問）","u":"https://event.bymyway.com/curated/yu-ruiming/","p":"images/people/p068.webp"},{"n":"朱元中","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"天下顧問執行長・ESG 顧問","co":"ESG 顧問與企業永續策略規劃","u":"https://event.bymyway.com/curated/patrick-chu/","p":"images/people/p069.webp"},{"n":"朱志成顧問","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"連鎖品牌・加盟總部・HRM 經營顧問","co":"連鎖品牌、加盟總部與 HRM 經營顧問","u":"https://event.bymyway.com/curated/zhu-zhicheng/","p":"images/people/p070.webp"},{"n":"楊聰榮博士","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"國立臺灣師範大學 副教授・ESG 碳減量聯盟 理事長","co":"ESG 碳減量策略與永續顧問合作","u":"https://event.bymyway.com/curated/yang-brand/","p":"images/people/p071.webp"},{"n":"蔡曜隆 Richard Tsai","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"總工程師・企業教練・《結繩領導學》作者","co":"企業教練與領導力培訓合作","u":"https://event.bymyway.com/curated/richrd-tsai/","p":"images/people/p072.webp"},{"n":"伍志翔 Mike Wu","id":"合作夥伴","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"服務設計博士・DreamVok 意集設計共同創辦人・ESG 轉型顧問","co":"服務設計、治理設計與 ESG 永續轉型顧問","u":"https://event.bymyway.com/curated/wu-zhixiang/","p":"images/people/p073.webp"},{"n":"周龍鴻博士 Roger","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"長宏專案創辦人・台灣首位 CST・Scrum Alliance 全球董事","co":"專案管理與 Scrum 敏捷培訓合作","u":"https://event.bymyway.com/curated/roger-chou/","p":"images/people/p074.webp"},{"n":"謝緯翔","id":"顧問師天團","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"理賠領航員 · 方碩方顧問有限公司 創辦人／執行長","co":"可合作企業顧問、策略規劃與轉介諮詢（理賠領航員 · 方碩方顧問有限公司 創辦人／執行長）","u":"https://event.bymyway.com/curated/xie-wei-xiang/","p":"images/people/p075.webp"},{"n":"劉國元","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"安欣理賠顧問團隊代表人——理賠找安欣 有老劉最放心","co":"可合作企業顧問、策略規劃與轉介諮詢（安欣理賠顧問團隊代表人——理賠找安欣 有老劉最放心）","u":"https://event.bymyway.com/curated/liu-guoyuan/","p":"images/people/p076.webp"},{"n":"林信宏","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"智匯保經行銷總監・真鑽鈦金分會產險代表","co":"可合作品牌行銷、內容與曝光專案引薦（智匯保經行銷總監・真鑽鈦金分會產險代表）","u":"https://event.bymyway.com/curated/lin-xinhong-muse/","p":"images/people/p077.webp"},{"n":"鄭綉美","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"保險理賠顧問 — 理賠這條路，我陪你一起走","co":"可合作企業顧問、策略規劃與轉介諮詢（保險理賠顧問 — 理賠這條路，我陪你一起走）","u":"https://event.bymyway.com/curated/xiumei/","p":"images/people/p078.webp"},{"n":"陳穗青","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"財富傳承顧問・錠嵂保險經紀人襄理","co":"可合作企業顧問、策略規劃與轉介諮詢（財富傳承顧問・錠嵂保險經紀人襄理）","u":"https://event.bymyway.com/curated/chen-suiqing-muse/","p":"images/people/p079.webp"},{"n":"嘪佳莉","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"金融理財／保險經紀人領域・曾任三商美邦人壽業務主任","co":"保險規劃與保單健診諮詢，不讓保單變孤兒","u":"https://event.bymyway.com/curated/mai-jia-li/","p":"images/people/p080.webp"},{"n":"林杰慷","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"生涯 × 職涯 × 財務諮詢師","co":"可合作課程、講座與企業培訓引薦（生涯 × 職涯 × 財務諮詢師）","u":"https://event.bymyway.com/curated/lin-jiekang/","p":"images/people/p081.webp"},{"n":"黃智宏","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"台新新光金控・紅利點數與信用卡商戶服務","co":"信用卡商戶與點數整合合作","u":"https://event.bymyway.com/curated/huang-zhihong-muse/","p":"images/people/p082.webp"},{"n":"林富郎","id":"合作夥伴","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"千山律師事務所主持律師（退休法官）","co":"可合作專業服務轉介與企業客戶引薦（千山律師事務所主持律師）","u":"https://event.bymyway.com/curated/lin-fulang-muse/","p":"images/people/p083.webp"},{"n":"楊仁豪","id":"顧問師天團","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"聖橋國際專利商標事務所・第二代主持人","co":"專利商標申請與智財布局諮詢","u":"https://event.bymyway.com/curated/sbip/","p":"images/people/p084.webp"},{"n":"郭馨文","id":"合作夥伴","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"萬臨聯合記帳士事務所・輔導 IPO 前整帳服務","co":"可合作專業服務轉介與企業客戶引薦（萬臨聯合記帳士事務所・輔導 IPO 前整帳服務）","u":"https://event.bymyway.com/curated/guo-xinwen-muse/","p":"images/people/p085.webp"},{"n":"陳淑玲","id":"顧問師天團","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"正和地政士事務所負責人・產權服務","co":"可合作專業服務轉介與企業客戶引薦（正和地政士事務所・產權服務）","u":"https://event.bymyway.com/curated/angel-sister/","p":"images/people/p086.webp"},{"n":"宋映璇","id":"合作夥伴","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"昇陽資產管理董事長・永義房屋運河安平加盟店負責人","co":"可合作專業服務轉介與企業客戶引薦（昇陽資產管理董事長・永義房屋運河安平加盟店負責人）","u":"https://event.bymyway.com/curated/song-yingxuan-muse/","p":"images/people/p087.webp"},{"n":"馬瑞鴻","id":"合作夥伴","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"店面戰神小馬哥｜33 年，我在街頭幫夢想找一個門牌","co":"可合作通路銷售、經銷與客戶引薦（店面戰神小馬哥｜33 年，我在街頭幫夢想找一個門牌）","u":"https://event.bymyway.com/curated/rueihungma/","p":"images/people/p088.webp"},{"n":"傅恩平","id":"顧問師天團","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"榮益齋有限公司・商務英漢通譯","co":"可合作專業服務轉介與企業客戶引薦（商務英漢通譯・榮益齋有限公司）","u":"https://event.bymyway.com/curated/fu-enping/","p":"images/people/p089.webp"},{"n":"吳泰良","id":"合作夥伴","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"南應大應英系助理教授・速意翻譯社顧問","co":"英語教學與翻譯合作","u":"https://event.bymyway.com/curated/wu-tailiang-muse/","p":"images/people/p090.webp"},{"n":"伍芬群","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"朽木室內裝修負責人・木工裝潢","co":"室內裝修木工工程合作","u":"https://event.bymyway.com/curated/wu-fenqun-muse/","p":"images/people/p091.webp"},{"n":"郭政輝","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"左手拿電鑽，右手顧品牌（工程與品牌）","co":"工程施作與品牌合作","u":"https://event.bymyway.com/curated/guo-zhenghui-muse/","p":"images/people/p092.webp"},{"n":"陳建樺","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"雨不漏有限公司 — 台南防水治漏，雨停在屋頂外","co":"可合作專業服務轉介與企業客戶引薦（雨不漏有限公司 — 台南防水治漏，雨停在屋頂外）","u":"https://event.bymyway.com/curated/chen-jianhua-muse/","p":"images/people/p093.webp"},{"n":"顏淳峯","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"沐森實木地板・台南木地板工程","co":"可合作專業服務轉介與企業客戶引薦（沐森實木地板・台南木地板工程）","u":"https://event.bymyway.com/curated/yan-chunfeng-muse/","p":"images/people/p094.webp"},{"n":"黃笛軒","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"沂盛裝修工程行・拆除工程與統包承接","co":"可合作專業服務轉介與企業客戶引薦（沂盛裝修工程行・拆除工程與統包承接）","u":"https://event.bymyway.com/curated/huang-dixuan/","p":"images/people/p095.webp"},{"n":"鄭樫峯","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"古鎰統包工程負責人・鐵皮小丸子","co":"可合作品牌行銷、內容與曝光專案引薦（古鎰統包工程有限公司負責人）","u":"https://event.bymyway.com/curated/zheng-jianfeng-muse/","p":"images/people/p096.webp"},{"n":"陳佳玲","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"冷氣好媳婦・億生多有限公司空調規劃","co":"可合作品牌行銷、內容與曝光專案引薦（專業空調規劃，值得信賴的好夥伴）","u":"https://event.bymyway.com/curated/chen-jialing-muse/","p":"images/people/p097.webp"},{"n":"黃兆臣","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"一一空間製造所主理人","co":"可合作品牌行銷、內容與曝光專案引薦（一一空間製造所主理人）","u":"https://event.bymyway.com/curated/huang-zhaochen-muse/","p":"images/people/p098.webp"},{"n":"葉彤黎","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"敦品窗飾・窗簾設計與居家軟裝規劃","co":"可合作品牌行銷、內容與曝光專案引薦（敦品窗飾・窗簾設計與居家軟裝規劃）","u":"https://event.bymyway.com/curated/ye-tongli/","p":"images/people/p099.webp"},{"n":"蔡丞弘","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"台品飲水設備有限公司負責人・商用飲水設備","co":"可合作專業服務轉介與企業客戶引薦（商用飲水設備・台品飲水設備有限公司）","u":"https://event.bymyway.com/curated/cai-chenghong-muse/","p":"images/people/p100.webp"},{"n":"大樹教練","id":"顧問師天團","c":"企業培訓・講師","g":"教育培訓與藝文","t":"大樹教育顧問創辦人・海餅乾俱樂部創辦人","co":"企業培訓、演講與商務團隊組建合作","u":"https://event.bymyway.com/curated/coachwu/","p":"images/people/p101.webp"},{"n":"陳瑋琳","id":"合作夥伴","c":"企業培訓・講師","g":"教育培訓與藝文","t":"大樹教育顧問 專案經理","co":"可合作課程、講座與企業培訓引薦（大樹教育顧問 專案經理）","u":"https://event.bymyway.com/curated/sunny/","p":"images/people/p102.webp"},{"n":"楊在珍","id":"顧問師天團","c":"企業培訓・講師","g":"教育培訓與藝文","t":"陪伴退休教師知識創業，完成自己的線上課程","co":"可合作課程、講座與企業培訓引薦（陪伴退休教師知識創業，完成自己的線上課程）","u":"https://event.bymyway.com/curated/yang-zai-zhen/","p":"images/people/p103.webp"},{"n":"洪繡巒老師 Salina Hong","id":"顧問師天團","c":"企業培訓・講師","g":"教育培訓與藝文","t":"歐遊女王・國際管理與禮儀專家","co":"國際禮儀培訓與歐洲旅遊講座合作","u":"https://event.bymyway.com/curated/salina-hong/","p":"images/people/p104.webp"},{"n":"詹翔欽","id":"合作夥伴","c":"企業培訓・講師","g":"教育培訓與藝文","t":"虎克船長","co":"演講與教育分享合作","u":"https://event.bymyway.com/curated/zhan-xiangqin-muse/","p":"images/people/p105.webp"},{"n":"大A師兄 陳杉榕","id":"顧問師天團","c":"企業培訓・講師","g":"教育培訓與藝文","t":"從銷售講台走進山林的種樹達人","co":"種樹與環境教育、銷售講座合作","u":"https://event.bymyway.com/curated/da-a-brother/","p":"images/people/p106.webp"},{"n":"楊志芳","id":"合作夥伴","c":"企業培訓・講師","g":"教育培訓與藝文","t":"台南應用科技大學應用英語系副教授","co":"英語導覽與國際交流合作","u":"https://event.bymyway.com/curated/yang-zhifang-muse/","p":"images/people/p107.webp"},{"n":"許山本美道子","id":"合作夥伴","c":"企業培訓・講師","g":"教育培訓與藝文","t":"台南應用科技大學 — 現在開始，永遠不嫌晚","co":"可合作專業服務轉介與企業客戶引薦（台南應用科技大學 — 現在開始，永遠不嫌晚）","u":"https://event.bymyway.com/curated/xu-shanben-meidaozi-muse/","p":"images/people/p108.webp"},{"n":"黃源謀","id":"顧問師天團","c":"企業培訓・講師","g":"教育培訓與藝文","t":"臺南市國際導覽解說協會理事長・歷史說書人","co":"可合作協會資源串聯與活動引薦（府城導覽．法律出身的歷史說書人）","u":"https://event.bymyway.com/curated/huang-yuanmou-muse/","p":"images/people/p109.webp"},{"n":"楊尚儒博士","id":"顧問師天團","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"從首席的椅子，走向指揮台．小提琴・中提琴 D.M.A.","co":"可合作課程、講座與企業培訓引薦（從首席的椅子，走向指揮台．小提琴・中提琴 D.M.A.）","u":"https://event.bymyway.com/curated/yang-shang-ru-muse/","p":"images/people/p110.webp"},{"n":"楊尚儒","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"音樂家・小提琴中提琴 D.M.A.","co":"可合作課程、講座與企業培訓引薦（小提琴・中提琴・弦樂團訓練｜台南）","u":"https://event.bymyway.com/curated/yang-shang-ru/","p":"images/people/p111.webp"},{"n":"王夏儷","id":"顧問師天團","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"音樂與藝術創意・EZ Player 執行長・音樂總監","co":"音樂教育、演出與音樂活動合作","u":"https://event.bymyway.com/curated/wang-xiali/","p":"images/people/p112.webp"},{"n":"許哲誠","id":"顧問師天團","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"視障鋼琴家","co":"鋼琴演奏與音樂講座合作","u":"https://event.bymyway.com/curated/xu-zhe-cheng/","p":"images/people/p113.webp"},{"n":"陳佩君","id":"顧問師天團","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"鋼琴家・音樂教育家","co":"可合作課程、講座與企業培訓引薦（鋼琴家・音樂教育家）","u":"https://event.bymyway.com/curated/peipei1983/","p":"images/people/p114.webp"},{"n":"黃秀麗","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"全國古典音樂推廣版主","co":"可合作課程、講座與企業培訓引薦（全國古典音樂推廣版主）","u":"https://event.bymyway.com/curated/hsiuli/","p":"images/people/p115.webp"},{"n":"林晃誼","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"甜彩虹音樂藝術中心主持老師・音樂教育碩士","co":"音樂藝術教學、幼兒音樂教育與活動合作","u":"https://event.bymyway.com/curated/lin-hunang-yi/","p":"images/people/p116.webp"},{"n":"吳尚謙 Baptiste","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"旅法小提琴家・作曲編曲家・小提琴老師","co":"小提琴教學、演出與品牌主題曲創作","u":"https://event.bymyway.com/curated/wu-shang-qian/","p":"images/people/p117.webp"},{"n":"江宜倫","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"鋼琴・歌唱老師・《音樂。人生。診聊室》主持人","co":"鋼琴歌唱教學、音樂課程與 Podcast 合作","u":"https://event.bymyway.com/curated/jiang-yilun/","p":"images/people/p118.webp"},{"n":"許書綺","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"台南韵律音樂中心創辦人・30 年音樂教學，鋼琴、長笛老師","co":"鋼琴與長笛教學、音樂課程合作引薦","u":"https://event.bymyway.com/curated/xu-shuqi/","p":"images/people/p119.webp"},{"n":"楊仟慧 Adia","id":"顧問師天團","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"當代藝術家・南法藝術家莊園創辦人","co":"當代藝術展覽與美學課程合作","u":"https://event.bymyway.com/curated/adia/","p":"images/people/p120.webp"},{"n":"陳宜璟","id":"顧問師天團","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"薩加瑪奇克創藝學院創辦人","co":"創藝學院課程與藝術教育合作","u":"https://event.bymyway.com/curated/chen-yijing/","p":"images/people/p121.webp"},{"n":"李紫妤","id":"合作夥伴","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"南豐表演藝術團團長・古典民俗舞蹈","co":"可合作課程、講座與企業培訓引薦（南豐表演藝術團團長・古典民俗舞蹈）","u":"https://event.bymyway.com/curated/li-ziyu-muse/","p":"images/people/p122.webp"},{"n":"林丁禾","id":"合作夥伴","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"藝術孵化實驗室 創辦人","co":"可合作課程、講座與企業培訓引薦（藝術孵化實驗室 創辦人）","u":"https://event.bymyway.com/curated/art-lab/","p":""},{"n":"洪嘉鴻","id":"合作夥伴","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"珠算九段、心算十段，高強珠心算數學創辦人","co":"可合作協會資源串聯與活動引薦（珠算九段、心算十段，高強珠心算數學創辦人）","u":"https://event.bymyway.com/curated/hong-jiahong-muse/","p":"images/people/p124.webp"},{"n":"陳逸凡","id":"合作夥伴","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"弈生圍棋負責人・四段圍棋講師","co":"可合作課程、講座與企業培訓引薦（弈生圍棋負責人・四段圍棋講師）","u":"https://event.bymyway.com/curated/chen-yifan-muse/","p":"images/people/p125.webp"},{"n":"李明皇","id":"合作夥伴","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"管樂工房負責人・樂器維修職人","co":"可合作通路銷售、經銷與客戶引薦（管樂工房負責人・樂器維修職人）","u":"https://event.bymyway.com/curated/li-minghuang-muse/","p":"images/people/p126.webp"},{"n":"王純藝","id":"合作夥伴","c":"美容・美髮・服飾","g":"健康美學與生活","t":"維納斯行動美學・行動美容師","co":"可合作健康美學產品／服務通路與客戶引薦（維納斯行動美學・行動美容師）","u":"https://event.bymyway.com/curated/wang-chunyi-muse/","p":"images/people/p127.webp"},{"n":"羅琳","id":"合作夥伴","c":"美容・美髮・服飾","g":"健康美學與生活","t":"米蘭時尚髮型 A+ 設計師・區經理","co":"可合作健康美學產品／服務通路與客戶引薦（米蘭時尚髮型 A+ 設計師・區經理）","u":"https://event.bymyway.com/curated/luo-lin/","p":"images/people/p128.webp"},{"n":"許怡如","id":"合作夥伴","c":"美容・美髮・服飾","g":"健康美學與生活","t":"鹿之心美學負責人・臉部皮膚管理","co":"可合作健康美學產品／服務通路與客戶引薦（鹿之心美學・臉部皮膚管理）","u":"https://event.bymyway.com/curated/xu-yiru-muse/","p":"images/people/p129.webp"},{"n":"葉宗賢 BOSS","id":"顧問師天團","c":"美容・美髮・服飾","g":"健康美學與生活","t":"剪刀手造型美學會館創辦人・台中美髮","co":"可合作健康美學產品／服務通路與客戶引薦（剪刀手造型美學會館創辦人・台中美髮）","u":"https://event.bymyway.com/curated/ye-zongxian/","p":"images/people/p130.webp"},{"n":"許鳳翎 Tina","id":"顧問師天團","c":"美容・美髮・服飾","g":"健康美學與生活","t":"剪刀手造型美學會館 共同創辦人・執行長","co":"美髮造型品牌經營與門市合作","u":"https://event.bymyway.com/curated/tina-hsu/","p":"images/people/p131.webp"},{"n":"陳和平","id":"顧問師天團","c":"美容・美髮・服飾","g":"健康美學與生活","t":"格蘭訂製西服第二代主理人・設計總監","co":"訂製西服與專業形象穿搭合作","u":"https://event.bymyway.com/curated/grand/","p":"images/people/p132.webp"},{"n":"林宜宏","id":"合作夥伴","c":"美容・美髮・服飾","g":"健康美學與生活","t":"明林蕾絲第三代・讓蕾絲成為主角","co":"可合作課程、講座與企業培訓引薦（明林蕾絲第三代・讓蕾絲成為主角）","u":"https://event.bymyway.com/curated/lin-yihong-muse/","p":"images/people/p133.webp"},{"n":"林仁超","id":"合作夥伴","c":"美容・美髮・服飾","g":"健康美學與生活","t":"樂活繡創意刺繡創辦人・一件也繡的台南電腦刺繡","co":"可合作品牌行銷、內容與曝光專案引薦（樂活繡創意刺繡創辦人・一件也繡的台南電腦刺繡）","u":"https://event.bymyway.com/curated/lin-renchao-muse/","p":"images/people/p134.webp"},{"n":"楊境界博士","id":"顧問師天團","c":"健康養生・保健","g":"健康美學與生活","t":"漢諾威精密科技股份有限公司 高級技術顧問・漢諾威研發團隊・低氘水技術","co":"低氘水技術與健康科技合作","u":"https://event.bymyway.com/curated/hnv-cc/","p":"images/people/p135.webp"},{"n":"林子淇","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"服飾店老闆×體重管理顧問 Amber","co":"體重管理與服飾零售合作","u":"https://event.bymyway.com/curated/lin-ziqi-muse/","p":"images/people/p136.webp"},{"n":"林貝羿","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"逸心生技創辦人・「淳清淨」品牌主理人","co":"可合作健康美學產品／服務通路與客戶引薦（逸心生技創辦人・「淳清淨」品牌主理人）","u":"https://event.bymyway.com/lin-beiyi/","p":"images/people/p137.webp"},{"n":"洪嘉妘","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"凱順草本科技・女人支持女人","co":"可合作協會資源串聯與活動引薦（凱順草本科技・女人支持女人）","u":"https://event.bymyway.com/curated/hong-jiayun-muse/","p":"images/people/p138.webp"},{"n":"鄭禮昂","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"禮享家企業社・限量版燕窩經銷","co":"可合作健康美學產品／服務通路與客戶引薦（禮享家企業社・限量版燕窩經銷）","u":"https://event.bymyway.com/curated/zheng-liang/","p":"images/people/p139.webp"},{"n":"李美花","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"美麗樂生技翡翠星級董事・有機保健推廣","co":"有機保健食品與健康生活推廣合作","u":"https://event.bymyway.com/curated/meihua/","p":"images/people/p140.webp"},{"n":"李孟哲","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"歐格睡眠館・佳里客製化床墊","co":"可合作健康美學產品／服務通路與客戶引薦（歐格睡眠館・佳里客製化床墊）","u":"https://event.bymyway.com/curated/li-mengzhe-muse/","p":"images/people/p141.webp"},{"n":"黃士恒","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"毛飲樂 寵物飲料推廣・台南","co":"可合作健康美學產品／服務通路與客戶引薦（毛飲樂 寵物飲料推廣・台南）","u":"https://event.bymyway.com/curated/huang-shiheng-muse/","p":"images/people/p142.webp"},{"n":"廖紫鈴","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"華笙廣告工程副理・美樂家會籍顧問","co":"可合作聯盟行銷通路與團隊招募引薦（華笙廣告工程副理・美樂家會籍顧問）","u":"https://event.bymyway.com/curated/liao-ziling/","p":"images/people/p143.webp"},{"n":"孔令峯","id":"顧問師天團","c":"身心靈・命理開運","g":"健康美學與生活","t":"華人愛心協談與健康家庭促進協會","co":"愛心協談與健康家庭推廣合作","u":"https://event.bymyway.com/curated/kong-ling-feng/","p":"images/people/p144.webp"},{"n":"張瓊方","id":"顧問師天團","c":"身心靈・命理開運","g":"健康美學與生活","t":"中華身心平衡推廣協會 創會理事長","co":"身心平衡健康推廣與課程合作","u":"https://event.bymyway.com/curated/zhang-qiongfang/","p":"images/people/p145.webp"},{"n":"鄒國蘇醫師","id":"顧問師天團","c":"身心靈・命理開運","g":"健康美學與生活","t":"陪孩子把潛能找回來的早療推手","co":"兒童早期療育與潛能發展諮詢","u":"https://event.bymyway.com/curated/zou-kuo-su/","p":"images/people/p146.webp"},{"n":"陳彥玲博士","id":"顧問師天團","c":"身心靈・命理開運","g":"健康美學與生活","t":"全球健康發展協會副理事長・心身醫學與整體心理學博士","co":"全球健康推廣與心身醫學講座合作","u":"https://event.bymyway.com/curated/chen-alice/","p":"images/people/p147.webp"},{"n":"陳龍","id":"顧問師天團","c":"身心靈・命理開運","g":"健康美學與生活","t":"姓名學教授師《改變今生》— 名中透玄機，字裡藏乾坤","co":"可合作課程、講座與企業培訓引薦（姓名學教授師《改變今生》— 名中透玄機，字裡藏乾坤）","u":"https://event.bymyway.com/curated/chen-long/","p":"images/people/p148.webp"},{"n":"蔡瑞穠","id":"合作夥伴","c":"身心靈・命理開運","g":"健康美學與生活","t":"台南命名專家・道家陰陽五術研究院","co":"可合作專業服務轉介與企業客戶引薦（台南命名專家・道家陰陽五術研究院）","u":"https://event.bymyway.com/curated/cai-ruinong-muse/","p":"images/people/p149.webp"},{"n":"張羽家","id":"合作夥伴","c":"身心靈・命理開運","g":"健康美學與生活","t":"天籟工作室・占卜師與開運精油調配教學","co":"可合作課程、講座與企業培訓引薦（天籟工作室・占卜師與開運精油調配教學）","u":"https://event.bymyway.com/curated/zhang-yujia/","p":"images/people/p150.webp"},{"n":"蕭蓓霖 Michelle","id":"顧問師天團","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"8C咖啡創辦人・台灣國際咖啡證照協會創會理事長","co":"咖啡證照培訓與咖啡品牌合作","u":"https://event.bymyway.com/curated/8ccafe/","p":"images/people/p151.webp"},{"n":"邱偉晃","id":"合作夥伴","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"卡堤咖啡有限公司負責人","co":"可合作課程、講座與企業培訓引薦（卡堤咖啡有限公司負責人）","u":"https://event.bymyway.com/curated/qiu-weihuang/","p":"images/people/p152.webp"},{"n":"林延蓁 Alin","id":"顧問師天團","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"蓁湘雅苑執行長・首席茶藝師","co":"可合作健康美學產品／服務通路與客戶引薦（蓁湘雅苑執行長・首席茶藝師）","u":"https://event.bymyway.com/curated/lin-yanzhen/","p":"images/people/p153.webp"},{"n":"莊政安 布萊恩","id":"顧問師天團","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"布萊恩紅茶創辦人","co":"紅茶品牌通路與加盟合作","u":"https://event.bymyway.com/curated/brian-blacktea/","p":"images/people/p154.webp"},{"n":"張玉盞","id":"合作夥伴","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"把一鍋好湯，端到台南人的桌上","co":"可合作通路銷售、經銷與客戶引薦（把一鍋好湯，端到台南人的桌上）","u":"https://event.bymyway.com/curated/zhang-yuzhan/","p":"images/people/p155.webp"},{"n":"張瓊文","id":"合作夥伴","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"把台灣的好，端上桌（食品/餐桌品牌）","co":"可合作專業服務轉介與企業客戶引薦（把台灣的好，端上桌）","u":"https://event.bymyway.com/curated/zhang-qiongwen/","p":"images/people/p156.webp"},{"n":"杜泱峻","id":"合作夥伴","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"煦多甜點禮盒主理人・金城青商 2025 會長","co":"甜點禮盒通路與青商資源合作","u":"https://event.bymyway.com/curated/du-yangjun-muse/","p":"images/people/p157.webp"},{"n":"古禹澤","id":"合作夥伴","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"南方酒館創辦人・蘭花刀主唱 KU","co":"餐酒館場地與音樂演出合作","u":"https://event.bymyway.com/curated/gu-yuze-muse/","p":"images/people/p158.webp"},{"n":"吳易隆","id":"顧問師天團","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"rhalife 赤崁糖創辦人——四百年製糖世家第 23 代傳人","co":"可合作通路銷售、經銷與客戶引薦（rhalife 赤崁糖創辦人——四百年製糖世家第 23 代傳人）","u":"https://event.bymyway.com/curated/wu-yilong-muse/","p":"images/people/p159.webp"},{"n":"郭育銘","id":"合作夥伴","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"大風嶺茶業・梅山太和茶農","co":"茶葉產品通路與溯源合作","u":"https://event.bymyway.com/curated/guo-yuming-muse/","p":"images/people/p160.webp"},{"n":"陳坤成","id":"合作夥伴","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"新港社區合作社・蘇班長安心石斑品牌","co":"可合作品牌行銷、內容與曝光專案引薦（從台積電工程師到石斑魚復仇者聯盟）","u":"https://event.bymyway.com/curated/chen-kuncheng-muse/","p":"images/people/p161.webp"},{"n":"張育慈","id":"合作夥伴","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"順業肥料資材行 — 彰化溪州．有機肥料與農業資材","co":"與張育慈的專業互補合作、互相引薦客戶","u":"https://event.bymyway.com/curated/zhang-yu-ci/","p":"images/people/p162.webp"},{"n":"賴維根","id":"合作夥伴","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"維根蔬食倡導者・數位農產通路講者","co":"與賴維根的專業互補合作、互相引薦客戶","u":"https://event.bymyway.com/curated/wei-gen/","p":"images/people/p163.webp"},{"n":"楊智凱","id":"顧問師天團","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"蘭都觀光工廠副總經理・把台南市花種成一個品牌","co":"觀光工廠經營與品牌通路合作","u":"https://event.bymyway.com/curated/yang-chihkai/","p":"images/people/p164.webp"},{"n":"李忠儒","id":"顧問師天團","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"戀家小舖創辦人・董事長","co":"品牌零售通路與經銷合作","u":"https://event.bymyway.com/curated/lovingfamily/","p":"images/people/p165.webp"},{"n":"林寶華","id":"顧問師天團","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"寶麗寶銀樓創辦人・府城志工中隊長","co":"銀樓珠寶零售與志工社群串接","u":"https://event.bymyway.com/curated/linbaohua/","p":"images/people/p166.webp"},{"n":"林孟寬","id":"顧問師天團","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"把現場的需求，變成可以執行的計畫","co":"可合作健康美學產品／服務通路與客戶引薦（把現場的需求，變成可以執行的計畫）","u":"https://event.bymyway.com/curated/lin-mengkuan/","p":"images/people/p167.webp"},{"n":"吳三貴","id":"合作夥伴","c":"汽車・實業通路","g":"通路與在地品牌","t":"南都汽車 TOYOTA 西台南銷售課長","co":"新車銷售通路合作","u":"https://event.bymyway.com/curated/wu-sangui-muse/","p":"images/people/p168.webp"},{"n":"楊朝欽","id":"合作夥伴","c":"汽車・實業通路","g":"通路與在地品牌","t":"立野汽車服務中心・安南在地修護","co":"可合作通路銷售、經銷與客戶引薦（立野汽車服務中心・安南在地修護）","u":"https://event.bymyway.com/curated/yang-chaoqin-muse/","p":"images/people/p169.webp"},{"n":"郭峯志","id":"合作夥伴","c":"汽車・實業通路","g":"通路與在地品牌","t":"峯億車業 FENGYI AUTO・嚴選中古車與高價收購","co":"可合作通路銷售、經銷與客戶引薦（峯億車業 FENGYI AUTO・嚴選中古車與高價收購）","u":"https://event.bymyway.com/curated/guo-fengzhi-muse/","p":"images/people/p170.webp"},{"n":"魏江煌","id":"合作夥伴","c":"汽車・實業通路","g":"通路與在地品牌","t":"薑黃・高雄中古車｜只賣好車，讓時間證明一切","co":"可合作通路銷售、經銷與客戶引薦（薑黃・高雄中古車｜只賣好車，讓時間證明一切）","u":"https://event.bymyway.com/curated/wei-jianghuang-muse/","p":"images/people/p171.webp"},{"n":"陳川豐","id":"顧問師天團","c":"汽車・實業通路","g":"通路與在地品牌","t":"凱景實業股份有限公司 總經理・董事","co":"實業經營與企業通路合作交流","u":"https://event.bymyway.com/curated/chuanfeng/","p":"images/people/p172.webp"},{"n":"吳錦昌","id":"顧問師天團","c":"汽車・實業通路","g":"通路與在地品牌","t":"順發電腦創辦人暨董事長・Run for Future 公益路跑發起人","co":"電腦零售通路合作與公益路跑串接","u":"https://event.bymyway.com/curated/wu-jinchang/","p":"images/people/p173.webp"}]};
+</script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SEG=window.Intl&&Intl.Segmenter?new Intl.Segmenter("zh-Hant",{granularity:"word"}):null;
+const sw=t=>{t=String(t==null?"":t); if(!SEG) return esc(t); let o=""; for(const x of SEG.segment(t)){ if(/^[，。、；：！？）」』》]$/.test(x.segment)&&o.endsWith("</span>")){ o=o.slice(0,-7)+esc(x.segment)+"</span>"; continue;} o+=(x.segment.trim()?'<span class="w">'+esc(x.segment)+'</span>':esc(x.segment)); } return o; };
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const P=DATA.people, CATS=DATA.cats;
+P.forEach((p,i)=>p.k=i);
+P.forEach(p=>{p.co=(p.co||"").replace(/（[^（）]*）$/,"").replace(/^與.+?的專業互補合作、/,"專業互補合作、").trim()||p.c;});
+const ini=p=>esc((p.n||"?").replace(/博士|顧問|醫師|老師|牧師|長老/g,"").trim().slice(0,1));
+const face=(p,cls)=>p.p?'<img src="'+p.p+'" alt="'+esc(p.n)+'" loading="lazy" width="280" height="280"'+(cls?' class="'+cls+'"':'')+'>':'<span class="ini" aria-label="'+esc(p.n)+'">'+ini(p)+'</span>';
+const short=p=>{const t=(p.t||"").split(/[・｜|—]/).map(s=>s.trim()).filter(Boolean);return t.find(x=>x!==p.n&&x.indexOf(p.n.slice(0,2))<0)||t[0]||p.c;};
+
+/* ---------- state ---------- */
+const MAX=10;
+const team=new Map(); // k -> {p, how}
+let myCat="", needOther="", lastDefs=[], needs=new Set(), quals=new Set(), intent="", lastMatch=[], seed=0;
+
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2200);}
+
+/* ---------- hero wall ---------- */
+(function(){
+  const withPh=P.filter(p=>p.p);
+  const half=Math.ceil(withPh.length/2);
+  const rows=[withPh.slice(0,60)];
+  $("#wall").innerHTML=rows.map((r,i)=>{
+    const h=r.map(p=>'<button class="ava" type="button" data-k="'+p.k+'">'+face(p).replace(' loading="lazy"','')+'<span>'+esc(p.n)+'</span></button>').join("");
+    return '<div class="row'+(i?" r2":"")+'">'+h+h.replace(/data-k=/g,'aria-hidden="true" tabindex="-1" data-k=')+'</div>';
+  }).join("");
+  $("#wall").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)openDetail(P[+b.dataset.k]);});
+})();
+
+
+/* ---------- hero loop riders ---------- */
+(function(){const L=$("#loop");if(!L)return;const ph=P.filter(p=>p.p);const pick=[0,9,23,37,52,66,80,95,110,124].map(i=>ph[i%ph.length]);
+  L.insertAdjacentHTML("beforeend",pick.map((p,i)=>'<span class="rider" style="background-image:url('+p.p+');animation-delay:'+(-i*2.4)+'s"></span>').join(""));})();
+/* ---------- typing ㊹ ---------- */
+(function(){
+  const lines=["173 位人才，攤開來讓你挑。","10 秒鐘，看見你身邊的資源。","專業不同，顧客相同。","我們玩的，是一場無限遊戲。"];
+  const el=$("#typeTxt"); if(!el || reduced) return; let li=0;
+  function type(s,i){el.textContent=s.slice(0,i); if(i<s.length) setTimeout(()=>type(s,i+1),90); else setTimeout(erase,2600);}
+  function erase(){const s=el.textContent; if(s.length){el.textContent=s.slice(0,-1);setTimeout(erase,30);} else {li=(li+1)%lines.length;type(lines[li],1);}}
+  setTimeout(erase,3200);
+})();
+
+/* ---------- detail modal ---------- */
+let mdP=null;
+function openDetail(p){
+  mdP=p; const inT=team.has(p.k);
+  $("#mdBody").innerHTML='<div class="md-top">'+face(p)+'<div style="min-width:0"><div class="c">'+esc(p.c)+'</div><h3 id="mdName">'+esc(p.n)+'</h3></div></div>'+
+    '<dl class="md-body"><dt>專業</dt><dd>'+esc(p.t)+'</dd><dt>可以怎麼合作</dt><dd>'+esc(p.co)+'</dd></dl>'+
+    '<p class="md-q">'+(inT?'他已經在你的夢幻團隊裡。':'你想跟他怎麼開始？選一個，他就會進你的夢幻團隊。')+'</p>'+
+    '<div class="md-acts"><button type="button" data-how="欣賞">欣賞</button><button type="button" class="co" data-how="想合作">想合作</button><button type="button" data-how="想認識">想認識</button></div>'+
+    (p.u?'<a class="md-link" href="'+esc(p.u)+'" target="_blank" rel="noopener">看他的個人品牌頁 →</a>':'');
+  $("#modal").classList.add("open"); document.body.style.overflow="hidden";
+  setTimeout(()=>{const b=$("#mdBody .co"); b&&b.focus();},50);
+}
+function closeDetail(){$("#modal").classList.remove("open");document.body.style.overflow="";}
+$("#modal").addEventListener("click",e=>{
+  if(e.target.closest("[data-close]")) return closeDetail();
+  const b=e.target.closest("[data-how]"); if(!b||!mdP) return;
+  const img=$("#mdBody .md-top img");
+  addTeam(mdP,b.dataset.how,img);
+  closeDetail();
+});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modal").classList.contains("open"))closeDetail();});
+
+/* ---------- team core ---------- */
+function addTeam(p,how,fromEl,silent){
+  if(team.has(p.k)){team.get(p.k).how=how; refreshAll(); if(!silent) toast(p.n+"：已改成「"+how+"」"); return true;}
+  if(team.size>=MAX){ if(!silent) toast("夢幻團隊最多 "+MAX+" 位。請到「你的隊伍」名單，按「換人」或「移除」一位再加入"); return false;}
+  team.set(p.k,{p,how});
+  if(fromEl&&!silent) fly(fromEl,p);
+  refreshAll(true);
+  if(!silent) toast(p.n+" 已加入你的夢幻團隊（"+how+"）");
+  if(team.size===3) setTimeout(showInvite,1200);
+  return true;
+}
+function removeTeam(k){team.delete(k);refreshAll();}
+function fly(el,p){
+  if(reduced||!p.p) return; const r=el.getBoundingClientRect(), t=$("#mini").getBoundingClientRect();
+  const f=document.createElement("div"); f.className="flyer"; f.style.backgroundImage="url("+p.p+")";
+  f.style.left=(r.left+r.width/2-32)+"px"; f.style.top=(r.top+r.height/2-32)+"px"; document.body.appendChild(f);
+  requestAnimationFrame(()=>{f.style.transform="translate("+(t.left+t.width/2-r.left-r.width/2)+"px,"+(t.top+t.height/2-r.top-r.height/2)+"px) scale(.3)";f.style.opacity=".2";});
+  setTimeout(()=>f.remove(),800);
+}
+function refreshAll(burst){
+  renderMini(burst); renderTeam(); renderPick(false); renderTicket();
+}
+function renderMini(burst){ const tb=$("#teambar"); if(tb) tb.classList.toggle("show", team.size>0);
+  const list=[...team.values()];
+  $("#tbN").textContent=list.length;
+  $("#tbHint").textContent=list.length?(list.length>=MAX?"團隊已滿":"再挑 "+(MAX-list.length)+" 位也可以"):"挑幾位你想合作的人";
+  $("#miniOrb").innerHTML=list.map((s,i)=>{const a=i/Math.max(list.length,1)*Math.PI*2-Math.PI/2;return '<i style="left:'+(50+Math.cos(a)*50)+'%;top:'+(50+Math.sin(a)*50)+'%;'+(s.p.p?'background-image:url('+s.p.p+')':'')+'"></i>';}).join("");
+  if(burst){const m=$("#mini");m.classList.remove("burst");void m.offsetWidth;m.classList.add("burst");}
+}
+
+/* ---------- orbit renderer (shared) ---------- */
+function orbitHTML(items,center,opts){
+  const n=Math.max(items.length,opts.slots||0); const R=opts.r||40;
+  let lines="",sats="";
+  for(let i=0;i<n;i++){
+    const a=i/n*Math.PI*2-Math.PI/2, x=50+Math.cos(a)*R, y=50+Math.sin(a)*R;
+    const it=items[i];
+    lines+='<line x1="50" y1="50" x2="'+x.toFixed(2)+'" y2="'+y.toFixed(2)+'" stroke="rgba(224,176,76,'+(it?.45:.12)+')" stroke-width=".25" '+(it?'stroke-dasharray="1 1"':'')+'/>';
+    sats+=opts.sat(it,x,y,i);
+  }
+  return '<div class="ringA"></div><div class="ringB"></div><div class="rotor"><svg class="lines" viewBox="0 0 100 100" aria-hidden="true">'+lines+'</svg>'+sats+'</div>'+center;
+}
+function renderTeam(){
+  const list=[...team.values()];
+  $("#tN").textContent=list.length;
+  $("#tList").innerHTML=list.map(s=>'<div class="trow">'+face(s.p)+'<div class="tn"><b>'+esc(s.p.n)+'</b><small>'+esc(s.p.c)+'・'+esc(s.how)+'</small></div><button type="button" data-chg="'+s.p.k+'">換人</button><button type="button" class="x" data-rm="'+s.p.k+'">移除</button></div>').join("");
+  $("#tOrbit").innerHTML=orbitHTML(list,'<div class="core"><div><b>我</b><span>'+(myCat?esc(myCat):"你的事業夢想")+'</span></div></div>',{slots:list.length>8?10:8,r:36,sat:(s,x,y,i)=>{
+    if(!s) return '<div class="slot" style="left:'+x+'%;top:'+y+'%"><div class="sat-in"><div class="empty">＋</div></div></div>';
+    return '<div class="slot" style="left:'+x+'%;top:'+y+'%"><div class="sat-in" style="animation-delay:'+(i*.05)+'s"><button type="button" data-k="'+s.p.k+'" style="background:none;border:0;cursor:pointer;color:inherit;font:inherit">'+face(s.p)+'<b>'+esc(s.p.n)+'</b></button><button class="rm" type="button" data-rm="'+s.p.k+'">移除</button></div></div>';
+  }});
+  // diversity
+  const cnt={}; list.forEach(s=>cnt[s.p.g]=(cnt[s.p.g]||0)+1);
+  const groups=[...new Set(CATS.map(c=>c.g))];
+  $("#bars").innerHTML=groups.map(g=>{const v=cnt[g]||0;return '<div class="bar"><span>'+esc(g)+'</span><i><u style="width:'+(list.length?v/list.length*100:0)+'%"></u></i><span>'+v+'</span></div>';}).join("");
+  const kinds=Object.keys(cnt).length;
+  let adv;
+  if(!list.length) adv="還沒有隊友。用上面的 AI 一鍵配對，或自己挑幾位你想合作的人，他們就會出現在你身邊。";
+  else if(list.length<5) adv="已經有 "+list.length+" 位共玩者了。再挑幾位不同專業的夥伴，隊伍會更完整。";
+  else if(kinds<3) adv="隊伍集中在同一兩種專業。補上一位「"+groups.find(g=>!cnt[g])+"」的夥伴，互補性會更好。";
+  else adv="很漂亮的組合："+list.length+" 位、橫跨 "+kinds+" 大專業。這就是一支可以一起接大案的隊伍。";
+  $("#advice").textContent=adv;
+  const ok=list.length>=5&&kinds>=3, st=$("#stamp");
+  if(ok&&!st.classList.contains("on")){st.classList.add("on");confetti();} else if(!ok) st.classList.remove("on");
+}
+$("#tOrbit").addEventListener("click",e=>{
+  const r=e.target.closest("[data-rm]"); if(r){removeTeam(+r.dataset.rm);return;}
+  const b=e.target.closest("[data-k]"); if(b) openDetail(P[+b.dataset.k]);
+});
+$("#tList").addEventListener("click",e=>{
+  const r=e.target.closest("[data-rm]"); if(r){const p=P[+r.dataset.rm];removeTeam(p.k);toast(p.n+" 已移出，可以再選一位");return;}
+  const c=e.target.closest("[data-chg]"); if(c){const p=P[+c.dataset.chg];removeTeam(p.k);setCat(p.c);const b=document.querySelector('#wheel [data-cat="'+p.c+'"]');b&&centerOn(b,false);$("#pick").scrollIntoView({behavior:reduced?"auto":"smooth"});toast("已幫你移出 "+p.n+"，請在這一類挑新的人選");}
+});
+$("#clearTeam").onclick=()=>{team.clear();refreshAll();toast("已清空，重新挑選你的隊友");};
+
+/* ---------- AI match ---------- */
+const NEEDS=[
+  {k:"客戶",d:"幫你帶客戶、互相引薦",cats:["品牌策略・搜尋行銷","商圈・產業協會","保險・理賠・財富傳承","汽車・實業通路","零售品牌・在地好物"],role:"幫你帶客戶",ic:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/>'},
+  {k:"廠商",d:"上下游、供應與合作廠商",cats:["零售品牌・在地好物","科技產品・技術研發","餐飲・茶飲・咖啡","室內裝修・工程","汽車・實業通路"],role:"幫你接廠商",ic:'<path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/>'},
+  {k:"通路",d:"把產品鋪進市場",cats:["零售品牌・在地好物","餐飲・茶飲・咖啡","汽車・實業通路","商圈・產業協會","美容・美髮・服飾"],role:"幫你打開通路",ic:'<path d="M3 12h18M13 5l7 7-7 7"/>'},
+  {k:"執行夥伴",d:"幫你把事情做出來",cats:["影音・Podcast・內容","設計・形象・造型","AI 教學・雲端網站","室內裝修・工程"],role:"當你的執行夥伴",ic:'<path d="M14 4l6 6-10 10H4v-6z"/>'},
+  {k:"顧問",d:"補上策略與經營大腦",cats:["經營策略・ESG 顧問","政府補助顧問","法律・智財・財會・不動產"],role:"補上顧問大腦",ic:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>'},
+  {k:"品牌曝光",d:"讓市場看見你",cats:["品牌策略・搜尋行銷","影音・Podcast・內容","設計・形象・造型"],role:"放大你的品牌",ic:'<path d="M3 11l15-6v14L3 13zM7 13v5"/>'},
+  {k:"AI 武裝",d:"用 AI 放大產出",cats:["企業 AI 導入","AI 教學・雲端網站","科技產品・技術研發"],role:"幫你 AI 武裝",ic:'<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/>'},
+  {k:"政府資源",d:"補助、計畫與公部門",cats:["政府補助顧問","商圈・產業協會"],role:"幫你接政府資源",ic:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/>'}
+];
+(function(){
+  const groups=[...new Set(CATS.map(c=>c.g))];
+  $("#myCats").innerHTML=groups.map(g=>'<div class="grp"><b>'+esc(g)+'</b><div class="chips">'+CATS.filter(c=>c.g===g).map(c=>'<button type="button" class="chip" data-my="'+esc(c.n)+'">'+esc(c.n)+'</button>').join("")+'</div></div>').join("")+
+    '<div class="grp"><b>都不是</b><div class="chips"><button type="button" class="chip" data-my="其他專業">其他專業</button><div class="other-in" id="otherCat" hidden><input id="otherCatIn" type="text" maxlength="30" placeholder="請填你的專業，例如：美甲、寵物美容、旅遊規劃" autocomplete="off" aria-label="請填你的專業"></div></div></div>';
+  $("#myCats").addEventListener("click",e=>{const b=e.target.closest("[data-my]");if(!b)return;myCat=b.dataset.my;const oth=myCat==="其他專業";$("#otherCat").hidden=!oth;$$("[data-my]").forEach(x=>x.classList.toggle("on",x===b));if(oth){const v=$("#otherCatIn").value.trim();if(v)myCat="其他專業："+v;$("#otherCatIn").focus();$("#goHint").textContent=v?"已選：「"+myCat+"」，可以按了":"請在下方空格填你的專業";}else $("#goHint").textContent="已選：「"+myCat+"」，可以按了";renderTicket();renderTeam();});
+  $("#otherCatIn").addEventListener("input",e=>{const v=e.target.value.trim();myCat=v?"其他專業："+v:"其他專業";$("#goHint").textContent=v?"已選：「"+myCat+"」，可以按了":"請在下方空格填你的專業";renderTicket();renderTeam();});
+  $("#needs").innerHTML=NEEDS.map((n,i)=>'<button type="button" class="need" data-need="'+i+'" aria-pressed="false"><img src="images/needs/n'+i+'.webp" alt="'+esc(n.k)+'" loading="lazy" width="800" height="600"><span class="nb"><b>我需要'+esc(n.k)+'</b><span>'+esc(n.d)+'</span></span><span class="ck">✓</span></button>').join("");
+  $("#needs").addEventListener("click",e=>{const b=e.target.closest("[data-need]");if(!b)return;const i=+b.dataset.need;needs.has(i)?needs.delete(i):needs.add(i);b.classList.toggle("on",needs.has(i));b.setAttribute("aria-pressed",needs.has(i));renderTicket();});
+  $("#needOtherIn").addEventListener("input",e=>{needOther=e.target.value.trim();renderTicket();});
+})();
+function rnd(s){let x=Math.sin(s*9301+49297)*233280;return x-Math.floor(x);}
+function doMatch(){
+  let defs=[...needs].map(i=>({pool:P.filter(p=>NEEDS[i].cats.includes(p.c)),role:NEEDS[i].role,need:NEEDS[i].k}));
+  if(needOther){const ks=needOther.split(/[\s,，、；;]+/).filter(Boolean);const pool=P.filter(p=>ks.some(k=>[p.n,p.t,p.co,p.c,p.g].join(" ").toLowerCase().includes(k.toLowerCase())));
+    if(pool.length) defs.push({pool,role:"符合你要的「"+needOther+"」",need:needOther}); else toast("沒有直接符合「"+needOther+"」的夥伴，先用 AI 推薦，你的需求也會一起送給教練");}
+  if(!defs.length) defs=[0,3,4,5].map(i=>({pool:P.filter(p=>NEEDS[i].cats.includes(p.c)),role:NEEDS[i].role,need:NEEDS[i].k}));
+  lastDefs=defs;
+  const used=new Set(), out=[];
+  const pools=defs.map(d=>d.pool.filter(p=>p.c!==myCat));
+  let guard=0;
+  while(out.length<8&&guard<200){guard++;
+    const idx=out.length%defs.length, pool=pools[idx].filter(p=>!used.has(p.k));
+    if(!pool.length){ if(pools.every(pl=>pl.every(p=>used.has(p.k)))) break; continue;}
+    const scored=pool.map(p=>({p,s:rnd(p.k+seed*131)+(p.p?.5:0)-(out.filter(o=>o.p.c===p.c).length*.6)})).sort((a,b)=>b.s-a.s);
+    const p=scored[0].p; used.add(p.k); out.push({p,role:defs[idx].role,need:defs[idx].need,di:idx});
+  }
+  while(out.length<8){const rest=P.filter(p=>!used.has(p.k)&&p.p&&p.c!==myCat);const p=rest[Math.floor(rnd(seed+out.length)*rest.length)];used.add(p.k);out.push({p,role:"長期共玩者",need:"共玩",di:-1});}
+  lastMatch=out;
+  const res=$("#mResult"), scan=$("#scan");
+  res.classList.remove("on"); scan.classList.add("on");
+  const nEl=$("#scanN"); let t0=performance.now(); const dur=reduced?10:1500;
+  (function tick(t){const k=Math.min(1,(t-t0)/dur);nEl.textContent=Math.round(173*k);if(k<1)requestAnimationFrame(tick);else showMatch();})(t0);
+  scan.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+}
+function showMatch(keep){
+  $("#scan").classList.remove("on");
+  $("#mOrbit").innerHTML=orbitHTML(lastMatch,'<div class="core"><div><b>我</b><span>'+esc(myCat||"你的專業")+'</span></div></div>',{r:34,sat:(o,x,y,i)=>'<div class="sat" style="left:'+x+'%;top:'+y+'%"><div class="sat-in" style="animation-delay:'+(i*.09)+'s"><button type="button" data-k="'+o.p.k+'" style="background:none;border:0;cursor:pointer;color:inherit;font:inherit">'+face(o.p)+'<b>'+esc(o.p.n)+'</b><em>'+esc(o.role)+'</em></button></div></div>'});
+  $("#mList").innerHTML=lastMatch.map((o,i)=>'<div class="mcardp"><div class="top">'+face(o.p)+'<div style="min-width:0"><b>'+esc(o.p.n)+'</b><div class="role">'+esc(o.role)+'</div></div></div><p>'+sw(short(o.p))+'</p><div class="mc-act">'+(o.p.u?'<a href="'+esc(o.p.u)+'" target="_blank" rel="noopener">看他的品牌頁 →</a>':'<span></span>')+'<button type="button" class="swap" data-swap="'+i+'">換一位</button></div></div>').join("");
+  $("#mResult").classList.add("on");
+  if(!keep){$("#mResult").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});setTimeout(showInvite,6000);}
+  renderTicket();
+}
+function swapOne(i){
+  const o=lastMatch[i]; if(!o) return; const used=new Set(lastMatch.map(x=>x.p.k)); const d=lastDefs[o.di];
+  let cand=d?d.pool.filter(p=>!used.has(p.k)&&p.c!==myCat):[];
+  if(!cand.length) cand=P.filter(p=>!used.has(p.k)&&p.p&&p.c!==myCat);
+  if(!cand.length){toast("沒有更多可以換的人了");return;}
+  seed++; const p=cand[Math.floor(rnd(seed*7+i)*cand.length)];
+  lastMatch[i]={p,role:o.role,need:o.need,di:o.di}; showMatch(true); toast("已把 "+o.p.n+" 換成 "+p.n);
+}
+$("#mList").addEventListener("click",e=>{const b=e.target.closest("[data-swap]");if(b)swapOne(+b.dataset.swap);});
+function resetAll(){
+  team.clear();lastMatch=[];needs.clear();needOther="";myCat="";seed=0;
+  $("#mResult").classList.remove("on");$("#scan").classList.remove("on");
+  $$("[data-my]").forEach(x=>x.classList.remove("on"));$("#otherCat").hidden=true;$("#otherCatIn").value="";
+  $$("[data-need]").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false");});$("#needOtherIn").value="";
+  $("#goHint").textContent="先選你的專業類別";
+  refreshAll();toast("已全部清空，可以重新選");
+  $("#match").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+}
+$$("[data-clear]").forEach(b=>b.onclick=resetAll);
+$("#mOrbit").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)openDetail(P[+b.dataset.k]);});
+$("#goMatch").onclick=()=>{ if(myCat==="其他專業"){toast("請先在步驟 1 的空格填你的專業");$("#otherCatIn").focus();return;} if(!myCat){toast("先在步驟 1 選你的專業類別");$("#myCats").scrollIntoView({behavior:"smooth",block:"center"});return;} seed=0; doMatch(); };
+$("#again").onclick=()=>{seed++;doMatch();};
+$("#addAll").onclick=()=>{let n=0;for(const o of lastMatch){if(team.size>=MAX)break;if(!team.has(o.p.k)){team.set(o.p.k,{p:o.p,how:"想合作"});n++;}}refreshAll(true);toast(n?"已把 "+n+" 位放進你的夢幻團隊":"他們都已經在團隊裡了");setTimeout(()=>$("#team").scrollIntoView({behavior:"smooth"}),500);};
+
+/* ---------- PICK wheel ---------- */
+let curCat=CATS[0].n, kw="";
+(function(){
+  let h='<div class="pad"></div>', lastG="";
+  CATS.forEach(c=>{ if(c.g!==lastG){h+='<div class="gl">'+esc(c.g)+'</div>';lastG=c.g;} h+='<button type="button" role="option" data-cat="'+esc(c.n)+'"><span>'+esc(c.n)+'</span><small>'+c.c+'</small></button>';});
+  h+='<div class="pad"></div>'; $("#wheel").innerHTML=h;
+  const m=location.hash.match(/^#cat=(.+)$/); if(m){const c=decodeURIComponent(m[1]); if(CATS.some(x=>x.n===c)) curCat=c;}
+})();
+const wheel=$("#wheel");
+function centerOn(btn,smooth){
+  if(innerWidth<=860){ wheel.scrollTo({left:btn.offsetLeft-wheel.clientWidth/2+btn.offsetWidth/2,behavior:smooth?"smooth":"auto"}); }
+  else wheel.scrollTo({top:btn.offsetTop-wheel.clientHeight/2+btn.offsetHeight/2,behavior:smooth?"smooth":"auto"});
+}
+function setCat(c,fromScroll,init){
+  if(c===curCat&&fromScroll) return; curCat=c; kw=""; $("#kw").value="";
+  $$("#wheel [data-cat]").forEach(b=>{const on=b.dataset.cat===c;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
+  if(!init) history.replaceState(null,"","#cat="+encodeURIComponent(c));
+  renderPick(true);
+}
+wheel.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;centerOn(b,true);setCat(b.dataset.cat);});
+/* ---------- 嗒嗒嗒音效（WebAudio，不用任何音檔） ---------- */
+let AC=null, snd=true; try{snd=localStorage.getItem("tm_snd")!=="0";}catch(e){}
+function ac(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}} if(AC&&AC.state==="suspended") AC.resume().catch(()=>{}); return AC; }
+["pointerdown","keydown","touchend","wheel"].forEach(ev=>addEventListener(ev,ac,{passive:true}));
+function tick(){
+  if(!snd||!AC||AC.state!=="running") return; const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain();
+  o.type="square"; o.frequency.setValueAtTime(1900,t); o.frequency.exponentialRampToValueAtTime(650,t+.03);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.1,t+.003); g.gain.exponentialRampToValueAtTime(.0001,t+.05);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+.06);
+}
+const sndTog=$("#sndTog"); const sndLbl=()=>{sndTog.textContent=snd?"🔊 音效：開":"🔇 音效：關";};
+sndLbl(); sndTog.onclick=()=>{snd=!snd;try{localStorage.setItem("tm_snd",snd?"1":"0");}catch(e){} sndLbl(); if(snd){ac();setTimeout(tick,30);}};
+let wT,lastNear=null,lastTk=0;
+wheel.addEventListener("scroll",()=>{
+  const h=innerWidth<=860, mid=h?wheel.scrollLeft+wheel.clientWidth/2:wheel.scrollTop+wheel.clientHeight/2; let best=null,bd=1e9;
+  $$("#wheel [data-cat]").forEach(b=>{const c=h?b.offsetLeft+b.offsetWidth/2:b.offsetTop+b.offsetHeight/2,d=Math.abs(c-mid);
+    if(!h){b.style.opacity=Math.max(.28,1-d/300); b.style.transform="perspective(400px) rotateX("+Math.max(-50,Math.min(50,(c-mid)/-6))+"deg)";}
+    if(d<bd){bd=d;best=b;}});
+  if(best&&best!==lastNear){ if(lastNear){const n=performance.now(); if(n-lastTk>30){lastTk=n;tick();}} lastNear=best; }
+  if(h) return; clearTimeout(wT);
+  wT=setTimeout(()=>{if(best)setCat(best.dataset.cat,true);},140);
+},{passive:true});
+$("#kw").addEventListener("input",e=>{kw=e.target.value.trim();renderPick(true);});
+function renderPick(anim){
+  let list;
+  if(kw){const k=kw.toLowerCase();list=P.filter(p=>[p.n,p.t,p.co,p.c].join(" ").toLowerCase().includes(k));$("#pTitle").innerHTML="搜尋「"+esc(kw)+"」<small>"+list.length+" 位</small>";}
+  else{list=P.filter(p=>p.c===curCat);$("#pTitle").innerHTML=esc(curCat)+"<small>"+list.length+" 位</small>";}
+  const g=$("#pGrid");
+  if(!list.length){g.innerHTML='<div class="p-empty">找不到符合的夥伴，換個關鍵字，或轉動左邊的分類試試。</div>';return;}
+  g.innerHTML=list.map((p,i)=>{const s=team.get(p.k);
+    return '<article class="pcard'+(s?" sel":"")+'" style="'+(anim?'animation-delay:'+(i*.04)+'s':'animation:none')+'"><button class="pc-main" type="button" data-open="'+p.k+'">'+face(p)+'<b>'+esc(p.n)+'</b><span>'+sw(short(p))+'</span></button><button type="button" class="pc-add'+(s?" on":"")+'" data-add="'+p.k+'" aria-pressed="'+(!!s)+'" aria-label="'+(s?"移出夢幻團隊":"加入夢幻團隊")+'：'+esc(p.n)+'">'+(s?"✓":"＋")+'</button></article>';}).join("");
+}
+$("#pGrid").addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]"); if(o){openDetail(P[+o.dataset.open]);return;}
+  const a=e.target.closest("[data-add]"); if(!a) return; const p=P[+a.dataset.add];
+  if(team.has(p.k)){removeTeam(p.k);toast(p.n+" 已移出團隊");return;}
+  addTeam(p,"想合作",a.closest(".pcard").querySelector("img,.ini"));
+});
+
+/* ---------- ECO relay ---------- */
+const ECO=[
+  ["政府補助顧問","老闆想升級、想拿政府資源，第一個找的就是懂計畫規則的人。補助顧問手上，有一整批正在成長的企業。"],
+  ["AI 數位轉型","計畫書裡最亮的一章，往往是數位化與 AI 導入。轉型顧問讓傳統企業多了新武器。"],
+  ["品牌行銷","資源到位之後，品牌要被看見。行銷團隊把企業的故事說出去，讓顧客與通路記得你。"],
+  ["教育培訓","老闆升級，團隊也要升級。講師走進企業，把新工具、新觀念變成全員戰力。"],
+  ["通路業務","產品做好了要賣得出去。通路夥伴把貨鋪進市場、把案子接進門，是離營收最近的一棒。"],
+  ["專業服務","財務、法務、智財與工程在背後把關，每一份合約、每一筆帳都站得住腳，企業才敢放大。"],
+  ["協會資源","協會與商圈是人脈的總站。一場活動、一次引薦，老闆就認識下一個關鍵人物。"],
+  ["顧問策略","站在老闆身邊看全局。策略對了，補助、品牌、通路、人才才會往同一個方向使力。"]
+];
+let ecoI=0, ecoTimer=null;
+(function(){
+  const n=ECO.length; let nodes="", path="";
+  ECO.forEach((e,i)=>{const a=i/n*Math.PI*2-Math.PI/2, x=50+Math.cos(a)*41, y=50+Math.sin(a)*41;
+    nodes+='<button type="button" class="eco-node" data-eco="'+i+'" style="left:'+x+'%;top:'+y+'%">'+esc(e[0])+'</button>';
+    path+='<line x1="50" y1="50" x2="'+x+'" y2="'+y+'" stroke="#16231d" stroke-opacity=".12" stroke-width=".3"/>';});
+  $("#ecoRing").innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true">'+path+'<circle cx="50" cy="50" r="41" fill="none" stroke="#b58426" stroke-opacity=".35" stroke-width=".3" stroke-dasharray="1 1.4"/><path id="ecoArc" d="" fill="none" stroke="#b58426" stroke-width=".9" stroke-linecap="round"/><circle id="ecoBall" r="1.6" fill="#a63a2b" cx="50" cy="9"/></svg>'+nodes+'<div class="eco-center"><div>企業老闆<br>與決策者</div></div>';
+  $("#ecoRing").addEventListener("click",e=>{const b=e.target.closest("[data-eco]");if(!b)return;stopEco();showEco(+b.dataset.eco);});
+  showEco(0);
+})();
+function showEco(i){
+  ecoI=i; const n=ECO.length;
+  $$("[data-eco]").forEach(b=>{const k=+b.dataset.eco;b.classList.toggle("on",k===i);b.classList.toggle("done",ecoTimer&&k<i);});
+  $("#ecoStage").textContent="第 "+(i+1)+" 棒"; $("#ecoName").textContent=ECO[i][0]; $("#ecoDesc").textContent=ECO[i][1];
+  const a1=-Math.PI/2, a2=i/n*Math.PI*2-Math.PI/2, r=41;
+  const x2=50+Math.cos(a2)*r, y2=50+Math.sin(a2)*r, large=(a2-a1)>Math.PI?1:0;
+  $("#ecoArc").setAttribute("d",i?"M50 9 A41 41 0 "+large+" 1 "+x2.toFixed(2)+" "+y2.toFixed(2):"");
+  $("#ecoBall").setAttribute("cx",x2.toFixed(2)); $("#ecoBall").setAttribute("cy",y2.toFixed(2));
+}
+function stopEco(){clearInterval(ecoTimer);ecoTimer=null;$("#ecoPlay").textContent="播放接力";}
+$("#ecoPlay").onclick=()=>{ if(ecoTimer){stopEco();return;} $("#ecoPlay").textContent="暫停"; ecoTimer=setInterval(()=>{ if(ecoI>=ECO.length-1){stopEco();toast("八棒接完：同一位老闆，被一整支隊伍服務");return;} showEco(ecoI+1);},1900); showEco(0); };
+
+/* ---------- GOV people ---------- */
+const GOV={"李美芬":"政府與企業間的橋樑，補助資源媒合","鍾小惠 Vicky":"20 年以上政府補助申請經驗","張嘉仁顧問":"30 年研發創新與補助計畫輔導","邱裕榮":"當 AI 遇上農業，從媒體到使命的跨界行者","李文財":"高雄青年創業輔導與資源串接","朱志成顧問":"經濟部創業暨品牌輔導顧問","李中閔":"高雄商圈總幹事、職能發展協會","徐嘉成":"臺中市青年諮詢委員會組長","曾志雄博士":"成大資工博士、科技研發導入","林泓丞":"大學兼任講師、影像導演"};
+$("#govPpl").innerHTML=P.filter(p=>GOV[p.n]).map(p=>'<button class="gp" type="button" data-k="'+p.k+'">'+face(p)+'<span class="gb"><b>'+esc(p.n)+'</b><span class="gd">'+sw(GOV[p.n])+'</span></span></button>').join("");
+$("#govPpl").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)openDetail(P[+b.dataset.k]);});
+
+/* ---------- WITNESS 51 ---------- */
+(function(){
+  let list=null; const res=$("#wRes"), ans=$("#wAns"), q=$("#wq"); let hits=[],shown=0;
+  const tags=["室內設計","保險","講師","餐飲","美容","行銷","工程","顧問"];
+  $("#wTags").innerHTML=tags.map(t=>'<button type="button" class="chip" data-wt="'+t+'">'+t+'</button>').join("");
+  function load(){ if(list) return Promise.resolve(list);
+    res.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+    return fetch("data/witness_index.json").then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch("https://event.bymyway.com/curated/talent-resource/data/witness_index.json?v=3").then(r=>r.json())).then(d=>(list=d||[])).catch(()=>(list=[]));}
+  const hay=w=>[w.industry,(w.industry_tags||[]).join(" "),w.chapter,w.topic,w.insight_summary,w.result_highlight].join(" ").toLowerCase();
+  const md=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?m[1]+" 年 "+(+m[2])+" 月 "+(+m[3])+" 日":esc(d);};
+  const card=w=>'<details><summary><b>'+esc(w.industry)+'</b><span>'+md(w.date)+(w.chapter?"｜"+esc(w.chapter):"")+'</span></summary><div class="wd">'+(w.topic?'<p><b>主題：</b>'+esc(w.topic)+'</p>':'')+'<p><b>核心觀念：</b>'+esc(w.insight_summary)+'</p>'+(w.result_highlight?'<p><b>具體成果：</b>'+esc(w.result_highlight)+'</p>':'')+'</div></details>';
+  function more(){const b=$("#wMore");b&&b.remove();res.insertAdjacentHTML("beforeend",hits.slice(shown,shown+12).map(card).join(""));shown+=12;
+    if(shown<hits.length){res.insertAdjacentHTML("beforeend",'<button type="button" class="btn line" id="wMore">再看 '+Math.min(12,hits.length-shown)+' 則</button>');$("#wMore").onclick=more;}}
+  function run(){const v=q.value.trim();ans.hidden=false;
+    if(!v){ans.textContent="先輸入你的專業領域，例如「室內設計」。";return;}
+    load().then(()=>{res.innerHTML="";shown=0;
+      if(!list.length){ans.textContent="見證資料暫時讀不到，請稍後再試一次。";return;}
+      const ks=v.toLowerCase().split(/\s+/).filter(Boolean); hits=list.filter(w=>{const h=hay(w);return ks.every(k=>h.includes(k));});
+      if(!hits.length){ans.textContent="「"+v+"」目前還沒有直接對應的見證，換個相近的說法試試。";return;}
+      ans.textContent="找到 "+hits.length+" 則「"+v+"」相關見證，點標題看重點："; more();});}
+  function latest(){load().then(()=>{ if(q.value.trim()) return; if(!list.length){res.innerHTML="";return;} hits=[...list].sort((x,y)=>String(y.date).localeCompare(String(x.date))); shown=0; res.innerHTML=""; ans.hidden=false; ans.textContent="最新的見證先給你看，輸入你的專業可以找同行："; more();});}
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();latest();}},{rootMargin:"600px"}).observe(res);
+  $("#wForm").addEventListener("submit",e=>{e.preventDefault();run();});
+  $("#wTags").addEventListener("click",e=>{const b=e.target.closest("[data-wt]");if(!b)return;q.value=b.dataset.wt;run();});
+})();
+
+/* ---------- QUAL ㉝ ---------- */
+$("#qualGrid").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const k=b.dataset.q;quals.has(k)?quals.delete(k):quals.add(k);b.classList.toggle("on",quals.has(k));b.setAttribute("aria-pressed",quals.has(k));
+  $("#qN").textContent=quals.size; const r=$("#qualRes");
+  r.innerHTML='<span>已符合 <b id="qN">'+quals.size+'</b> / 4 項</span>'+(quals.size===4?'<b>你就是我們要找的無限玩家。</b><a class="btn gold" href="#join">去坐上同一張桌</a>':'');
+  if(quals.size===4) confetti(); renderTicket();});
+
+/* ---------- JOIN ticket ---------- */
+$("#intent").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;intent=b.dataset.i;$$("#intent [data-i]").forEach(x=>x.classList.toggle("on",x===b));renderTicket();});
+let noteTouched=false;
+$("#fNote").addEventListener("input",()=>noteTouched=true);
+["fName","fPhone"].forEach(id=>$("#"+id).addEventListener("input",renderTicket));
+function needTxt(){return [...[...needs].map(i=>NEEDS[i].k),needOther].filter(Boolean).join("、");}
+function brief(){
+  const list=[...team.values()], L=[];
+  L.push("【1225 創始席次入席卡】");
+  if(intent) L.push("我的想法："+intent);
+  L.push("我的專業："+(myCat||"（還沒選）"));
+  L.push("我需要："+(needTxt()||"（還沒選）"));
+  if(quals.size) L.push("無限玩家："+[...quals].join("、"));
+  if(list.length){L.push("我的夢幻團隊（"+list.length+" 位）：");list.forEach((s,i)=>L.push((i+1)+". "+s.p.n+"｜"+s.p.c+"｜"+s.how));}
+  else if(lastMatch.length) L.push("AI 配對隊友："+lastMatch.map(o=>o.p.n+"（"+o.role+"）").join("、"));
+  return L.join("\n");
+}
+function renderTicket(){
+  const nm=$("#fName").value.trim();
+  $("#tkName").textContent=nm||"你的名字";
+  $("#tkIntent").textContent=intent||"選一個你現在的想法";
+  $("#tkCat").textContent=myCat||"還沒選";
+  $("#tkNeeds").textContent=needTxt()||"還沒選";
+  $("#tkQual").textContent=quals.size+" / 4 項";
+  const list=[...team.values()];
+  const tt=$("#tkTeam"); tt.style.setProperty("--c",list.length>8?5:4); tt.innerHTML=list.length?list.map(s=>face(s.p)).join(""):'<span class="ph0">隊友會出現在這裡</span>';
+  if(!noteTouched) $("#fNote").value=brief();
+}
+$("#joinForm").addEventListener("submit",()=>{ if(!noteTouched) $("#fNote").value=brief(); }, true);
+$("#copyBrief").onclick=async()=>{const t=brief()+"\n\n市場那麼大，唯有合作拿得下。";try{await navigator.clipboard.writeText(t);}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}$("#copyOk").textContent="已複製，可以貼給教練或朋友。";};
+
+/* ---------- invite ㊳ ---------- */
+let invited=false;
+function showInvite(){ if(invited) return; const j=$("#join").getBoundingClientRect(); if(j.top<innerHeight) return; invited=true; $("#invite").classList.add("on"); }
+$("#invX").onclick=()=>$("#invite").classList.remove("on");
+$("#invGo").onclick=()=>$("#invite").classList.remove("on");
+
+/* ---------- confetti ---------- */
+function confetti(){
+  if(reduced) return; const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);
+  const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cols=["#e0b04c","#a63a2b","#1d4a39","#f6dc9b","#2c6a52"];
+  const ps=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*200,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6}));
+  let f=0;(function d(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore();});if(++f<120)requestAnimationFrame(d);else c.remove();})();
+}
+
+/* ---------- mosaic (moat 1) ---------- */
+(function(){
+  const m=$("#mosaic"); const order=P.map(p=>p.k).sort((a,b)=>rnd(a)-rnd(b));
+  m.innerHTML=P.slice(0,96).map(p=>p.p?'<img src="'+p.p+'" alt="" loading="lazy">':'<i></i>').join("");
+  const cells=[...m.children]; let lit=0, started=false;
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;io.disconnect();
+    const step=()=>{ if(lit>=cells.length){$("#litN").textContent="173";return;} cells[order[lit]%cells.length].classList.add("lit"); lit++; $("#litN").textContent=Math.min(173,Math.round(lit/cells.length*173)); setTimeout(step,reduced?0:28);}; step();}},{threshold:.3});
+  io.observe(m);
+})();
+
+/* ---------- reveal ⑪ / deck / vs ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
+$$(".rv,.tcard,.vs-row").forEach(el=>io.observe(el));
+
+/* ---------- count ③ ---------- */
+const ioN=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; ioN.unobserve(e.target); if(reduced) return;
+  const el=e.target,end=+el.dataset.count,t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/1200),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString();if(k<1)requestAnimationFrame(f);else el.textContent=end.toLocaleString();})(t0);
+}),{threshold:.35});
+$$("[data-count]").forEach(el=>ioN.observe(el));
+
+/* ---------- nav / brand / burger / dots / progress ⑲㊻ ---------- */
+$("#brandTop").addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"});setTimeout(()=>{if(scrollY>2)scrollTo({top:0,behavior:"instant"});},700);});
+const burger=$("#burger"), nav=$("#topnav");
+burger.onclick=()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o);burger.textContent=o?"收起":"選單";};
+nav.addEventListener("click",e=>{if(e.target.closest("a")){nav.classList.remove("open");burger.setAttribute("aria-expanded","false");burger.textContent="選單";}});
+$("#sitemap").innerHTML=$$("#topnav a").map(a=>'<a href="'+a.getAttribute("href")+'">'+a.textContent+'</a>').join("");
+const secIds=$$("#topnav a").map(a=>a.getAttribute("href").slice(1));
+addEventListener("scroll",()=>{
+  const h=document.documentElement; const pr=$("#progress"); if(pr) pr.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+"%"; const tb=$(".topbar"); if(tb) tb.classList.toggle("scrolled", scrollY>40);
+  let cur="hero"; secIds.forEach(id=>{const el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<=innerHeight*.4) cur=id;});
+  $$(".dots a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur));
+  $$("#topnav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur));
+},{passive:true});
+
+/* ---------- curtain ⑫ (once per browser, ≤3s, skippable) ---------- */
+(function(){const c=$("#curtain"); if(!c) return;let seen=false;try{seen=sessionStorage.getItem("tm1225c")==="1";sessionStorage.setItem("tm1225c","1");}catch(e){}
+  const go=()=>{c.classList.add("off");setTimeout(()=>c.classList.add("gone"),950);};
+  if(seen||reduced){c.classList.add("gone");return;} c.addEventListener("click",go); setTimeout(go,1700);})();
+
+/* ---------- heavy fx: hero starline ⑳ + infinity trail ㊾ (pause when hidden ㊼, lazy ㉕) ---------- */
+function fxLoop(canvas,draw){ if(!canvas) return;
+  const ctx=canvas.getContext("2d"); let W,H,vis=false,raf=0,t=0; const dpr=Math.min(devicePixelRatio||1,innerWidth<700?1:2);
+  const rs=()=>{W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
+  rs(); addEventListener("resize",rs);
+  const loop=()=>{t+=1;draw(ctx,W,H,t);raf=vis&&!document.hidden?requestAnimationFrame(loop):0;};
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop);}).observe(canvas);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&vis&&!raf)raf=requestAnimationFrame(loop);});
+  if(reduced) draw(ctx,W,H,0);
+}
+(function(){ if(reduced) return;
+  const N=innerWidth<700?34:70; const pts=Array.from({length:N},()=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0006,vy:(Math.random()-.5)*.0006}));
+  fxLoop($("#heroFx"),(c,W,H)=>{c.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;});
+    for(let i=0;i<N;i++){const a=pts[i];c.fillStyle="rgba(181,132,38,.55)";c.beginPath();c.arc(a.x*W,a.y*H,1.6,0,6.28);c.fill();
+      for(let j=i+1;j<N;j++){const b=pts[j],dx=(a.x-b.x)*W,dy=(a.y-b.y)*H,d=dx*dx+dy*dy;if(d<16000){c.strokeStyle="rgba(181,132,38,"+(.22*(1-d/16000))+")";c.lineWidth=1;c.beginPath();c.moveTo(a.x*W,a.y*H);c.lineTo(b.x*W,b.y*H);c.stroke();}}}
+  });
+})();
+(function(){
+  const trail=[]; const M=innerWidth<700?60:140;
+  fxLoop($("#infFx"),(c,W,H,t)=>{
+    const s=Math.min(W*.42,H*.38), cx=W/2, cy=H*.5;
+    c.fillStyle="rgba(14,28,23,.18)"; c.fillRect(0,0,W,H);
+    if(t===0){c.clearRect(0,0,W,H);}
+    // base path
+    c.strokeStyle="rgba(224,176,76,.08)";c.lineWidth=1;c.beginPath();
+    for(let a=0;a<=6.3;a+=.04){const d=1+Math.sin(a)**2,x=cx+s*Math.cos(a)/d,y=cy+s*Math.sin(a)*Math.cos(a)/d;a?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
+    for(let k=0;k<3;k++){const a=t*.012+k*2.094, d=1+Math.sin(a)**2; trail.push({x:cx+s*Math.cos(a)/d,y:cy+s*Math.sin(a)*Math.cos(a)/d,l:1});}
+    while(trail.length>M*3) trail.shift();
+    trail.forEach(p=>{p.l-=.012;if(p.l<=0)return;c.fillStyle="rgba(246,220,155,"+(p.l*.55)+")";c.beginPath();c.arc(p.x,p.y,2.4*p.l+.4,0,6.28);c.fill();});
+  });
+})();
+
+/* ---------- init ---------- */
+setCat(curCat,false,true); setTimeout(()=>{const b=$('#wheel [data-cat].on');if(b)centerOn(b,false);},60);
+refreshAll(false);
+})();
+</script>
+<script>
+/* 大樹網頁「不斷詞＋不留孤字」小程式（2026-11-30 軍師）
+   直接整段貼進 index.html 最後的 <script> 裡（不要外連）。CSS 另外要有：
+   .nw{white-space:nowrap}
+   做的事：網頁打開時，把「數字＋單位、括號來源、書名、引號短語、英文詞組」包成不換行，
+   再用瀏覽器中文斷詞把兩字以上的詞包成不換行（詞語不拆），再把每段文字的最後 4 個字（結尾是標點就 5 個）黏在一起，避免最後一行只剩一兩個字。 */
+(function () {
+  var PAT = /\d{4}\/\d{1,2}(?:\/\d{1,2})?|(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&'’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&'’\-]*){0,3}/g;
+  var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw]';
+  function wrapText(node) {
+    var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
+    var f = document.createDocumentFragment(), last = 0, m;
+    while ((m = PAT.exec(t))) {
+      if (m[0].length < 2) continue;
+      f.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var s = document.createElement('span'); s.className = 'nw'; s.textContent = m[0]; f.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    f.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(f, node);
+  }
+  var root = document.querySelector('main') || document.body;
+  // 前置：flex／grid 的容器裡，每一段文字本來就是「一個項目」；後面會把文字切成很多小塊，會變成很多項目、中間多出間距。
+  // 所以先把這種容器底下的每段文字各包一層 span，保持原本「一段文字＝一個項目」。
+  root.querySelectorAll('*').forEach(function (el) {
+    if (el.closest(SKIP) || !/flex|grid/.test(getComputedStyle(el).display)) return;
+    [].slice.call(el.childNodes).forEach(function (c) {
+      if (c.nodeType === 3 && c.nodeValue.trim()) { var w0 = document.createElement('span'); c.parentNode.replaceChild(w0, c); w0.appendChild(c); }
+    });
+  });
+  var list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest(SKIP)) list.push(n);
+  list.forEach(wrapText);
+  // 段尾防孤字：p、li、h1～h4、figcaption、dd、blockquote 的最後一個文字節點
+  root.querySelectorAll('p,li,h1,h2,h3,h4,figcaption,dd,blockquote').forEach(function (el) {
+    if (el.closest(SKIP) || el.textContent.trim().length < 10) return;
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
+    while ((x = tw.nextNode())) if (x.nodeValue.trim() && !x.parentElement.closest('.nw')) lastNode = x;
+    if (!lastNode) return;
+    var v = lastNode.nodeValue.replace(/\s+$/, ''), k = /[，。、；：！？」』）]$/.test(v) ? 5 : 4;
+    if (v.length <= k) return;
+    var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
+    lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+  });
+  // 詞語不拆（2026-12-03 加）：用瀏覽器內建中文斷詞，在「詞與詞之間」放可換行位置（<wbr>），
+  // 並對該段文字開 word-break:keep-all（只在詞與詞之間換行），所以「音樂會」「協會」不會被行尾切成兩半。
+  // 不用包成不換行的 span（實測相鄰 span 會黏成一長串、手機畫面被撐破）。瀏覽器沒有 Intl.Segmenter 時自動略過。
+  if (window.Intl && Intl.Segmenter) {
+    var st = document.createElement('style'); st.textContent = '.kz{word-break:keep-all;overflow-wrap:anywhere}'; document.head.appendChild(st);
+    var sg = new Intl.Segmenter('zh-Hant', { granularity: 'word' }), CJK = /[\u4e00-\u9fff]/;
+    var tw2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L2 = [], q;
+    while ((q = tw2.nextNode())) if (CJK.test(q.nodeValue) && !q.parentElement.closest(SKIP + ',[aria-hidden="true"]')) L2.push(q);
+    L2.forEach(function (node) {
+      var f = document.createDocumentFragment(), prevWord = false, any = false;
+      for (var it of sg.segment(node.nodeValue)) {
+        var isW = it.isWordLike && CJK.test(it.segment);
+        if (isW && prevWord) { f.appendChild(document.createElement('wbr')); any = true; }
+        f.appendChild(document.createTextNode(it.segment)); prevWord = isW;
+      }
+      if (any) { var par = node.parentNode; par.replaceChild(f, node); par.classList.add('kz'); }
+    });
+  }
+})();
+
+</script>
+<script src="/static/works-form.js" defer></script>
+</body>
+</html>
