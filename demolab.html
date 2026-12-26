@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>市場那麼大，唯有合作拿得下｜人才軍火庫 1225（Google DemoLab 設計對照版）</title>
+<title>市場那麼大，唯有合作拿得下｜人才軍火庫・顧問師天團 1225</title>
 <meta name="description" content="175 位一對一深聊過的真實夥伴，477 則真人見證。反直覺思考 10 秒鐘，一鍵 AI 媒合你的事業夢想需要的資源、人才、客戶與夥伴。">
-<meta property="og:title" content="市場那麼大，唯有合作拿得下｜人才軍火庫 1225（DemoLab 設計對照版）">
-<meta property="og:description" content="以 Google Gemini DemoLab 官方前端設計心法重塑：極致排印、高反差藝廊美學、零視覺噪音，173 位真人資料與互動 100% 保留。">
+<meta property="og:title" content="市場那麼大，唯有合作拿得下｜人才軍火庫・顧問師天團 1225">
+<meta property="og:description" content="175 位一對一深聊過的真實夥伴、477 則真人見證。反直覺思考 10 秒鐘，一鍵 AI 媒合你的事業夢想需要的資源、人才、客戶與夥伴。">
 <meta property="og:image" content="https://event.bymyway.com/curated/talent-match-1225/images/og.webp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239e4722'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='serif' font-weight='900' fill='%23f1c468'%3E%E6%A8%B9%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -1162,6 +1163,241 @@ footer{background:var(--obsidian2);color:var(--on-dark2);padding:64px 0 48px;bor
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}
 }
+
+/* ==========================================================================
+   2026-12-26 二合一升級：明亮暖陽首屏＋全站暖陽合作質感（預設）
+   保留完整 DemoLab 精細排版與互動；點「切換：深色藝廊」仍可切回深色墨青模式
+   ========================================================================== */
+html:not([data-theme="gallery"]) .topbar{
+  background:rgba(253,249,241,.55);
+}
+html:not([data-theme="gallery"]) .topbar.scrolled{
+  background:rgba(252,250,246,.97);
+}
+html:not([data-theme="gallery"]) .brand{color:var(--ink)}
+html:not([data-theme="gallery"]) .brand b{color:var(--accent)}
+html:not([data-theme="gallery"]) .topnav a{color:var(--ink2)}
+html:not([data-theme="gallery"]) .topnav a:hover,
+html:not([data-theme="gallery"]) .topnav a.on{background:rgba(158,71,34,.10);color:var(--accent)}
+html:not([data-theme="gallery"]) .theme-tog{
+  border-color:rgba(158,71,34,.38);
+  background:rgba(255,255,255,.78);
+  color:var(--accent);
+}
+html:not([data-theme="gallery"]) .theme-tog:hover{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+html:not([data-theme="gallery"]) .burger{
+  background:var(--ink);color:#fff;border-color:var(--ink);
+}
+@media (max-width:1080px){
+  html:not([data-theme="gallery"]) .topnav{
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 14px 32px -16px rgba(31,24,20,.22);
+  }
+}
+html:not([data-theme="gallery"]) .progress{
+  background:linear-gradient(90deg,var(--accent),var(--brass));
+}
+
+/* 明亮暖陽首屏 Hero */
+html:not([data-theme="gallery"]) .hero{
+  background:
+    radial-gradient(1100px 580px at 50% 8%, rgba(236,184,84,.34) 0%, transparent 66%),
+    radial-gradient(720px 440px at 84% 86%, rgba(196,104,48,.15) 0%, transparent 64%),
+    linear-gradient(180deg, #fdf9f1 0%, #f5ebdc 100%);
+  color:var(--ink);
+}
+html:not([data-theme="gallery"]) .hero h1{color:#1f1610}
+html:not([data-theme="gallery"]) .hero h1 .hl{
+  color:var(--accent);
+  box-shadow:inset 0 -.16em 0 rgba(224,168,66,.42);
+  padding:0 .03em;
+}
+html:not([data-theme="gallery"]) .hero-sub{color:#4e4036}
+html:not([data-theme="gallery"]) .hero-cta .btn.gold,
+html:not([data-theme="gallery"]) #join .btn.gold{
+  background:linear-gradient(135deg,#bc5a2e,#963e1a);
+  color:#ffffff;
+  box-shadow:0 12px 26px -10px rgba(158,71,34,.55);
+}
+html:not([data-theme="gallery"]) .hero-cta .btn.gold:hover,
+html:not([data-theme="gallery"]) #join .btn.gold:hover{
+  background:linear-gradient(135deg,#cb6638,#a84820);
+}
+html:not([data-theme="gallery"]) .ava img,
+html:not([data-theme="gallery"]) .ava .ini{
+  border:2px solid rgba(196,139,40,.58);
+  background:var(--surface2);
+  box-shadow:0 8px 18px -10px rgba(31,22,16,.28);
+}
+html:not([data-theme="gallery"]) .ava .ini{color:var(--accent)}
+html:not([data-theme="gallery"]) .ava span{color:#3f332a;font-weight:700}
+html:not([data-theme="gallery"]) .hero-foot{border-top-color:var(--line)}
+html:not([data-theme="gallery"]) .hero-foot .gift{color:#1f1610}
+html:not([data-theme="gallery"]) .hero-foot .gift b{color:var(--accent)}
+html:not([data-theme="gallery"]) .hero-foot .wall-cap{color:var(--ink3)}
+
+/* 明亮暖陽 #infinite 無限遊戲 4 欄時間軸 */
+html:not([data-theme="gallery"]) #infinite{
+  background:linear-gradient(180deg,#f5ecdd 0%,#efe3cf 100%);
+  color:var(--ink);
+  border-top:1px solid var(--line);
+}
+html:not([data-theme="gallery"]) #infFx{opacity:.65}
+html:not([data-theme="gallery"]) #infinite h2{color:var(--ink)}
+html:not([data-theme="gallery"]) #infinite .lead{color:var(--ink2)}
+html:not([data-theme="gallery"]) .deck{border-top-color:var(--line)}
+html:not([data-theme="gallery"]) .tcard{border-right-color:var(--line)}
+html:not([data-theme="gallery"]) .tc-big{color:var(--accent)}
+html:not([data-theme="gallery"]) .tcard h3{color:var(--ink)}
+html:not([data-theme="gallery"]) .tcard .en{color:#9a6510;font-weight:700}
+html:not([data-theme="gallery"]) .tcard p{color:var(--ink2)}
+html:not([data-theme="gallery"]) .tcard q{
+  color:#2b2019;
+  border-left-color:var(--accent);
+}
+html:not([data-theme="gallery"]) .tcard.final{
+  background:linear-gradient(180deg,rgba(255,252,246,.85),rgba(255,252,246,.35));
+  border-radius:0 0 14px 14px;
+  padding-right:24px;
+}
+html:not([data-theme="gallery"]) .inf-line{
+  border-top-color:var(--line);
+  color:var(--ink);
+}
+html:not([data-theme="gallery"]) .inf-line em{color:var(--accent)}
+@media (max-width:1024px){
+  html:not([data-theme="gallery"]) .tcard{border-bottom-color:var(--line)}
+}
+
+/* 明亮暖陽 #pick 左側分類滾輪 */
+html:not([data-theme="gallery"]) .wheel-box{
+  background:#ffffff;
+  color:var(--ink);
+  border:1px solid var(--line);
+  box-shadow:0 12px 30px -18px rgba(31,24,20,.18);
+}
+html:not([data-theme="gallery"]) .wheel-box .wh{color:var(--accent)}
+html:not([data-theme="gallery"]) .wheel button{color:var(--ink2)}
+html:not([data-theme="gallery"]) .wheel button small{color:var(--ink3)}
+html:not([data-theme="gallery"]) .wheel button.on{color:var(--accent)}
+html:not([data-theme="gallery"]) .wheel button.on small{color:var(--accent)}
+html:not([data-theme="gallery"]) .wheel .gl{color:#9a6510;font-weight:700}
+html:not([data-theme="gallery"]) .wheel-sel{
+  border-color:rgba(158,71,34,.35);
+  background:rgba(241,196,104,.18);
+}
+html:not([data-theme="gallery"]) .wheel-tip{color:var(--ink3)}
+html:not([data-theme="gallery"]) .wheel-tip .snd{
+  border-color:var(--line);color:var(--accent);
+}
+@media (max-width:860px){
+  html:not([data-theme="gallery"]) .wheel button.on{
+    background:rgba(158,71,34,.12);color:var(--accent);
+  }
+}
+
+/* 明亮暖陽 #team 夢幻團隊（軌道保留暖古銅寶石視覺焦點，外側與側欄全亮暖白） */
+html:not([data-theme="gallery"]) #team{
+  background:linear-gradient(180deg,#f6eee0 0%,#efe4d2 100%);
+  color:var(--ink);
+  border-top:1px solid var(--line);
+}
+html:not([data-theme="gallery"]) #team h2{color:var(--ink)}
+html:not([data-theme="gallery"]) #team .lead{color:var(--ink2)}
+html:not([data-theme="gallery"]) #team .orbit-stage{
+  background:radial-gradient(circle at 50% 50%,#462c1c 0%,#23150d 76%);
+  border-radius:24px;
+  padding:32px 18px 54px;
+  box-shadow:0 22px 48px -24px rgba(31,22,16,.38);
+}
+html:not([data-theme="gallery"]) .team-side h3{color:var(--ink)}
+html:not([data-theme="gallery"]) .tcount{color:var(--accent)}
+html:not([data-theme="gallery"]) .tcount small{color:var(--ink2)}
+html:not([data-theme="gallery"]) .trow{
+  background:#ffffff;
+  border-color:var(--line);
+}
+html:not([data-theme="gallery"]) .trow .tn b{color:var(--ink)}
+html:not([data-theme="gallery"]) .trow .tn small{color:var(--ink3)}
+html:not([data-theme="gallery"]) .trow button{
+  border-color:var(--line);color:var(--accent);
+}
+html:not([data-theme="gallery"]) .trow button.x{color:var(--ink3)}
+html:not([data-theme="gallery"]) .bar{color:var(--ink2)}
+html:not([data-theme="gallery"]) .bar i{background:rgba(31,24,20,.10)}
+html:not([data-theme="gallery"]) .bar i u{background:var(--accent)}
+html:not([data-theme="gallery"]) .advice{color:var(--ink2);border-top-color:var(--line)}
+html:not([data-theme="gallery"]) #team .btn.line{
+  color:var(--ink);border-color:rgba(31,24,20,.30);
+}
+html:not([data-theme="gallery"]) #team .btn.line:hover{
+  background:var(--ink);color:#fff;border-color:var(--ink);
+}
+html:not([data-theme="gallery"]) #team .btn.gold{
+  background:linear-gradient(135deg,#bc5a2e,#963e1a);color:#fff;
+}
+html:not([data-theme="gallery"]) .stamp{
+  border-color:var(--accent);color:var(--accent);background:rgba(253,249,241,.94);
+}
+
+/* 明亮暖陽 #eco 中心徽章呼應暖古銅 */
+html:not([data-theme="gallery"]) .eco-center{
+  background:linear-gradient(145deg,#3c2619,#24160e);
+}
+
+/* 明亮暖陽 #join 創始席次預約區 */
+html:not([data-theme="gallery"]) #join{
+  background:linear-gradient(180deg,#f7efe1 0%,#f0e4d0 100%);
+  color:var(--ink);
+  border-top:1px solid var(--line);
+}
+html:not([data-theme="gallery"]) #join h2{color:var(--ink)}
+html:not([data-theme="gallery"]) #join .lead{color:var(--ink2)}
+html:not([data-theme="gallery"]) .intent button{
+  background:#ffffff;
+  border:1.5px solid var(--line);
+  color:var(--ink);
+}
+html:not([data-theme="gallery"]) .intent button small{color:var(--ink2)}
+html:not([data-theme="gallery"]) .intent button:hover{border-color:var(--accent)}
+html:not([data-theme="gallery"]) .intent button.on{
+  border-color:var(--accent);
+  background:#fffaf2;
+  box-shadow:0 8px 22px -12px rgba(158,71,34,.35);
+}
+html:not([data-theme="gallery"]) .join-form label{color:var(--ink2);font-weight:700}
+html:not([data-theme="gallery"]) .join-form input,
+html:not([data-theme="gallery"]) .join-form textarea{
+  border:1.5px solid rgba(31,24,20,.20);
+  background:#ffffff;
+  color:var(--ink);
+}
+html:not([data-theme="gallery"]) .sent{
+  background:#dff1e6;border-color:#93caa9;color:#1b5236;
+}
+html:not([data-theme="gallery"]) .copy-row .text-btn,
+html:not([data-theme="gallery"]) .copy-ok{color:var(--accent)}
+html:not([data-theme="gallery"]) .ticket{
+  box-shadow:0 20px 44px -22px rgba(31,24,20,.22);
+  border:1px solid var(--line);
+  border-top:4px solid var(--accent);
+}
+
+/* 明亮暖陽 Footer */
+html:not([data-theme="gallery"]) footer{
+  background:#ece0cc;
+  color:var(--ink2);
+  border-top:1px solid var(--line);
+}
+html:not([data-theme="gallery"]) .f-motto{color:var(--ink)}
+html:not([data-theme="gallery"]) .sitemap{border-bottom-color:var(--line)}
+html:not([data-theme="gallery"]) .sitemap a{color:var(--ink2)}
+html:not([data-theme="gallery"]) .sitemap a:hover{color:var(--accent)}
+html:not([data-theme="gallery"]) .fl a{color:var(--accent);font-weight:700}
+
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -1179,8 +1415,7 @@ footer{background:var(--obsidian2);color:var(--on-dark2);padding:64px 0 48px;bor
       <a href="#team">夢幻團隊</a>
       <a href="#gov">政府資源</a>
       <a href="#join">預約入席</a>
-      <button type="button" class="theme-tog" id="themeTog" aria-label="切換暖色或藝廊色系">切換：藝廊墨青</button>
-      <a class="nav-orig" href="./">切回原正式版</a>
+      <button type="button" class="theme-tog" id="themeTog" aria-label="切換暖陽明亮或深色藝廊">切換：深色藝廊</button>
     </nav>
   </div>
   <div class="progress" id="progress"></div>
@@ -1558,10 +1793,6 @@ footer{background:var(--obsidian2);color:var(--on-dark2);padding:64px 0 48px;bor
     <p class="f-motto">市場那麼大，唯有合作拿得下。</p>
     <nav class="sitemap" id="sitemap" aria-label="網站地圖"></nav>
     <p class="fl">出品人 <a href="https://www.bymyway.com/" target="_blank" rel="noopener">大樹教練</a> · 友善連結 <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">榮樹下</a> · <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團與人才軍火庫</a></p>
-    <div class="compare-bar">
-      <span>此頁為 Google Gemini DemoLab 官方前端設計心法（gemini-frontend-design）實戰對照實驗版，完全不影響原正式頁。</span>
-      <a href="./">切回原 1225 正式版 →</a>
-    </div>
   </div>
 </footer>
 
@@ -1632,7 +1863,7 @@ function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");c
   L.insertAdjacentHTML("beforeend",pick.map((p,i)=>'<span class="rider" style="background-image:url('+p.p+');animation-delay:'+(-i*2.4)+'s"></span>').join(""));})();
 /* ---------- typing ㊹ ---------- */
 (function(){
-  const lines=["173 位人才，攤開來讓你挑。","10 秒鐘，看見你身邊的資源。","專業不同，顧客相同。","我們玩的，是一場無限遊戲。"];
+  const lines=["175 位人才，攤開來讓你挑。","10 秒鐘，看見你身邊的資源。","專業不同，顧客相同。","我們玩的，是一場無限遊戲。"];
   const el=$("#typeTxt"); if(!el || reduced) return; let li=0;
   function type(s,i){el.textContent=s.slice(0,i); if(i<s.length) setTimeout(()=>type(s,i+1),90); else setTimeout(erase,2600);}
   function erase(){const s=el.textContent; if(s.length){el.textContent=s.slice(0,-1);setTimeout(erase,30);} else {li=(li+1)%lines.length;type(lines[li],1);}}
@@ -1763,7 +1994,7 @@ const TIER1=new Set(["余尚恩博士", "余瑞銘", "凌榆舜", "劉品辰 Dia
 const TIER2=new Set(["Claire", "吳三貴", "吳俊誠", "吳尚謙 Baptiste", "吳易隆", "周語薇", "張玉盞", "彭益家", "李紫妤", "林仁超", "林孟寬", "林宜宏", "林寶華", "林晃誼", "楊尚儒", "楊志芳", "楊智凱", "楊朝欽", "殷嬿婷", "王彤", "羅琳", "蔡瑞穠", "許山本美道子", "許書綺", "郝振平", "鄭綉美", "陳佩君", "陳俊宏", "陳坤成", "陳建樺", "顏淳峯", "黃士恒", "黃源謀", "黃玠瑛"]);
 function tierScore(p){if(TIER1.has(p.n)||p.id==='核心隊員') return 4.5;if(TIER2.has(p.n)) return 2.5;if(p.id==='顧問師天團') return 1.0;return 0;}
 /* ---------- Dual Theme Switcher (Warm Cooperative default <-> Gallery Obsidian) ---------- */
-(function(){const root=document.documentElement, btn=$('#themeTog');function apply(t){if(t==='gallery'){root.setAttribute('data-theme','gallery'); if(btn) btn.textContent='切換：暖陽合作';}else{root.removeAttribute('data-theme'); if(btn) btn.textContent='切換：藝廊墨青';}try{localStorage.setItem('tm1225_theme',t);}catch(e){}}let saved='warm'; try{saved=localStorage.getItem('tm1225_theme')||'warm';}catch(e){}apply(saved);if(btn) btn.addEventListener('click',()=>apply(root.getAttribute('data-theme')==='gallery'?'warm':'gallery'));})();
+(function(){const root=document.documentElement, btn=$('#themeTog');function apply(t){if(t==='gallery'){root.setAttribute('data-theme','gallery'); if(btn) btn.textContent='切換：明亮暖陽';}else{root.removeAttribute('data-theme'); if(btn) btn.textContent='切換：深色藝廊';}try{localStorage.setItem('tm1225_theme_v2',t);}catch(e){}}let saved='warm'; try{saved=localStorage.getItem('tm1225_theme_v2')||'warm';}catch(e){}apply(saved);if(btn) btn.addEventListener('click',()=>apply(root.getAttribute('data-theme')==='gallery'?'warm':'gallery'));})();
 function doMatch(){
   let defs=[...needs].map(i=>({pool:P.filter(p=>NEEDS[i].cats.includes(p.c)),role:NEEDS[i].role,need:NEEDS[i].k}));
   if(needOther){const ks=needOther.split(/[\s,，、；;]+/).filter(Boolean);const pool=P.filter(p=>ks.some(k=>[p.n,p.t,p.co,p.c,p.g].join(" ").toLowerCase().includes(k.toLowerCase())));
@@ -1999,13 +2230,17 @@ function confetti(){
   m.innerHTML=P.slice(0,96).map(p=>p.p?'<img src="'+p.p+'" alt="" loading="lazy">':'<i></i>').join("");
   const cells=[...m.children]; let lit=0, started=false;
   const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;io.disconnect();
-    const step=()=>{ if(lit>=cells.length){$("#litN").textContent="173";return;} cells[order[lit]%cells.length].classList.add("lit"); lit++; $("#litN").textContent=Math.min(173,Math.round(lit/cells.length*173)); setTimeout(step,reduced?0:28);}; step();}},{threshold:.3});
+    const step=()=>{ if(lit>=cells.length){$("#litN").textContent="175";return;} cells[order[lit]%cells.length].classList.add("lit"); lit++; $("#litN").textContent=Math.min(175,Math.round(lit/cells.length*175)); setTimeout(step,reduced?0:28);}; step();}},{threshold:.3});
   io.observe(m);
 })();
 
 /* ---------- reveal ⑪ / deck / vs ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
-$$(".rv,.tcard,.vs-row").forEach(el=>io.observe(el));
+const rvEls=$$(".rv,.tcard,.vs-row");
+const revealVisible=()=>{const vh=window.innerHeight||900;rvEls.forEach(el=>{if(el.classList.contains("in"))return;const r=el.getBoundingClientRect();if(r.top<vh+120&&r.bottom>-80){el.classList.add("in");}});};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.01,rootMargin:"120px 0px"});
+rvEls.forEach(el=>io.observe(el));
+addEventListener("scroll",revealVisible,{passive:true});
+revealVisible();
 
 /* ---------- count ③ ---------- */
 const ioN=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; ioN.unobserve(e.target); if(reduced) return;
@@ -2054,15 +2289,15 @@ function fxLoop(canvas,draw){ if(!canvas) return;
 (function(){
   const trail=[]; const M=innerWidth<700?60:140;
   fxLoop($("#infFx"),(c,W,H,t)=>{
+    const dark=document.documentElement.getAttribute("data-theme")==="gallery";
     const s=Math.min(W*.42,H*.38), cx=W/2, cy=H*.5;
-    c.fillStyle="rgba(14,28,23,.18)"; c.fillRect(0,0,W,H);
+    if(dark){c.fillStyle="rgba(14,28,23,.18)"; c.fillRect(0,0,W,H);} else {c.clearRect(0,0,W,H);}
     if(t===0){c.clearRect(0,0,W,H);}
-    // base path
-    c.strokeStyle="rgba(224,176,76,.08)";c.lineWidth=1;c.beginPath();
+    c.strokeStyle=dark?"rgba(224,176,76,.08)":"rgba(158,71,34,.14)";c.lineWidth=1.2;c.beginPath();
     for(let a=0;a<=6.3;a+=.04){const d=1+Math.sin(a)**2,x=cx+s*Math.cos(a)/d,y=cy+s*Math.sin(a)*Math.cos(a)/d;a?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
     for(let k=0;k<3;k++){const a=t*.012+k*2.094, d=1+Math.sin(a)**2; trail.push({x:cx+s*Math.cos(a)/d,y:cy+s*Math.sin(a)*Math.cos(a)/d,l:1});}
     while(trail.length>M*3) trail.shift();
-    trail.forEach(p=>{p.l-=.012;if(p.l<=0)return;c.fillStyle="rgba(246,220,155,"+(p.l*.55)+")";c.beginPath();c.arc(p.x,p.y,2.4*p.l+.4,0,6.28);c.fill();});
+    trail.forEach(p=>{p.l-=.012;if(p.l<=0)return;c.fillStyle=dark?("rgba(246,220,155,"+(p.l*.55)+")"):("rgba(184,116,32,"+(p.l*.42)+")");c.beginPath();c.arc(p.x,p.y,2.4*p.l+.4,0,6.28);c.fill();});
   });
 })();
 
