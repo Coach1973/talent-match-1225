@@ -1070,6 +1070,12 @@ details.note p{margin-top:8px;max-width:65ch}
 .tk-cut{margin:24px 0;border-top:1px dashed var(--line)}
 .tk-team{display:flex;flex-wrap:wrap;gap:8px;min-height:36px}
 .tk-team span{font-size:var(--fs-sm);padding:4px 12px;border-radius:999px;background:var(--surface);color:var(--ink);font-weight:500}
+/* 入席卡隊友頭像：同首頁跑馬燈大小，一排 4 位（教練 2026-12-26） */
+.tk-team{display:grid;grid-template-columns:repeat(4,minmax(0,88px));justify-content:start;gap:12px}
+.tk-team img,.tk-team span.ini{width:100%;height:auto;aspect-ratio:1;padding:0;border-radius:50%;object-fit:cover;object-position:center 28%;border:2px solid var(--brass-soft)}
+.tk-team span.ini{display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:var(--fs-body)}
+.tk-team span.ph0{grid-column:1/-1;justify-self:start}
+@media (max-width:768px){.tk-team{grid-template-columns:repeat(4,minmax(0,72px));gap:8px}}
 .tk-foot{margin-top:24px;font-family:var(--serif);font-weight:700;font-size:var(--fs-body);color:var(--accent)}
 @media (max-width:960px){.join{grid-template-columns:1fr}.ticket{position:static}}
 
@@ -1487,7 +1493,7 @@ html:not([data-theme="gallery"]) .fl a{color:var(--accent);font-weight:700}
       </div></article>
       <article class="tcard final rv"><div class="tcard-in">
         <img class="tc-face" src="images/authors/bigtree.webp" alt="大樹教練" width="320" height="320">
-        <div class="tc-big">27<small>年</small></div>
+        <div class="tc-big" id="nowYear">2026</div><script>document.getElementById("nowYear").textContent=new Intl.DateTimeFormat("en",{year:"numeric",timeZone:"Asia/Taipei"}).format(new Date())</script>
         <h3>大樹教練</h3>
         <div class="en">從 1999 年到今天</div>
         <p>27 年培訓、6,000 場演講、BNI 13 年，一直在做同一件事：讓合作取代競爭。書上的道理，在這裡長成 175 位夥伴、477 則見證的真實團隊。</p>
